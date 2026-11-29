@@ -14,6 +14,8 @@
  *  - no credentials, private source assets or confidential working material in the output
  *  - the enquiry form is either a valid Formspree endpoint or an honest unavailable state
  *  - the only video is the approved illustrative walkthrough, self-hosted, with controls, no autoplay and a text description
+ *  - Home Detailing: the homepage section sits straight after the hero, is named consistently, and links to a worked
+ *    example (scope, weekly update, change approval, stage payment) that is labelled fictional and reconciles
  */
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { join, relative, extname, dirname, resolve } from 'node:path';
@@ -72,6 +74,8 @@ const UNAPPROVED_CLAIMS = [
   'award-winning', 'award winning', 'accredited', 'guarantee', 'warranty', 'testimonial', 'years of experience',
   'fully insured', 'checkatrade', 'federation of master builders', 'niceic', 'trustpilot', '5-star', 'five-star',
 ];
+// Design-stage wording: visualisations come with the agreed design service, not with every enquiry or before any commitment.
+const OVERCLAIMED_VISUALS = ['see it before you commit', 'before any commitment starts', 'every design in drawings', 'leading ai-assisted'];
 const ALLOWED_HOSTS = new Set(['braidandhall.uk', 'formspree.io', 'ico.org.uk', 'www.w3.org']);
 const SECRET_PATTERNS = [
   /gh[pousr]_[A-Za-z0-9]{20,}/, /github_pat_[A-Za-z0-9_]{20,}/, /AKIA[0-9A-Z]{16}/,
@@ -286,6 +290,8 @@ for (const file of htmlFiles) {
   const lower = searchable.toLowerCase();
   for (const term of CONFIDENTIAL) if (lower.includes(term)) fail(where, `confidential/working term published: "${term}"`);
   for (const term of UNAPPROVED_CLAIMS) if (lower.includes(term)) fail(where, `unapproved claim term published: "${term}" (remove until Lex approves)`);
+  for (const term of OVERCLAIMED_VISUALS) if (lower.includes(term)) fail(where, `visualisation claim implies every design is visualised before commitment: "${term}"`);
+  for (const m of searchable.matchAll(/home[\s-]*detailing/gi)) if (m[0] !== 'Home Detailing') fail(where, `approach must always be written "Home Detailing", found "${m[0]}"`);
 
   // --- links
   for (const a of doc.querySelectorAll('a[href]')) {
@@ -329,6 +335,26 @@ for (const file of htmlFiles) {
     if (!visible.includes(BRAND_LINE)) fail(where, `homepage must contain the exact brand line "${BRAND_LINE}"`);
     if (!/Home extensions and renovations, carefully managed\./.test(doc.querySelector('h1')?.text ?? '')) fail(where, 'homepage h1 differs from the approved hero heading');
     if (!doc.querySelector('a[href="/about/#leadership-team"]')) fail(where, 'homepage must link to the Leadership Team');
+
+    // Home Detailing: straight after the hero and ahead of the two service routes.
+    const hd = doc.querySelector('section#home-detailing');
+    if (!hd) fail(where, 'homepage is missing the Home Detailing section (#home-detailing)');
+    else {
+      const sections = doc.querySelectorAll('main section');
+      const hero = sections.findIndex((n) => n.classList.contains('hero'));
+      const hdAt = sections.findIndex((n) => n.getAttribute('id') === 'home-detailing');
+      const routesAt = sections.findIndex((n) => n.getAttribute('aria-labelledby') === 'routes-heading');
+      if (hero !== 0 || hdAt !== 1) fail(where, 'the Home Detailing section must come immediately after the hero');
+      if (routesAt !== -1 && hdAt > routesAt) fail(where, 'the Home Detailing section must come before the two service routes');
+      if (hd.querySelector('h2')?.text.trim() !== 'Home Detailing by Braid & Hall') fail(where, 'Home Detailing section heading must be "Home Detailing by Braid & Hall"');
+      if (!/home extensions and renovations/i.test(hd.text.replace(/\s+/g, ' '))) fail(where, 'Home Detailing must be paired with "home extensions and renovations" in its first sentences');
+      const cta = hd.querySelectorAll('a').find((a) => a.text.trim() === 'See a sample project update');
+      if (!cta) fail(where, 'Home Detailing section has no "See a sample project update" link');
+      else if (!/^\/how-we-work\/#example-/.test(cta.getAttribute('href') ?? '')) fail(where, 'the sample update link must deep-link to the worked example on How We Work');
+      if (cta?.classList.contains('btn--primary')) fail(where, 'the sample update link must not compete with the primary enquiry action');
+      if (!hd.querySelector('.preview .tag') || !/illustrative example/i.test(hd.querySelector('.preview .tag').text)) fail(where, 'the Home Detailing preview must be labelled "Illustrative example"');
+      if (!/£480/.test(hd.text) || !/Change 01/.test(hd.text)) fail(where, 'the homepage preview must draw on the worked example (Change 01, £480)');
+    }
   }
   if (route === '/' || route === '/about/') {
     for (const [name, role] of LEADERS) {
@@ -360,12 +386,47 @@ for (const file of htmlFiles) {
     const briefs = doc.querySelectorAll('.brief');
     if (!briefs.length || briefs.some((b) => !/illustrative brief/i.test(b.querySelector('.tag')?.text ?? ''))) fail(where, 'every project example must be tagged "Illustrative brief" while none is a real completed project');
     if (doc.querySelector('video') && !/not a Braid & Hall project/i.test(visible)) fail(where, 'the illustrative video must be labelled as not a Braid & Hall project');
+    const rear = doc.querySelector('#rear-kitchen-extension');
+    if (!rear) fail(where, 'rear kitchen extension brief missing');
+    else {
+      if (!rear.querySelector('a[href="/how-we-work/#examples"]')) fail(where, 'the rear kitchen extension brief must link to the worked example on How We Work');
+      if (!rear.querySelector('#glazing-stone-detail')) fail(where, 'the rear kitchen extension brief must explain one physical detail (#glazing-stone-detail)');
+      if (!rear.querySelector('svg[role="img"] title')) fail(where, 'the junction drawing needs an accessible title');
+      if (rear.querySelectorAll('.detail-check li').length < 3) fail(where, 'the detail needs at least three named checks');
+      if (!rear.querySelector('.detail-check a[href="/how-we-work/#example-payment"]')) fail(where, 'the detail check must link to the stage payment record');
+    }
     if (!/Project Examples/.test(visible)) warn(where, 'page is not labelled "Project Examples" (only valid once approved case studies exist)');
   }
   if (route === '/how-we-work/') {
     if (!doc.querySelector('#faq')) fail(where, 'FAQ section missing from How We Work');
-    if (doc.querySelectorAll('.doc').length !== 3) fail(where, 'expected three labelled HTML examples (scope, weekly update, milestone record)');
-    if (doc.querySelectorAll('.doc .tag').some((t) => !/not a real project/i.test(t.text))) fail(where, 'an example is not labelled as an example');
+    for (const id of ['home-detailing', 'examples', 'example-scope', 'example-weekly-update', 'example-change', 'example-payment']) {
+      if (!doc.querySelector(`#${id}`)) fail(where, `#${id} is missing from How We Work`);
+    }
+    const records = doc.querySelectorAll('.doc');
+    if (records.length !== 4) fail(where, `expected four labelled records in the worked example (scope, weekly update, change approval, stage payment), found ${records.length}`);
+    if (records.some((r) => !/not a real project/i.test(r.querySelector('.tag')?.text ?? ''))) fail(where, 'a record in the worked example is not labelled as not a real project');
+    if (doc.querySelectorAll('.practice, #home-detailing dl > div').length < 5) fail(where, 'What Home Detailing looks like in practice needs its five rows');
+
+    const exampleRoot = doc.querySelector('#examples');
+    const exampleText = (exampleRoot?.text ?? '').replace(/\s+/g, ' ');
+    if (!exampleRoot?.querySelector('.notice .tag') || !/fictional example/i.test(exampleRoot.querySelector('.notice .tag').text)) fail(where, 'the worked example needs one prominent "Fictional example" label');
+    if (!/excluding VAT/i.test(exampleText)) fail(where, 'the worked example must state its VAT basis (all amounts excluding VAT)');
+    if (/\bincluding VAT\b|\binc\.? VAT\b/i.test(exampleText)) fail(where, 'the worked example mixes VAT bases; every amount must be excluding VAT');
+    for (const kind of ['scope', 'allowance', 'excluded']) {
+      if (!doc.querySelector(`#example-scope .kind--${kind}`)) fail(where, `scope extract shows no "${kind}" line`);
+    }
+    const at = (id) => (doc.querySelector(`#${id}`)?.text ?? '').replace(/\s+/g, ' ');
+    if (!/Change 01/.test(at('example-weekly-update')) || !/awaiting your approval/i.test(at('example-weekly-update'))) fail(where, 'the weekly update must show Change 01 as awaiting approval');
+    if (!/Change 01/.test(at('example-change')) || !/approved/i.test(at('example-change'))) fail(where, 'the change record must carry the same reference and show the approval');
+    // The stage payment must reconcile: agreed milestone + approved change = amount due, with the change carried forward once.
+    const pay = at('example-payment');
+    const amounts = [...pay.matchAll(/£\s?([\d,]+)/g)].map((m) => Number(m[1].replace(/,/g, '')));
+    const agreed = amounts[0], change = amounts[1], due = amounts[2];
+    if (!(agreed === 12000 && change === 480 && due === 12480 && agreed + change === due)) fail(where, `stage payment does not reconcile: found ${amounts.join(', ')}; expected 12000 + 480 = 12480`);
+    if (amounts.length !== 3) fail(where, `stage payment should show exactly three amounts (agreed, change, due), found ${amounts.length}`);
+    if (!/£480/.test(at('example-change')) || !/£480/.test(at('example-weekly-update'))) fail(where, 'the £480 change must read the same in the weekly update and the change record');
+    if (!doc.querySelector('#example-payment a[href="/projects/#glazing-stone-detail"]')) fail(where, 'the stage payment record must tie one check to the glazing-to-stone detail');
+    if (!doc.querySelector('#examples a[href="/projects/#rear-kitchen-extension"]')) fail(where, 'the worked example must link back to the rear kitchen extension brief');
   }
 
   // --- enquiry form

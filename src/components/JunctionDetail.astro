@@ -1,0 +1,64 @@
+---
+/**
+ * Illustrative detail: where new glazing meets original stone, in plan section (looking down).
+ * Original drawing made for this website; not a Braid & Hall project. The numbers match the key beside it.
+ */
+---
+<div class="plan plan--detail">
+  <svg viewBox="20 24 490 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="jn-title jn-desc" focusable="false">
+    <title id="jn-title">Illustrative detail: new glazing meeting original stone</title>
+    <desc id="jn-desc">A plan section looking down. On the left is the original stone wall, hatched. A narrow gap separates it from the new glazed frame on the right. The gap is closed with a flexible seal. A metal flashing runs across the gap on the outside face and its end is tucked into a mortar joint in the stone, so nothing is cut into the stone itself.</desc>
+    <defs>
+      <pattern id="hatch-jn" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="7" height="7" fill="#F5F1E9"/>
+        <path d="M0 0V7" stroke="#46525D" stroke-width="1.4"/>
+      </pattern>
+    </defs>
+    <style>
+      .js{font-family:var(--font-sans);font-size:16px;fill:#46525D}
+      .jk{font-family:var(--font-sans);font-size:13px;font-weight:600;letter-spacing:.1em;fill:#46525D;text-transform:uppercase}
+      .jn{font-family:var(--font-sans);font-size:17px;font-weight:600;fill:#FBF9F5}
+    </style>
+    <rect x="20" y="24" width="490" height="330" fill="#FBF9F5"/>
+    <text class="jk" x="34" y="48">Plan section, looking down</text>
+
+    <!-- original stone (hatched) with a mortar joint slot -->
+    <rect x="60" y="100" width="260" height="230" fill="url(#hatch-jn)" stroke="#202D38" stroke-width="1.5"/>
+    <rect x="294" y="236" width="10" height="94" fill="#F5F1E9" stroke="#202D38" stroke-width="1"/>
+
+    <!-- gap, backing and flexible seal -->
+    <rect x="320" y="100" width="24" height="230" fill="#FFFFFF"/>
+    <rect x="322" y="272" width="20" height="22" fill="#CFC6B7" stroke="#202D38" stroke-width="1"/>
+    <rect x="322" y="296" width="20" height="26" rx="3" fill="#46525D"/>
+
+    <!-- new frame and glass -->
+    <rect x="344" y="100" width="44" height="230" fill="#202D38"/>
+    <rect x="388" y="100" width="14" height="230" fill="#C9D5DC" stroke="#202D38" stroke-width="1.5"/>
+
+    <!-- metal flashing: across the gap, end tucked into the mortar joint -->
+    <path d="M372 326H299V240" fill="none" stroke="#997A52" stroke-width="4" stroke-linejoin="miter"/>
+
+    <!-- outside face -->
+    <path d="M40 330H420" stroke="#202D38" stroke-width="1" stroke-dasharray="4 4"/>
+    <text class="js" x="430" y="335">Outside</text>
+
+    <!-- numbered callouts -->
+    <g>
+      <line x1="170" y1="156" x2="170" y2="190" stroke="#202D38" stroke-width="1"/>
+      <circle cx="170" cy="142" r="15" fill="#202D38"/><text class="jn" x="170" y="148" text-anchor="middle">1</text>
+
+      <line x1="244" y1="290" x2="292" y2="290" stroke="#202D38" stroke-width="1"/>
+      <circle cx="230" cy="290" r="15" fill="#202D38"/><text class="jn" x="230" y="296" text-anchor="middle">2</text>
+
+      <line x1="332" y1="80" x2="332" y2="100" stroke="#202D38" stroke-width="1"/>
+      <circle cx="332" cy="66" r="15" fill="#202D38"/><text class="jn" x="332" y="72" text-anchor="middle">3</text>
+
+      <line x1="368" y1="80" x2="368" y2="100" stroke="#202D38" stroke-width="1"/>
+      <circle cx="368" cy="66" r="15" fill="#202D38"/><text class="jn" x="368" y="72" text-anchor="middle">4</text>
+
+      <line x1="403" y1="200" x2="446" y2="200" stroke="#202D38" stroke-width="1"/>
+      <circle cx="460" cy="200" r="15" fill="#202D38"/><text class="jn" x="460" y="206" text-anchor="middle">5</text>
+    </g>
+
+  </svg>
+</div>

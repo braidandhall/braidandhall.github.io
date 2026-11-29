@@ -10,7 +10,7 @@ Owners: **Lex** (site owner) or **Build** (whoever maintains this repository).
 - HTTPS: live. Let's Encrypt certificate for `braidandhall.uk` and `www.braidandhall.uk`, issued 29 November 2026, expires 27 February 2027 (GitHub renews it automatically). **Enforce HTTPS** is on. `node scripts/check-live.mjs https://braidandhall.uk` passes 53/53. The first issuance stalled for about 45 minutes; clearing and re-adding the custom domain in Pages settings restarted it and it was issued within a minute.
 - Enquiry form: live. `FORMSPREE_ENDPOINT` is set as a repository variable. The form has a subject selector (project enquiry, privacy request, partnership or referral, general question, something else).
 - Privacy policy: confirmed by Lex. Office address: 48 West George Street, 2nd Floor, Glasgow, G2 1BP, Scotland.
-- Coverage wording: all of Scotland.
+- Coverage wording: all of Scotland (changed from Edinburgh and the Lothians in commit `ae689e3`). The Home Detailing revision kept it unchanged; see "Home Detailing revision" below.
 - Every page is `noindex`. Indexing stays off until Lex explicitly asks for it.
 
 ## Actions
@@ -22,7 +22,7 @@ Owners: **Lex** (site owner) or **Build** (whoever maintains this repository).
 | 3 | Lex | **Spam folder.** The 29 November test ("TEST - website launch check", a dummy `example.com` address) was accepted by Formspree (HTTP 200, `ok: true`) but filed in Formspree's **Spam** tab, so no email was sent. In Formspree: open the form's Submissions, Spam tab, mark the test as **Not spam**, then send a realistic test yourself from a real browser or phone using your own details. If a realistic submission still lands in Spam, note exactly what you entered and check the form's spam-protection settings. Then optionally set "Restrict to domain" to `braidandhall.uk`. | Form works. **Real-world delivery not yet confirmed.** |
 | 4 | Lex | **Company registration number.** Set `companyNumber` in `src/data/site.ts`. Until then a visible "[to be added]" placeholder appears in the footer and the privacy policy, and the build warns. | Placeholder in place. |
 | 5 | Lex | **Izabela Westfal's photo.** Published on her card (4:5 WebP, all metadata stripped). The source file's Content Credentials record it as generated with ChatGPT (`gpt-image`) on 2026-11-28. Lex was told this and decided on 2026-11-29 to keep it published (see `docs/IMAGE-SOURCES.md`). | **Decided: keep.** Izabela's own approval for website use remains Lex's to hold. |
-| 6 | Lex | Review wording drafted from the brief: the five stage descriptions, change-record and milestone-evidence steps, FAQ answers, budget definitions, form budget bands (`src/data/enquiry-options.ts`), the "leading AI-assisted visualisation tools" claim on Project Examples, and the privacy policy's lawful-basis, retention and international-transfer paragraphs (drafted on Lex's confirmation; worth a quick check against Formspree's own terms). | Awaiting review. |
+| 6 | Lex | Review wording drafted from the brief: the five stage descriptions, change-record and milestone-evidence steps, FAQ answers, budget definitions, form budget bands (`src/data/enquiry-options.ts`), the design-stage wording on Project Examples and Services (what the design service includes, and that its fee is agreed in writing first), and the privacy policy's lawful-basis, retention and international-transfer paragraphs (drafted on Lex's confirmation; worth a quick check against Formspree's own terms). | Awaiting review. |
 | 7 | Lex | Case studies, testimonials, memberships, accreditations, warranty terms, a public phone number or email: supply and approve before any are published. `scripts/check-dist.mjs` blocks a list of unapproved-claim terms until they are removed from its guard list. | Not yet supplied. |
 
 ## Walkthrough video
@@ -32,9 +32,69 @@ kitchen and living extension, shown wireframe, then white model, then fully lit,
 original and computer-generated, labelled on the page and in the video as not a Braid & Hall project, and described in
 text for people who cannot watch it. Source and re-render steps are in `video-source/README.md`.
 
-For Lex to decide: whether to keep it as a placeholder until real project walkthroughs exist, and whether the existing
-"leading AI-assisted visualisation tools" wording (action 6) still describes how Braid & Hall will make these. This video
-was made with AI assistance and a code-built 3D scene, not with a commercial visualisation package.
+For Lex to decide: whether to keep it as a placeholder until real project walkthroughs exist. The old "made with leading
+AI-assisted visualisation tools" sentence has gone. The page now says only that some 3D views and walkthroughs are produced
+with AI-assisted tools, in a secondary line. This video was made with AI assistance and a code-built 3D scene, not with a
+commercial visualisation package.
+
+## Home Detailing revision (29 November 2026)
+
+What a homeowner can now see, page by page:
+
+- **Homepage.** A "Home Detailing by Braid & Hall" section sits straight after the hero and ahead of the two service
+  routes. It pairs the name with "home extensions and renovations", lists the three promises, and shows a labelled
+  "Illustrative example" excerpt of the sample weekly update (Change 01, +£480 excluding VAT, no programme effect,
+  awaiting approval). "See a sample project update" deep-links to that update on How We Work. "Discuss your project"
+  is untouched as the main action.
+- **How We Work.** New "What Home Detailing looks like in practice" table (before the build, during, when scope changes,
+  before a stage payment, at handover). The old three templates became one linked, fictional worked example in the
+  same `#examples` section: a timeline, then (1) scope and quote extract with agreed scope, provisional allowance and
+  excluded work visibly different, (2) week 6 update with Change 01 awaiting approval, (3) the written Change 01
+  approval, (4) the Milestone 2 stage payment record. The money reconciles: £12,000 agreed milestone + £480 approved
+  change = £12,480 example amount due, all excluding VAT, with the change carried into one invoice only. Every record has a
+  local "Fictional example, not a real project" tag and labelled evidence slots where dated photographs and genuine sign-offs
+  would go. The figures are computed from one data object, so they cannot drift apart.
+- **Project Examples.** The rear kitchen extension brief gained "A detail worth getting right": where new glazing meets
+  the original stone, with the design decision, why, the intended finish, an original drawing (`JunctionDetail.astro`)
+  and three named checks against a (fictional) detail D-04. The same check appears in the stage payment record. The brief
+  links to the worked example.
+- **Services, homepage, Projects, How We Work.** Visualisation wording now says drawings, 3D views and walkthroughs are
+  provided where the agreed design service includes them, and help you decide before you approve the construction scope. The
+  claims "see it before you commit", "every design", and "leading AI-assisted visualisation tools" are gone, and
+  `check-dist` fails if they return. AI-assisted production is one secondary line on Projects.
+
+Checks run: `npm run verify` (passes; only the two known company-number warnings); a negative test of the new checks
+against seven deliberately broken copies of the build (all caught); axe-core (WCAG 2.2 AA plus best practice) on the
+homepage, How We Work, Projects and Services at 375, 768 and desktop widths with no violations; no horizontal overflow at
+375 or 768 px; keyboard focus visible and the sample update link working from the keyboard; the contact form built with a
+dummy endpoint (`check-dist` reports it READY) and submitted once to the local mock. **No live test enquiry was sent.**
+
+### Depends on Lex
+
+| # | Item | Why it is open |
+| :-- | :-- | :-- |
+| H1 | **Coverage.** Confirm "all of Scotland" reflects where Braid & Hall can really deliver. The only record is commit `ae689e3` and the line above; no region-level detail is on file. | Wording left as it was, on every page, the footer address and the metadata. `check-dist` still rejects Edinburgh and Lothians wording. |
+| H2 | **Company number and appointments.** A search of the public Companies House register on 2026-11-29 found no company called Braid & Hall (only unrelated names), so no number was added and `companyNumber` in `src/data/site.ts` is still `null`. | The "[to be added]" placeholder stays in the footer and the privacy page until Lex supplies the registered name, number and officers. |
+| H3 | **Design service and fee wording.** The copy says what the design service includes, and what it costs, is agreed in writing before design work starts. | Drafted from the existing "appointments confirmed in writing" wording. Confirm it matches the real design service and how its fee is set. |
+| H4 | **Worked example facts.** Check the Milestone 2 scope, the 10 week timeline, and what the engineer inspects and when. | Fictional, but a homeowner will read it as the way Braid & Hall works. Edit `workedExample` in `src/data/content.ts`; the checker will flag a total that no longer reconciles. |
+| H5 | **Real detail drawing D-04.** Swap the invented reference and drawing for a real one when a project permits. | The current drawing is original and labelled illustrative. |
+
+### First case study: the material needed
+
+No approved real material has been supplied, so none is published and `hasApprovedCaseStudies` stays `false`. For the
+first case study, built around one specific construction detail, send:
+
+1. The drawing or brief for that detail, and which project and house it is for.
+2. Photographs of the work in progress and of the finished junction, each dated, in the order drawing, work in progress,
+   finished work.
+3. Written permission from the homeowner to publish the images and to describe the project, plus confirmation that
+   Braid & Hall (or the photographer) holds the right to publish them.
+4. The actual role of each team member on that job. Work completed before Braid & Hall formed is credited to the person and
+   the role they held.
+5. Approved facts for anything named: client, project, testimonial, accreditation or guarantee. Leave out what cannot be
+   evidenced.
+
+New photographs also need adding to `ALLOWED_RASTER` in `scripts/check-dist.mjs` and a row in `docs/IMAGE-SOURCES.md`.
 
 ## Imagery rule
 
