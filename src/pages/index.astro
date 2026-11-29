@@ -9,11 +9,11 @@ import {
   heroCopy,
   serviceRoutes,
   processSteps,
-  budgetItems,
   illustrativeBriefs,
   homeDetailing,
   workedExample,
   exampleFigures,
+  changeTitle,
   gbp,
 } from '../data/content';
 
@@ -29,7 +29,6 @@ const hero = {
   alt: 'Illustrative drawing of a contemporary glazed kitchen extension joined to the back of a traditional stone house.',
 };
 
-const budgetPreview = budgetItems.slice(0, 6);
 // The preview is an excerpt of the worked example on How We Work, so its figures come from the same data.
 const { weekly, change } = workedExample;
 ---
@@ -69,16 +68,13 @@ const { weekly, change } = workedExample;
   <section class="section section--limestone" id="home-detailing" aria-labelledby="home-detailing-heading">
     <div class="wrap grid-2" style="align-items:start">
       <div class="stack" style="--stack:1.25rem">
-        <p class="eyebrow">{homeDetailing.eyebrow}</p>
         <h2 id="home-detailing-heading">{homeDetailing.heading}</h2>
         <p class="lead">{homeDetailing.definition}</p>
-        <p>{homeDetailing.body}</p>
         <ul class="tick-list">
           {homeDetailing.points.map((point) => <li>{point}</li>)}
         </ul>
         <div class="actions" style="padding-top:.5rem">
           <a class="btn" href={homeDetailing.cta.href}>{homeDetailing.cta.label}</a>
-          <a class="text-link" href={homeDetailing.more.href}>{homeDetailing.more.label}</a>
         </div>
       </div>
 
@@ -87,30 +83,12 @@ const { weekly, change } = workedExample;
           <h3 id="preview-heading">{weekly.heading}</h3>
           <span class="tag">Illustrative example</span>
         </div>
-        <p class="doc-sub" style="margin-top:0">Decision needed from you</p>
-        <p>{weekly.decision}</p>
-        <dl class="facts">
-          <div>
-            <dt>Covers</dt>
-            <dd>{weekly.coversShort}</dd>
-          </div>
-          <div>
-            <dt>Price effect</dt>
-            <dd>+{gbp(exampleFigures.change)}, excluding VAT</dd>
-          </div>
-          <div>
-            <dt>Programme effect</dt>
-            <dd>None. Wired during first-fix electrics already in the programme.</dd>
-          </div>
-          <div>
-            <dt>Status</dt>
-            <dd>{change.ref}: awaiting your approval</dd>
-          </div>
-        </dl>
-        <p class="muted" style="margin-top:1rem;font-size:.92rem">
-          Not added to any invoice until you approve it. Fictional project: the figures show how the record works,
-          not what work costs.
-        </p>
+        <div class="stack" style="--stack:.6rem">
+          <p class="doc-sub" style="margin:0">Awaiting your approval</p>
+          <p>{change.ref}: {changeTitle.toLowerCase()}.</p>
+          <p><strong>+{gbp(exampleFigures.change)}, excluding VAT.</strong> No change to the programme.</p>
+          <p class="muted">{weekly.coversShort}</p>
+        </div>
       </article>
     </div>
   </section>
@@ -119,18 +97,12 @@ const { weekly, change } = workedExample;
   <section class="section" aria-labelledby="routes-heading">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Two ways to start</p>
         <h2 id="routes-heading">Start with an idea, or bring your plans.</h2>
-        <p class="lead">
-          Kitchen extensions, ground-floor structural remodelling and substantial renovations, managed from first
-          conversation to handover.
-        </p>
       </div>
       <div class="grid-2">
         {
           serviceRoutes.map((route) => (
             <article class="ruled">
-              <span class="num">{route.number}</span>
               <h3>{route.title}</h3>
               <p class="mini-label" style="margin-top:.25rem">{route.kicker}</p>
               <p>{route.summary}</p>
@@ -154,9 +126,7 @@ const { weekly, change } = workedExample;
         <p class="eyebrow">{projectsLabel}</p>
         <h2 id="projects-heading">What a brief and a build can look like.</h2>
         <p class="lead">
-          Two illustrative briefs show how we describe a project: the original brief, the technical challenge, the
-          scope and the outcome. They are drawings, not completed Braid &amp; Hall projects. Where the agreed design
-          service includes them, 3D views and walkthroughs help you decide before you approve the construction scope.
+          Two illustrative briefs show how we set out a project, from the initial idea to the work and finish we would agree.
         </p>
       </div>
       <div class="grid-2">
@@ -206,28 +176,16 @@ const { weekly, change } = workedExample;
 
   <!-- Budget -->
   <section class="section section--limestone" aria-labelledby="budget-heading">
-    <div class="wrap grid-2" style="align-items:start">
-      <div class="stack" style="--stack:1.25rem">
-        <p class="eyebrow">Budget</p>
+    <div class="wrap">
+      <div class="stack measure" style="--stack:1rem">
         <h2 id="budget-heading">A budget you can read line by line.</h2>
         <p class="lead">
-          Every quote separates what is being built from what is allowed for, what is professional fees and what is
-          held in reserve, so you can see where the money goes.
+          See the agreed work, allowances, professional fees and contingency separately in your quote.
         </p>
         <p>
           <a class="text-link" href="/how-we-work/#budget">How budgets are built</a>
         </p>
       </div>
-      <dl class="defs">
-        {
-          budgetPreview.map((item) => (
-            <div>
-              <dt>{item.term}</dt>
-              <dd>{item.text}</dd>
-            </div>
-          ))
-        }
-      </dl>
     </div>
   </section>
 
@@ -237,10 +195,6 @@ const { weekly, change } = workedExample;
       <div class="section-head">
         <p class="eyebrow">Leadership Team</p>
         <h2 id="team-heading">Six directors, one named contact for you.</h2>
-        <p class="lead">
-          You will have a named point of contact throughout. Behind them is a Leadership Team covering the homeowner
-          relationship, operations, structural engineering, design, construction and partnerships.
-        </p>
       </div>
       <LeadershipTeam compact />
       <p style="margin-top:2.5rem">

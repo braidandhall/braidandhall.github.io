@@ -33,9 +33,7 @@ const exampleRecords = [
     <p class="eyebrow">How We Work</p>
     <h1>Five stages, each one visible to you.</h1>
     <p class="lead">
-      A home project goes well when you always know what has been agreed, what is happening and what you are being
-      asked to decide. This is how Braid &amp; Hall runs home extensions and renovations, an approach we call Home
-      Detailing.
+      Home Detailing shows you what’s agreed, what’s happening on site and what needs your approval.
     </p>
     <p class="page-links">
       <a href="#home-detailing">Home Detailing</a>
@@ -55,12 +53,7 @@ const exampleRecords = [
   >
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Home Detailing</p>
         <h2 id="home-detailing-heading">What Home Detailing looks like in practice.</h2>
-        <p class="lead">
-          Care in the physical finish, and a clear record of what you agreed, what has changed and what has been
-          completed. Here is what you see or approve, and when.
-        </p>
       </div>
       <dl class="defs">
         {
@@ -141,19 +134,11 @@ const exampleRecords = [
       <div class="section-head">
         <p class="eyebrow">{ex.eyebrow}</p>
         <h2 id="examples-heading">{ex.heading}</h2>
-        <p class="lead">{ex.lead}</p>
       </div>
 
-      <div class="notice">
-        <p class="example-notice">
-          <span class="tag">{ex.fictionalLabel}</span>
-          <strong>Nothing in this section is a real project.</strong>
-        </p>
-        <p>{ex.fictionalNotice}</p>
-        <p>{ex.vatBasis}</p>
-        <p>
-          The example follows the <a href={ex.briefHref}>illustrative rear kitchen extension to a stone-built house</a>.
-        </p>
+      <div class="example-notice measure">
+        <p><strong>{ex.fictionalLabel}.</strong> {ex.fictionalNotice} {ex.vatBasis}</p>
+        <p><a href={ex.briefHref}>Read the illustrated kitchen extension brief</a></p>
       </div>
 
       <nav aria-label="Records in the worked example">
@@ -198,7 +183,7 @@ const exampleRecords = [
         <article class="doc" id="example-scope" aria-labelledby="doc-scope">
           <div class="doc-head">
             <h3 id="doc-scope">1. {ex.scope.heading}</h3>
-            <span class="tag">{ex.localTag}</span>
+            <span class="tag">{ex.fictionalLabel}</span>
           </div>
           <p class="measure">{ex.scope.intro}</p>
           <ul class="rows" style="margin-top:1rem">
@@ -214,16 +199,15 @@ const exampleRecords = [
               ))
             }
           </ul>
-          <p class="muted" style="margin-top:1rem;font-size:.92rem">{ex.scope.note}</p>
         </article>
 
         <!-- 2. Weekly update -->
         <article class="doc" id="example-weekly-update" aria-labelledby="doc-weekly">
           <div class="doc-head">
             <h3 id="doc-weekly">2. {ex.weekly.heading}</h3>
-            <span class="tag">{ex.localTag}</span>
+            <span class="tag">{ex.fictionalLabel}</span>
           </div>
-          <p><strong>{ex.weekly.phase}.</strong> <span class="muted">{ex.weekly.from}</span></p>
+          <p class="muted">{ex.weekly.phase}</p>
           <p class="doc-sub">Work completed this week</p>
           <ul class="tick-list">
             {ex.weekly.progress.map((t) => <li>{t}</li>)}
@@ -235,7 +219,7 @@ const exampleRecords = [
           <p class="doc-sub">Decision needed from you</p>
           <p>{ex.weekly.decision}</p>
           <p style="margin-top:.6rem">
-            <strong>What this covers.</strong> {ex.weekly.covers}
+            {ex.weekly.covers}
           </p>
           <p class="doc-sub">Cost and programme</p>
           <dl class="facts" style="margin-top:0">
@@ -244,29 +228,22 @@ const exampleRecords = [
               <dd>Milestone 2, agreed amount {gbp(exampleFigures.milestone)}, excluding VAT.</dd>
             </div>
             <div>
-              <dt>Approved changes</dt>
-              <dd>None so far.</dd>
-            </div>
-            <div>
               <dt>Awaiting your approval</dt>
-              <dd>
-                Change 01, {changeTitle.toLowerCase()}: +{gbp(exampleFigures.change)}, excluding VAT. It is not part of
-                the agreed amount until you approve it.
-              </dd>
+              <dd>Change 01 adds {gbp(exampleFigures.change)}, excluding VAT, once approved.</dd>
             </div>
             <div>
               <dt>Programme</dt>
               <dd>{ex.weekly.programme}</dd>
             </div>
           </dl>
-          <p class="slot"><strong>Evidence slot.</strong> {ex.weekly.slot}</p>
+          <p class="slot"><strong>Sample evidence.</strong> {ex.weekly.slot}</p>
         </article>
 
         <!-- 3. Written change approval -->
         <article class="doc" id="example-change" aria-labelledby="doc-change">
           <div class="doc-head">
             <h3 id="doc-change">3. {ex.change.heading}</h3>
-            <span class="tag">{ex.localTag}</span>
+            <span class="tag">{ex.fictionalLabel}</span>
           </div>
           <dl class="facts" style="margin-top:0">
             {
@@ -278,14 +255,14 @@ const exampleRecords = [
               ))
             }
           </dl>
-          <p class="slot"><strong>Evidence slot.</strong> {ex.change.slot}</p>
+          <p class="slot"><strong>Sample evidence.</strong> {ex.change.slot}</p>
         </article>
 
         <!-- 4. Stage payment record -->
         <article class="doc" id="example-payment" aria-labelledby="doc-payment">
           <div class="doc-head">
             <h3 id="doc-payment">4. {ex.payment.heading}</h3>
-            <span class="tag">{ex.localTag}</span>
+            <span class="tag">{ex.fictionalLabel}</span>
           </div>
           <p><strong>{ex.payment.phase}</strong></p>
           <p class="doc-sub">Completed against the agreed scope</p>
@@ -302,20 +279,16 @@ const exampleRecords = [
                   </p>
                   {d.detail && (
                     <p class="row-detail">
-                      This is the check for the junction between the new glazing and the original stone.{' '}
-                      <a href="/projects/#glazing-stone-detail">See the detail and what it is checked against</a>.
+                      <a href="/projects/#glazing-stone-detail">See the glazing-to-stone detail</a>
                     </p>
                   )}
                 </li>
               ))
             }
           </ul>
-          <p class="slot"><strong>Evidence slot.</strong> {ex.payment.slot}</p>
           <div class="not-included">
             <p class="doc-sub">{ex.payment.notIncludedHeading}</p>
-            <ul class="tick-list">
-              {ex.payment.notIncluded.map((t) => <li>{t}</li>)}
-            </ul>
+            <p>{ex.payment.notIncluded}</p>
           </div>
           <p class="doc-sub">{ex.payment.amountsHeading}</p>
           <table class="amounts">
@@ -336,7 +309,7 @@ const exampleRecords = [
             </tbody>
           </table>
           <p class="muted" style="margin-top:1rem;font-size:.92rem">
-            {ex.vatBasis} {ex.payment.chargeNote} {ex.payment.pendingNote}
+            {ex.vatBasis} {ex.payment.chargeNote}
           </p>
         </article>
       </div>
