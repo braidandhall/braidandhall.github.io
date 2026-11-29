@@ -1,0 +1,13 @@
+{
+  "name": "braidandhall-interior-video",
+  "private": true,
+  "type": "module",
+  "description": "Source for the illustrative 3D interior video on the Projects page. Not part of the site build.",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "25.19.0",
+    "three": "0.187.0"
+  }
+}

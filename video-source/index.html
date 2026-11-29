@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<title>Interior walkthrough render page</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/node_modules/three/build/three.module.js",
+    "three/addons/": "/node_modules/three/examples/jsm/"
+  }
+}
+</script>
+<style>
+  @font-face {
+    font-family: 'Inter';
+    src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
+    font-weight: 100 900;
+  }
+  :root {
+    --ink: #202d38;
+    --chrome: #17212a;
+    --panel: #1b2630;
+    --panel-2: #212d38;
+    --line: #2d3b47;
+    --text: #e8e3d8;
+    --muted: #93a1ad;
+    --bronze: #c8a679;
+    --blue: #7fb0d2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--chrome); }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 11px;
+    color: var(--text);
+    position: relative;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  .abs { position: absolute; }
+
+  /* ---------- title bar ---------- */
+  #titlebar {
+    left: 0; top: 0; width: 1280px; height: 36px;
+    background: var(--chrome);
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; padding: 0 14px;
+  }
+  .dots { display: flex; gap: 7px; margin-right: 18px; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; background: #3a4a58; display: block; }
+  #titlebar .title { font-size: 12px; font-weight: 500; letter-spacing: .01em; }
+  #titlebar .title span { color: var(--muted); font-weight: 400; margin-left: 10px; }
+  .menu { display: flex; gap: 18px; margin-left: 34px; color: var(--muted); font-size: 11.5px; }
+  .menu b { font-weight: 400; }
+  .menu b.on { color: var(--text); }
+  #titlebar .right { margin-left: auto; color: var(--muted); font-size: 11px; display: flex; gap: 14px; align-items: center; }
+  .pill { border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; background: var(--panel); }
+
+  /* ---------- left toolbar ---------- */
+  #tools {
+    left: 0; top: 36px; width: 52px; height: 628px;
+    background: var(--chrome);
+    border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 12px;
+  }
+  #tools .tool {
+    width: 36px; height: 36px; border-radius: 8px;
+    display: grid; place-items: center; color: var(--muted);
+  }
+  #tools .tool.on { background: #2a3a48; color: var(--text); box-shadow: inset 0 0 0 1px #3b5062; }
+  #tools svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  #tools .sep { width: 24px; height: 1px; background: var(--line); margin: 4px 0; }
+
+  /* ---------- viewport ---------- */
+  #vp { left: 52px; top: 36px; width: 980px; height: 628px; overflow: hidden; background: #111a21; }
+  #vp canvas { display: block; width: 980px; height: 628px; }
+  .chip {
+    position: absolute; padding: 5px 10px; border-radius: 6px;
+    background: rgba(18, 27, 35, .72); color: var(--text);
+    font-size: 11px; letter-spacing: .01em;
+    border: 1px solid rgba(255, 255, 255, .08);
+  }
+  .chip span { color: var(--muted); }
+  #chip-view { left: 14px; top: 14px; }
+  #chip-mode { left: 14px; top: 46px; }
+  #chip-cam  { left: 14px; bottom: 14px; }
+  #chip-note { right: 14px; bottom: 14px; color: var(--muted); }
+  #gizmo { position: absolute; right: 14px; top: 12px; width: 72px; height: 72px; }
+  #wipe-tag {
+    position: absolute; top: 14px; padding: 4px 9px; border-radius: 6px;
+    background: rgba(18, 27, 35, .86); border: 1px solid rgba(200, 166, 121, .55);
+    color: var(--bronze); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase;
+    transform: translateX(10px); display: none; white-space: nowrap;
+  }
+
+  /* ---------- right panel ---------- */
+  #side {
+    left: 1032px; top: 36px; width: 248px; height: 628px;
+    background: var(--panel); border-left: 1px solid var(--line);
+    padding: 14px 14px 0; overflow: hidden;
+  }
+  .sec { margin-bottom: 15px; }
+  .sec h4 {
+    font-size: 9.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+    margin-bottom: 8px; display: flex; justify-content: space-between;
+  }
+  .layer { display: flex; align-items: center; gap: 9px; height: 22px; color: var(--text); font-size: 11.5px; }
+  .layer .dot { width: 9px; height: 9px; border-radius: 2px; }
+  .layer .eye { margin-left: auto; width: 14px; height: 14px; stroke: var(--muted); fill: none; stroke-width: 1.4; }
+  .layer .n { margin-left: auto; color: var(--muted); font-size: 10.5px; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); background: #141d25; border-radius: 7px; padding: 2px; border: 1px solid var(--line); }
+  .seg b { font-weight: 500; text-align: center; padding: 6px 0; border-radius: 5px; color: var(--muted); font-size: 10.5px; }
+  .seg b.on { background: #30434f; color: var(--text); box-shadow: inset 0 0 0 1px #476072; }
+  .mat { display: flex; align-items: center; gap: 9px; height: 24px; font-size: 11.5px; color: var(--muted); }
+  .mat i { width: 16px; height: 16px; border-radius: 4px; display: block; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+  .mat.on { color: var(--text); }
+  .mat.on::after { content: ''; margin-left: auto; width: 6px; height: 6px; border-radius: 50%; background: var(--bronze); }
+  .kv { display: grid; grid-template-columns: 54px 1fr; row-gap: 5px; font-size: 11px; }
+  .kv span { color: var(--muted); }
+  .bar { height: 5px; background: #141d25; border-radius: 3px; overflow: hidden; border: 1px solid var(--line); }
+  .bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #8f6f45, var(--bronze)); }
+  #render-label { margin-top: 7px; color: var(--muted); font-size: 10.5px; display: flex; justify-content: space-between; }
+
+  /* ---------- bottom timeline ---------- */
+  #bottom {
+    left: 0; top: 664px; width: 1280px; height: 56px;
+    background: var(--chrome); border-top: 1px solid var(--line);
+    display: flex; align-items: center; padding: 0 16px 0 14px; gap: 14px;
+  }
+  #play { width: 26px; height: 26px; border-radius: 50%; background: #2a3a48; display: grid; place-items: center; }
+  #play svg { width: 11px; height: 11px; fill: var(--text); }
+  #time { font-size: 12px; width: 108px; }
+  #time span { color: var(--muted); }
+  #track { position: relative; flex: 1; height: 36px; }
+  #track .rail { position: absolute; left: 0; right: 0; top: 23px; height: 3px; background: #2a3946; border-radius: 2px; }
+  #track .fill { position: absolute; left: 0; top: 23px; height: 3px; background: var(--bronze); border-radius: 2px; }
+  #track .seg-label { position: absolute; top: 2px; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  #track .key { position: absolute; top: 20px; width: 8px; height: 8px; background: #5f7586; transform: translateX(-4px) rotate(45deg); }
+  #track .key.past { background: var(--bronze); }
+  #head { position: absolute; top: 17px; width: 2px; height: 14px; background: var(--text); transform: translateX(-1px); }
+  #head::before { content: ''; position: absolute; top: -3px; left: -4px; width: 10px; height: 8px; background: var(--text); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  #status { color: var(--muted); font-size: 11px; white-space: nowrap; }
+</style>
+</head>
+<body>
+  <div id="titlebar" class="abs">
+    <div class="dots"><i></i><i></i><i></i></div>
+    <div class="title">Kitchen and living extension <span>Illustrative model</span></div>
+    <div class="menu"><b class="on">View</b><b>Model</b><b>Materials</b><b>Lighting</b><b>Camera</b><b>Render</b></div>
+    <div class="right"><span class="pill">Units: metres</span><span class="pill" id="tb-quality">Draft</span></div>
+  </div>
+
+  <div id="tools" class="abs">
+    <div class="tool" data-tool="select"><svg viewBox="0 0 20 20"><path d="M5 3l10.5 6.2-4.7 1.3-1.7 4.8z"/></svg></div>
+    <div class="tool" data-tool="orbit"><svg viewBox="0 0 20 20"><path d="M3.5 10a6.5 6.5 0 0 1 11-4.6"/><path d="M14.7 2.6v3h-3"/><path d="M16.5 10a6.5 6.5 0 0 1-11 4.6"/><path d="M5.3 17.4v-3h3"/></svg></div>
+    <div class="tool" data-tool="walk"><svg viewBox="0 0 20 20"><circle cx="10" cy="4.2" r="1.7"/><path d="M10 7v5M10 12l-2.6 5M10 12l2.6 5M6.5 9.2L10 8l3.5 1.2"/></svg></div>
+    <div class="sep"></div>
+    <div class="tool" data-tool="walls"><svg viewBox="0 0 20 20"><path d="M3 4h14v12H3z"/><path d="M3 8.5h14M3 12.2h14M8 4v4.5M13 8.5v3.7M8 12.2V16"/></svg></div>
+    <div class="tool" data-tool="mat"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M5.8 12.6c2.6.8 5.8-.6 8-4.2"/></svg></div>
+    <div class="tool" data-tool="light"><svg viewBox="0 0 20 20"><path d="M7.2 13.6c-1.6-1.1-2.5-2.5-2.5-4.3a5.3 5.3 0 1 1 10.6 0c0 1.8-.9 3.2-2.5 4.3z"/><path d="M8 16.2h4M8.8 18h2.4"/></svg></div>
+    <div class="tool" data-tool="cam"><svg viewBox="0 0 20 20"><path d="M2.8 6.2h10.4v7.6H2.8z"/><path d="M13.2 9l4-2.2v6.4l-4-2.2"/></svg></div>
+  </div>
+
+  <div id="vp" class="abs">
+    <canvas id="gl"></canvas>
+    <div class="chip" id="chip-view">Perspective <span>/ walkthrough camera</span></div>
+    <div class="chip" id="chip-mode">Display <span>/</span> <b id="mode-name" style="font-weight:500">Wireframe</b></div>
+    <div class="chip" id="chip-cam"><span>Camera</span> <b id="chip-cam-val" style="font-weight:500">0.0, 0.0, 0.0</b></div>
+    <div class="chip" id="chip-note">Illustrative model. Not a completed Braid &amp; Hall project.</div>
+    <svg id="gizmo" viewBox="-36 -36 72 72">
+      <circle r="31" fill="rgba(18,27,35,.55)" stroke="rgba(255,255,255,.08)"/>
+      <g id="gz-lines" stroke-width="2" stroke-linecap="round"></g>
+      <g id="gz-dots"></g>
+    </svg>
+    <div id="wipe-tag"></div>
+  </div>
+
+  <div id="side" class="abs">
+    <div class="sec">
+      <h4>Scene</h4>
+      <div class="layer"><i class="dot" style="background:#9fc3dc"></i>Structure<svg class="eye" viewBox="0 0 16 16"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg></div>
+      <div class="layer"><i class="dot" style="background:#d9e6ee"></i>Glazing<svg class="eye" viewBox="0 0 16 16"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg></div>
+      <div class="layer"><i class="dot" style="background:#6f9fc6"></i>Joinery<svg class="eye" viewBox="0 0 16 16"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg></div>
+      <div class="layer"><i class="dot" style="background:#d4a96a"></i>Furniture<svg class="eye" viewBox="0 0 16 16"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg></div>
+      <div class="layer"><i class="dot" style="background:#f0d9a0"></i>Lighting<svg class="eye" viewBox="0 0 16 16"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg></div>
+      <div class="layer"><i class="dot" style="background:#86a878"></i>Landscape<svg class="eye" viewBox="0 0 16 16"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg></div>
+    </div>
+
+    <div class="sec">
+      <h4>Display</h4>
+      <div class="seg" id="seg"><b data-mode="wire">Wireframe</b><b data-mode="clay">White model</b><b data-mode="rendered">Rendered</b></div>
+    </div>
+
+    <div class="sec">
+      <h4>Materials</h4>
+      <div class="mat" data-m="0"><i style="background:linear-gradient(135deg,#c8a574,#a98556)"></i>Oak, chevron</div>
+      <div class="mat" data-m="1"><i style="background:#ddd2bd"></i>Travertine</div>
+      <div class="mat" data-m="2"><i style="background:linear-gradient(135deg,#f4f1ea,#c9cbd0)"></i>Marble, veined</div>
+      <div class="mat" data-m="3"><i style="background:#243645"></i>Ink-blue lacquer</div>
+      <div class="mat" data-m="4"><i style="background:linear-gradient(135deg,#c9a06a,#8a6a40)"></i>Bronze, brushed</div>
+      <div class="mat" data-m="5"><i style="background:#cfc7b6"></i>Linen, natural</div>
+    </div>
+
+    <div class="sec">
+      <h4>Camera</h4>
+      <div class="kv">
+        <span>X</span><b id="cx" style="font-weight:500">0.00 m</b>
+        <span>Y</span><b id="cy" style="font-weight:500">0.00 m</b>
+        <span>Z</span><b id="cz" style="font-weight:500">0.00 m</b>
+        <span>Lens</span><b id="clens" style="font-weight:500">35 mm</b>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h4>Daylight</h4>
+      <div class="kv">
+        <span>Time</span><b id="sun-time" style="font-weight:500">11:20</b>
+        <span>Azimuth</span><b id="sun-az" style="font-weight:500">0 deg</b>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h4><span>Render</span><span id="render-pct">0%</span></h4>
+      <div class="bar"><i id="render-fill"></i></div>
+      <div id="render-label"><span id="render-state">Waiting</span><span id="render-spp"></span></div>
+    </div>
+  </div>
+
+  <div id="bottom" class="abs">
+    <div id="play"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.5 6z"/></svg></div>
+    <div id="time"><b id="t-now" style="font-weight:500">00:00.0</b> <span>/ 00:30.0</span></div>
+    <div id="track">
+      <div class="rail"></div>
+      <div class="fill" id="t-fill"></div>
+      <div id="t-marks"></div>
+      <div id="head"></div>
+    </div>
+    <div id="status">Walkthrough path, 11 key positions</div>
+  </div>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>

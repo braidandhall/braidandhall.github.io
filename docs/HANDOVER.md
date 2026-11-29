@@ -25,10 +25,22 @@ Owners: **Lex** (site owner) or **Build** (whoever maintains this repository).
 | 6 | Lex | Review wording drafted from the brief: the five stage descriptions, change-record and milestone-evidence steps, FAQ answers, budget definitions, form budget bands (`src/data/enquiry-options.ts`), the "leading AI-assisted visualisation tools" claim on Project Examples, and the privacy policy's lawful-basis, retention and international-transfer paragraphs (drafted on Lex's confirmation; worth a quick check against Formspree's own terms). | Awaiting review. |
 | 7 | Lex | Case studies, testimonials, memberships, accreditations, warranty terms, a public phone number or email: supply and approve before any are published. `scripts/check-dist.mjs` blocks a list of unapproved-claim terms until they are removed from its guard list. | Not yet supplied. |
 
+## Walkthrough video
+
+The Projects page now carries a 30 second silent video, `public/video/illustrative-interior-walkthrough.mp4`: an invented
+kitchen and living extension, shown wireframe, then white model, then fully lit, inside a generic mock 3D editor. It is
+original and computer-generated, labelled on the page and in the video as not a Braid & Hall project, and described in
+text for people who cannot watch it. Source and re-render steps are in `video-source/README.md`.
+
+For Lex to decide: whether to keep it as a placeholder until real project walkthroughs exist, and whether the existing
+"leading AI-assisted visualisation tools" wording (action 6) still describes how Braid & Hall will make these. This video
+was made with AI assistance and a code-built 3D scene, not with a commercial visualisation package.
+
 ## Imagery rule
 
-The hero and project examples are original drawings. No stock or third-party photographs of buildings are used or allowed
-(`ALLOWED_RASTER` in `scripts/check-dist.mjs` enforces this). Photographs of Braid & Hall's own completed work, with the
+The hero and project examples are original drawings, and the one video is an original generated model. No stock or
+third-party photographs or footage of buildings are used or allowed (`ALLOWED_RASTER` and `ALLOWED_VIDEO` in
+`scripts/check-dist.mjs` enforce this). Photographs of Braid & Hall's own completed work, with the
 homeowner's permission, can replace the drawings later; record each in `docs/IMAGE-SOURCES.md`.
 
 ## Known quirk

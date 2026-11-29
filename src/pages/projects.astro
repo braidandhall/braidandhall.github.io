@@ -5,6 +5,13 @@ import PlanExtension from '../components/PlanExtension.astro';
 import PlanRemodel from '../components/PlanRemodel.astro';
 import { projectsLabel } from '../data/site';
 import { illustrativeBriefs, caseStudyFormat, creditNote, visualisation } from '../data/content';
+
+// Self-hosted, no third-party player. Source and licence are recorded in docs/IMAGE-SOURCES.md.
+const walkthrough = {
+  src: '/video/illustrative-interior-walkthrough.mp4',
+  width: 1920,
+  height: 1080,
+};
 ---
 
 <Base
@@ -25,8 +32,8 @@ import { illustrativeBriefs, caseStudyFormat, creditNote, visualisation } from '
   <div class="wrap">
     <div class="notice" role="note">
       <p>
-        <strong>These are illustrative briefs, not completed Braid &amp; Hall projects.</strong> The drawings are
-        original illustrations. No photographs, clients or results are being claimed.
+        <strong>These are illustrative briefs, not completed Braid &amp; Hall projects.</strong> The drawings and the
+        video are original illustrations. No photographs, clients or results are being claimed.
       </p>
     </div>
   </div>
@@ -83,6 +90,40 @@ import { illustrativeBriefs, caseStudyFormat, creditNote, visualisation } from '
           ))
         }
       </dl>
+    </div>
+
+    <div class="wrap video-wrap">
+      <figure class="video-figure" aria-labelledby="walkthrough-heading">
+        <h3 class="mini-label" id="walkthrough-heading">Illustrative walkthrough video: 30 seconds, no sound</h3>
+        <div class="video-frame">
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            width={walkthrough.width}
+            height={walkthrough.height}
+            aria-describedby="walkthrough-desc"
+          >
+            <source src={walkthrough.src} type="video/mp4" />
+            <p>
+              Your browser cannot play this video. <a href={walkthrough.src}>Open the video file</a> instead.
+            </p>
+          </video>
+        </div>
+        <figcaption>
+          <p id="walkthrough-desc">
+            A model of a kitchen and living extension joined to a stone house. The video starts as a wireframe seen from
+            above, becomes a plain white model as the camera moves in through the glazed wall, then turns into a fully
+            lit view. It passes the kitchen island, the dining table and the fireplace seating area, and ends looking
+            across the room towards the garden. The editing window around the model is a generic illustration, not a
+            particular product.
+          </p>
+          <p class="muted">
+            Illustrative only. This is a computer-generated model made for this website. It is not a Braid &amp; Hall
+            project, and it does not show a real house, client or result.
+          </p>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
