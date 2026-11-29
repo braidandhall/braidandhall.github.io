@@ -39,7 +39,8 @@ is set and `check-dist` fails the build if `localhost` ever appears in the outpu
 | Enquiry form option lists | `src/data/enquiry-options.ts` |
 | Page layout and wording specific to one page | `src/pages/*.astro` |
 | Colours, type, spacing | `src/styles/global.css` (design tokens at the top) |
-| Privacy policy text and its "to be confirmed" items | `src/pages/privacy.astro` |
+| Office address and company registration number (footer and privacy) | `src/data/site.ts` (`office`, `companyNumber`) |
+| Privacy policy text | `src/pages/privacy.astro` |
 | Hero image | `hero` constant at the top of `src/pages/index.astro` |
 
 Images live in `public/images/`. Record the source and permission of every image in
@@ -50,7 +51,7 @@ with their licences.
 
 **Only publish photographs of Braid & Hall's own completed work, used with the homeowner's permission.** Never use stock
 photography or photographs of buildings Braid & Hall did not build, even if the licence allows it. Until real project
-photographs exist, the site uses original drawings labelled "Illustrative project image".
+photographs exist, the site uses original drawings, and the Projects page states that they are illustrative briefs, not completed projects.
 
 1. Export the photo at 2x its display size, as WebP (`cwebp -q 80 in.jpg -o public/images/name.webp`). Strip metadata
    (`cwebp` does this unless you pass `-metadata`).
@@ -62,9 +63,10 @@ photographs exist, the site uses original drawings labelled "Illustrative projec
 
 ### Leadership portraits
 
-Only Lex Sobrinho's approved portrait is published. The other five cards use a decorative placeholder tile. `check-dist`
-fails the build if more than one portrait is published or if the portrait derivative contains EXIF, XMP, ICC or embedded
-Content Credentials (C2PA) metadata. The original supplied file carried a C2PA manifest, which is why the published
+Only portraits approved for the website are published: Lex Sobrinho's today, and Izabela Westfal's once her file is
+supplied (the checker already allows `izabela-westfal-400.webp` / `-720.webp`). Every other card uses a decorative
+placeholder tile. `check-dist` fails the build if any other portrait is published or if a portrait derivative contains
+EXIF, XMP, ICC or embedded Content Credentials (C2PA) metadata. The original supplied file carried a C2PA manifest, which is why the published
 derivatives are re-encoded from the cropped pixels only:
 
 ```bash
@@ -74,14 +76,18 @@ cwebp -crop 293 0 864 1080 -resize 400 500 -q 80 -m 6 -metadata none Lex-Sobrinh
 
 ## Enquiry form (Formspree)
 
-The form posts to Formspree. The endpoint is public configuration (it is visible in the HTML) and is set at build time:
+The form posts to Formspree. The endpoint is public configuration (it is visible in the HTML) and is set at build time. It is already set as the
+repository variable `FORMSPREE_ENDPOINT` (**Settings > Secrets and variables > Actions > Variables**). To change it, edit
+that variable and re-run the **Build and deploy** workflow.
 
-1. In Formspree, create the form and copy its endpoint, `https://formspree.io/f/<FORM_ID>`.
-2. In GitHub: **Settings > Secrets and variables > Actions > Variables > New repository variable**, name
-   `FORMSPREE_ENDPOINT`, value the endpoint. Re-run the **Build and deploy** workflow.
-3. In the Formspree dashboard (not in this repo), link and verify the recipient inbox and select it as the form's target
-   email. The recipient address is deliberately not stored in the site.
-4. After the production hostname works, optionally set Formspree's **Restrict to domain** to `braidandhall.uk`. The site
+The form has a **subject** selector (project enquiry, privacy request, partnership or referral, general question,
+something else). The chosen subject becomes the email subject line, and only "Project enquiry" shows the project fields.
+The privacy page links to `/contact/?subject=privacy`, which preselects "Privacy request".
+
+Still to do in Formspree (not in this repo):
+
+1. Link and verify the recipient inbox and select it as the form's target email. The recipient address is deliberately not stored in the site.
+2. After the production hostname works, optionally set Formspree's **Restrict to domain** to `braidandhall.uk`. The site
    sends `Referrer-Policy: strict-origin-when-cross-origin` (via `<meta name="referrer">`), which is compatible. Submit
    once from the live site with dummy data and confirm the email arrives.
 

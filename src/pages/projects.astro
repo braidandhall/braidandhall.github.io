@@ -4,7 +4,7 @@ import CtaBand from '../components/CtaBand.astro';
 import PlanExtension from '../components/PlanExtension.astro';
 import PlanRemodel from '../components/PlanRemodel.astro';
 import { projectsLabel } from '../data/site';
-import { illustrativeBriefs, caseStudyFormat, creditNote } from '../data/content';
+import { illustrativeBriefs, caseStudyFormat, creditNote, visualisation } from '../data/content';
 ---
 
 <Base
@@ -17,7 +17,8 @@ import { illustrativeBriefs, caseStudyFormat, creditNote } from '../data/content
     <h1>How a project is described.</h1>
     <p class="lead">
       We will publish permissioned case studies here. Until then, these two illustrative briefs show how we set out
-      a project: the original brief, the technical challenge, the scope and the outcome.
+      a project: the original brief, the technical challenge, the scope and the outcome. We also show every design
+      in drawings, 3D models and video before you commit.
     </p>
   </div>
 
@@ -57,7 +58,6 @@ import { illustrativeBriefs, caseStudyFormat, creditNote } from '../data/content
             </div>
             <figure>
               {brief.plan === 'extension' ? <PlanExtension /> : <PlanRemodel />}
-              <figcaption class="figure-label">Illustrative project image</figcaption>
             </figure>
           </article>
         ))
@@ -65,7 +65,28 @@ import { illustrativeBriefs, caseStudyFormat, creditNote } from '../data/content
     </div>
   </section>
 
-  <section class="section section--limestone" aria-labelledby="format-heading">
+  <section class="section section--limestone" aria-labelledby="visual-heading">
+    <div class="wrap grid-2" style="align-items:start">
+      <div class="stack" style="--stack:1.25rem">
+        <p class="eyebrow">{visualisation.eyebrow}</p>
+        <h2 id="visual-heading">{visualisation.heading}</h2>
+        <p class="lead">{visualisation.lead}</p>
+        <p class="measure muted">{visualisation.note}</p>
+      </div>
+      <dl class="defs">
+        {
+          visualisation.items.map((item) => (
+            <div>
+              <dt>{item.term}</dt>
+              <dd>{item.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="format-heading">
     <div class="wrap grid-2" style="align-items:start">
       <div class="stack" style="--stack:1.25rem">
         <p class="eyebrow">Case studies to come</p>

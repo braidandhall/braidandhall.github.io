@@ -1,5 +1,5 @@
 ---
-import { footerLinks, site } from '../data/site';
+import { footerLinks, site, office, companyNumberText } from '../data/site';
 const year = new Date().getFullYear();
 ---
 
@@ -12,7 +12,14 @@ const year = new Date().getFullYear();
           <span class="visually-hidden"> - Home</span>
         </a>
         <p>{site.brandLine}</p>
-        <p class="coverage">Serving {site.coverage}.</p>
+        <p class="coverage">Serving all of {site.coverage}.</p>
+        <address class="office">
+          <span class="office-label">Office</span>
+          {office.oneLine}
+          <br />
+          <span class="office-label">Company registration number</span>
+          {companyNumberText}
+        </address>
       </div>
       <nav class="footer-col" aria-labelledby="footer-explore">
         <h2 id="footer-explore">Explore</h2>
@@ -29,7 +36,7 @@ const year = new Date().getFullYear();
     </div>
     <div class="footer-legal">
       <span>&copy; {year} Braid &amp; Hall</span>
-      <span>Images marked &ldquo;Illustrative&rdquo; are drawings, not completed projects.</span>
+      <span>Drawings and visualisations on this site are illustrative, not completed projects.</span>
     </div>
   </div>
 </footer>

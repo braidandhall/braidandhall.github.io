@@ -6,7 +6,7 @@
 
 export const heroCopy = {
   heading: 'Home extensions and renovations, carefully managed.',
-  lead: 'Kitchen extensions and structural renovations across Edinburgh and the Lothians. Start with an idea or bring your architect’s plans. You’ll have a named point of contact, a clear scope and regular updates through to handover.',
+  lead: 'Kitchen extensions and structural renovations across Scotland. Start with an idea or bring your architect’s plans. You’ll have a named point of contact, a clear scope and regular updates through to handover.',
 };
 
 /* ------------------------------------------------------------------ Services */
@@ -47,6 +47,7 @@ export const serviceRoutes = [
       'The brief and early concept options, with the appointed architect.',
       'Structural engineering input to the design.',
       'The planning and building warrant steps your project needs.',
+      'Drawings, 3D models and video visualisation of the design, so you can see it before you commit.',
       'A detailed written scope and quote before the build starts.',
       'The build programme, weekly reporting and handover.',
     ],
@@ -124,7 +125,7 @@ export const processSteps = [
     short: 'The design is developed and the approvals your project needs are sought.',
     happens:
       'With your appointed architect and our structural engineering lead, the design is developed and the approvals your project needs are identified and sought. Depending on the project, that can include planning permission and a building warrant.',
-    youSee: 'Design drawings, the materials direction and the structural approach.',
+    youSee: 'Design drawings, 3D models and a video visualisation, plus the materials direction and the structural approach.',
     youApprove: 'The design, before it goes forward for approvals and pricing.',
   },
   {
@@ -297,3 +298,26 @@ export const caseStudyFormat = [
 
 export const creditNote =
   'Each case study will name the people involved and their roles. Where individual team members completed work before Braid & Hall formed, it will be credited to them accurately, in the role they actually held.';
+
+/* ------------------------------------------------------------ Visualisation */
+
+export const visualisation = {
+  eyebrow: 'See it before you commit',
+  heading: 'Drawings, 3D models and video.',
+  lead: 'Before any commitment starts, we show you what you are agreeing to. Alongside conventional drawings, we produce 3D models and contemporary video visualisations of your design, made with leading AI-assisted visualisation tools.',
+  items: [
+    {
+      term: 'Drawings',
+      text: 'Plans, elevations and sections that set out the layout, dimensions and construction in the conventional way.',
+    },
+    {
+      term: '3D modelling',
+      text: 'A three-dimensional model of your design, so you can see how the spaces connect and how light, volume and materials work together.',
+    },
+    {
+      term: 'Video visualisation',
+      text: 'A walk-through video of the proposed design in a polished, contemporary style, so you can experience the finished project before any work begins.',
+    },
+  ],
+  note: 'Visualisations show design intent. Final materials, finishes, dimensions and cost are confirmed in the written scope and quote.',
+};

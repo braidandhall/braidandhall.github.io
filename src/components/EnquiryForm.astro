@@ -1,6 +1,6 @@
 ---
 import { resolveEnquiryConfig } from '../lib/formspree';
-import { projectTypes, designStages, budgetRanges, timings } from '../data/enquiry-options';
+import { subjects, projectTypes, designStages, budgetRanges, timings } from '../data/enquiry-options';
 
 const config = resolveEnquiryConfig();
 ---
@@ -33,6 +33,18 @@ const config = resolveEnquiryConfig();
         <p class="form-note">All fields are required unless marked optional.</p>
 
         <div class="form-grid">
+          <div class="field full">
+            <label for="subject">What is your enquiry about?</label>
+            <select id="subject" name="_subject" required aria-describedby="subject-error">
+              {subjects.map((s) => (
+                <option value={s.value} data-key={s.key} selected={s.key === 'project'}>
+                  {s.label}
+                </option>
+              ))}
+            </select>
+            <p class="field-error" id="subject-error" hidden />
+          </div>
+
           <div class="field">
             <label for="name">Your name</label>
             <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" />
@@ -54,9 +66,11 @@ const config = resolveEnquiryConfig();
             <p class="field-error" id="email-error" hidden />
           </div>
 
-          <div class="field">
+          <div class="field" data-project-only>
             <label for="project_location">Project postcode or area</label>
-            <p class="hint" id="project_location-hint">For example EH10 or Morningside. A full address is not needed yet.</p>
+            <p class="hint" id="project_location-hint">
+              For example G2, EH10 or AB10. A full address is not needed yet. Only needed for project enquiries.
+            </p>
             <input
               id="project_location"
               name="project_location"
@@ -68,7 +82,7 @@ const config = resolveEnquiryConfig();
             <p class="field-error" id="project_location-error" hidden />
           </div>
 
-          <div class="field">
+          <div class="field" data-project-only>
             <label for="project_type">Project type</label>
             <p class="hint" id="project_type-hint">Choose &ldquo;Unsure&rdquo; if you are not certain yet.</p>
             <select id="project_type" name="project_type" required aria-describedby="project_type-hint project_type-error">
@@ -79,8 +93,11 @@ const config = resolveEnquiryConfig();
           </div>
 
           <div class="field full">
-            <label for="message">About your project</label>
-            <p class="hint" id="message-hint">A few sentences is enough: what you would like to change, and why.</p>
+            <label for="message">Your message</label>
+            <p class="hint" id="message-hint">
+              For a project, a few sentences is enough: what you would like to change, and why. For anything else,
+              tell us how we can help.
+            </p>
             <textarea
               id="message"
               name="message"
@@ -92,8 +109,8 @@ const config = resolveEnquiryConfig();
           </div>
         </div>
 
-        <fieldset class="optional-group" style="border:0;padding:0;margin:0;min-width:0">
-          <legend class="mini-label" style="padding:0;margin-bottom:1rem">Optional details</legend>
+        <fieldset class="optional-group" data-project-only style="border:0;padding:0;margin:0;min-width:0">
+          <legend class="mini-label" style="padding:0;margin-bottom:1rem">Optional project details</legend>
           <div class="form-grid">
             <div class="field">
               <label for="phone">Phone <span class="opt">(optional)</span></label>
@@ -123,20 +140,19 @@ const config = resolveEnquiryConfig();
           </div>
         </fieldset>
 
-        <input type="hidden" name="_subject" value="Braid & Hall project enquiry" />
         <div class="hp" aria-hidden="true">
           <label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
         </div>
 
         <div class="submit-row">
           <p class="form-note" id="privacy-note">
-            We use your details to respond to your enquiry. They are sent to Braid &amp; Hall by email through our
+            We use your details to respond to your message. They are sent to Braid &amp; Hall by email through our
             form provider, Formspree. This site uses no analytics or tracking cookies. Read our
             <a href="/privacy/">privacy policy</a>.
           </p>
           <div>
             <button class="btn btn--primary" type="submit" id="submit-button" aria-describedby="privacy-note">
-              Send enquiry
+              Send message
             </button>
           </div>
         </div>

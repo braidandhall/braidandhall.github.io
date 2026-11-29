@@ -1,9 +1,10 @@
 /**
  * Leadership Team - single source for the homepage preview and the About page.
  *
- * Portraits: only Lex Sobrinho's approved portrait may be published. Every other
- * card must use the decorative placeholder tile (initials only). Do not add
- * portraits for anyone else without explicit written approval from that person.
+ * Portraits: only portraits that the person (or Lex on their behalf) has approved for the website may be
+ * published. Currently that is Lex Sobrinho only. Every other card uses the decorative placeholder tile
+ * (initials only). To add a portrait: crop 4:5, re-encode to WebP with ALL metadata stripped, add it to
+ * public/images/, add it to ALLOWED_RASTER in scripts/check-dist.mjs and record it in docs/IMAGE-SOURCES.md.
  */
 export interface Person {
   name: string;
@@ -35,17 +36,17 @@ export const leadership: Person[] = [
     },
   },
   {
-    name: 'Thiago Wondrak',
-    title: 'Operations Director',
-    remit: 'Coordinates schedules, team capacity, suppliers and procurement.',
-    initials: 'TW',
-  },
-  {
     name: 'Izabela Westfal',
     title: 'Technical Director, Structural Engineering',
     remit:
       'Leads structural engineering and coordinates technical design with the appointed architect and construction team.',
     initials: 'IW',
+  },
+  {
+    name: 'Thiago Wondrak',
+    title: 'Operations Director',
+    remit: 'Coordinates schedules, team capacity, suppliers and procurement.',
+    initials: 'TW',
   },
   {
     name: 'Peter Szalai',

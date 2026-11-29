@@ -5,10 +5,23 @@ export const site = {
   brandLine: 'Home Extensions & Renovations. Carefully Managed.',
   /** Shorter descriptor used in the masthead. */
   descriptor: 'Home Extensions & Renovations',
-  coverage: 'Edinburgh and the Lothians',
+  coverage: 'Scotland',
   primaryCta: { label: 'Discuss your project', href: '/contact/' },
-  lastUpdated: '28 November 2026',
+  lastUpdated: '29 November 2026',
 } as const;
+
+/** Registered office. Shown in the footer and the privacy policy. */
+export const office = {
+  oneLine: '48 West George Street, 2nd Floor, Glasgow, G2 1BP, Scotland',
+  lines: ['48 West George Street', '2nd Floor', 'Glasgow', 'G2 1BP', 'Scotland'],
+} as const;
+
+/**
+ * Company registration number. Set this string once it is known; until then a visible
+ * placeholder is shown in the footer and the privacy policy, and the build warns.
+ */
+export const companyNumber: string | null = null;
+export const companyNumberText = companyNumber ?? '[to be added]';
 
 /**
  * Flip to `true` only once permissioned case studies are published on /projects/.

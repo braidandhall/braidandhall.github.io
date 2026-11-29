@@ -54,10 +54,11 @@ const routeOf = (file) => {
 const BRAND = 'Braid & Hall';
 const BRAND_LINE = 'Home Extensions & Renovations. Carefully Managed.';
 const CTA = 'Discuss your project';
+const OFFICE = '48 West George Street, 2nd Floor, Glasgow, G2 1BP, Scotland';
 const LEADERS = [
   ['Lex Sobrinho', 'Founder & Managing Director'],
-  ['Thiago Wondrak', 'Operations Director'],
   ['Izabela Westfal', 'Technical Director, Structural Engineering'],
+  ['Thiago Wondrak', 'Operations Director'],
   ['Peter Szalai', 'Creative Director'],
   ['Zoltan Szalai', 'Construction Director'],
   ['Marcin Weglicki', 'Director of Growth & Partnerships'],
@@ -101,7 +102,13 @@ for (const route of REQUIRED_ROUTES) {
 // Photographs: the only raster images allowed are the ones listed here. Never add stock photography or photographs
 // of buildings Braid & Hall did not build. Add a file here only for Braid & Hall's own completed work, with the
 // homeowner's permission, and record it in docs/IMAGE-SOURCES.md.
-const ALLOWED_RASTER = new Set(['images/lex-sobrinho-400.webp', 'images/lex-sobrinho-720.webp']);
+const ALLOWED_RASTER = new Set([
+  'images/lex-sobrinho-400.webp',
+  'images/lex-sobrinho-720.webp',
+  // Izabela Westfal: add her file only once Lex has supplied it and she has approved it for the website.
+  'images/izabela-westfal-400.webp',
+  'images/izabela-westfal-720.webp',
+]);
 for (const n of names) {
   if (/\.(webp|avif|jpe?g|gif|png)$/i.test(n) && !ALLOWED_RASTER.has(n)) {
     fail(n, 'photograph is not on the approved list (ALLOWED_RASTER in scripts/check-dist.mjs); only Braid & Hall\'s own work or the leadership portrait may be published');
@@ -109,7 +116,7 @@ for (const n of names) {
 }
 
 // Portrait derivatives: valid WebP, no EXIF / XMP / ICC chunks, no embedded Content Credentials.
-const portraits = files.filter((f) => /images\/lex-sobrinho-\d+\.webp$/.test(rel(f)));
+const portraits = files.filter((f) => /images\/(lex-sobrinho|izabela-westfal)-\d+\.webp$/.test(rel(f)));
 if (!portraits.length) fail('images', 'Lex portrait derivatives are missing');
 for (const f of portraits) {
   const buf = readFileSync(f);
@@ -278,13 +285,17 @@ for (const file of htmlFiles) {
   const ctas = doc.querySelectorAll('a.btn--primary').filter((a) => /discuss|send|home/i.test(a.text));
   for (const a of ctas) if (/discuss/i.test(a.text) && a.text.trim() !== CTA) fail(where, `CTA wording is "${a.text.trim()}", expected "${CTA}"`);
   if (!is404 && !doc.querySelector('footer a[href="/privacy/"]')) fail(where, 'footer does not link to the privacy policy');
+  const footerText = doc.querySelector('footer.site-footer')?.text.replace(/\s+/g, ' ') ?? '';
+  if (!footerText.includes(OFFICE)) fail(where, `footer does not show the office address "${OFFICE}"`);
+  if (!/Company registration number/.test(footerText)) fail(where, 'footer does not show the company registration number line');
+  if (/\[to be added\]/i.test(footerText) && where === 'index.html') warn(where, 'company registration number is still a placeholder ("[to be added]") in the footer');
+  if (/Edinburgh|Lothian/i.test(visible)) fail(where, 'stale Edinburgh/Lothians coverage wording; coverage is all of Scotland');
 
   // --- per-route content
   if (route === '/') {
     if (!visible.includes(BRAND_LINE)) fail(where, `homepage must contain the exact brand line "${BRAND_LINE}"`);
     if (!/Home extensions and renovations, carefully managed\./.test(doc.querySelector('h1')?.text ?? '')) fail(where, 'homepage h1 differs from the approved hero heading');
     if (!doc.querySelector('a[href="/about/#leadership-team"]')) fail(where, 'homepage must link to the Leadership Team');
-    if (!doc.querySelector('.hero-media .media-label') && /illustrative/i.test(doc.querySelector('.hero-media img')?.getAttribute('alt') ?? '')) fail(where, 'illustrative hero image is not labelled');
   }
   if (route === '/' || route === '/about/') {
     for (const [name, role] of LEADERS) {
@@ -292,19 +303,27 @@ for (const file of htmlFiles) {
       if (!visible.includes(role)) fail(where, `leadership title missing or altered: ${role}`);
     }
     const cards = doc.querySelectorAll('.person');
+    const order = cards.map((c) => c.querySelector('h3,h4')?.text.trim());
+    if (JSON.stringify(order) !== JSON.stringify(LEADERS.map((l) => l[0]))) fail(where, `leadership order is ${order.join(', ')}; expected ${LEADERS.map((l) => l[0]).join(', ')}`);
     if (cards.length !== 6) fail(where, `expected 6 leadership cards, found ${cards.length}`);
     const real = cards.filter((c) => c.querySelector('img'));
-    if (real.length > 1) fail(where, `only Lex's portrait may be published; found ${real.length} portraits`);
-    for (const c of real) if (!/lex-sobrinho/.test(c.querySelector('img').getAttribute('src'))) fail(where, 'a portrait other than Lex Sobrinho is published');
+    if (real.length > 2) fail(where, `only Lex's and (once supplied) Izabela's approved portraits may be published; found ${real.length}`);
+    for (const c of real) if (!/lex-sobrinho|izabela-westfal/.test(c.querySelector('img').getAttribute('src'))) fail(where, 'a portrait other than the approved ones is published');
     for (const c of cards.filter((c) => !c.querySelector('img'))) {
       const tile = c.querySelector('.portrait--placeholder');
       if (!tile || tile.getAttribute('aria-hidden') !== 'true') fail(where, 'placeholder tile missing or not decorative for assistive technology');
     }
     for (const c of cards) if (!c.querySelector('h3,h4')?.text.trim()) fail(where, 'leadership card name is not HTML heading text');
   }
+  if (route === '/privacy/') {
+    if (/To be confirmed|Draft pending/i.test(visible)) fail(where, 'privacy page still contains draft or "to be confirmed" markers');
+    if (!visible.includes(OFFICE)) fail(where, 'privacy page must show the office address');
+    if (!/Company registration number:/.test(visible)) fail(where, 'privacy page must show the company registration number line');
+    if (!doc.querySelector('a[href="/contact/?subject=privacy"]')) fail(where, 'privacy page must direct privacy requests to the webform');
+    if (/\[to be added\]/i.test(visible)) warn(where, 'company registration number is still a placeholder ("[to be added]")');
+  }
   if (route === '/about/' && !doc.querySelector('#leadership-team')) fail(where, '#leadership-team anchor missing');
   if (route === '/projects/') {
-    if (!/Illustrative project image/.test(visible)) fail(where, 'illustrative images must be labelled "Illustrative project image"');
     if (!/not completed Braid & Hall projects/i.test(visible)) fail(where, 'illustrative briefs must state they are not completed projects');
     if (!/Project Examples/.test(visible)) warn(where, 'page is not labelled "Project Examples" (only valid once approved case studies exist)');
   }
@@ -321,7 +340,7 @@ for (const file of htmlFiles) {
       const action = form.getAttribute('action') ?? '';
       if (!/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]{6,}$/.test(action)) fail(where, `form action is not a valid Formspree endpoint: ${action}`);
       if ((form.getAttribute('method') ?? '').toLowerCase() !== 'post') fail(where, 'form method must be POST');
-      for (const n of ['name', 'email', 'project_location', 'project_type', 'message']) {
+      for (const n of ['_subject', 'name', 'email', 'project_location', 'project_type', 'message']) {
         const el = form.querySelector(`[name="${n}"]`);
         if (!el) fail(where, `form field missing: ${n}`);
         else if (!el.hasAttribute('required')) fail(where, `form field should be required: ${n}`);
@@ -335,6 +354,15 @@ for (const file of htmlFiles) {
         else if (el.hasAttribute('required')) fail(where, `optional field is marked required: ${n}`);
       }
       if (!form.querySelector('[name="_gotcha"]')) fail(where, 'spam honeypot missing');
+      const subj = form.querySelector('select[name="_subject"]');
+      if (!subj) fail(where, 'subject selector (name="_subject") missing');
+      else {
+        const keys = subj.querySelectorAll('option').map((o) => o.getAttribute('data-key'));
+        if (!keys.includes('privacy')) fail(where, 'subject selector has no "Privacy request" option');
+        if (!keys.includes('project')) fail(where, 'subject selector has no "Project enquiry" option');
+        if (form.querySelector('input[type="hidden"][name="_subject"]')) fail(where, 'duplicate hidden _subject field');
+      }
+      if (form.querySelectorAll('[data-project-only]').length < 3) fail(where, 'project-only fields are not marked data-project-only');
       if (!doc.querySelector('#privacy-note a[href="/privacy/"]')) fail(where, 'privacy notice with policy link must sit by the submit button');
       console.log(`  contact form: READY (${action})`);
     } else if (doc.querySelector('[data-enquiry-state="unavailable"]')) {

@@ -1,31 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site } from '../data/site';
-
-/**
- * Privacy policy status. Set to true ONLY after Lex has confirmed every item
- * listed under `pending` below (controller identity, lawful basis, retention,
- * transfers and a privacy contact). While false, a visible draft notice is shown.
- */
-const confirmedByOwner = false;
-
-const pending = [
-  'The legal name, address and registration details of the business that controls your data',
-  'The lawful basis for using enquiry data',
-  'How long enquiry data is kept',
-  'The safeguards that apply to any transfer of data outside the UK',
-  'A contact address for privacy requests',
-];
+import { site, office, companyNumberText } from '../data/site';
 ---
 
 <Base
   title="Privacy"
   path="/privacy/"
-  description="How Braid & Hall uses the details you send through the project enquiry form, where they go and how to exercise your rights."
+  description="How Braid & Hall uses the details you send through the website enquiry form, where they go and how to exercise your rights."
 >
   <div class="wrap page-head">
     <p class="eyebrow">Privacy</p>
-    <h1>How we use your enquiry details.</h1>
+    <h1>How we use your details.</h1>
     <p class="lead">
       This explains what happens to the information you send us through this website, and the choices you have.
       Last updated {site.lastUpdated}.
@@ -35,35 +20,30 @@ const pending = [
   <section class="section section--ruled" style="padding-top:clamp(2.5rem,5vw,4rem)">
     <div class="wrap">
       <div class="prose stack" style="--stack:2.25rem">
-        {
-          !confirmedByOwner && (
-            <div class="notice" role="note">
-              <p>
-                <strong>Draft pending confirmation.</strong> This notice describes how the website works today. The
-                points marked <span class="tbc">To be confirmed</span> are being finalised and will be completed
-                before the enquiry form accepts live enquiries:
-              </p>
-              <ul class="tick-list">
-                {pending.map((p) => <li>{p}</li>)}
-              </ul>
-            </div>
-          )
-        }
-
         <section aria-labelledby="who">
           <h2 id="who" style="font-size:1.6rem;margin-bottom:.75rem">Who we are</h2>
           <p>
-            This website is run by Braid &amp; Hall, a residential construction firm serving {site.coverage}.
-            {!confirmedByOwner && <> Controller details: <span class="tbc">To be confirmed</span>.</>}
+            This website is run by Braid &amp; Hall, a residential construction firm serving {site.coverage}. We
+            decide how and why the details you send us are used.
           </p>
+          <address style="font-style:normal;margin-top:1rem">
+            <strong>Braid &amp; Hall</strong><br />
+            {office.oneLine}<br />
+            Company registration number: {companyNumberText}
+          </address>
         </section>
 
         <section aria-labelledby="what">
           <h2 id="what" style="font-size:1.6rem;margin-bottom:.75rem">What we collect</h2>
-          <p>When you send an enquiry through the form, we receive:</p>
+          <p>When you send a message through the form, we receive:</p>
           <ul class="tick-list" style="margin-top:.75rem">
-            <li>your name, email address, project postcode or area, project type and a short description of your project;</li>
-            <li>anything else you choose to tell us: a phone number, design stage, budget range or preferred timing.</li>
+            <li>
+              the subject you choose, your name, your email address and your message;
+            </li>
+            <li>
+              for a project enquiry, the project postcode or area and project type, plus anything optional you
+              choose to add: a phone number, design stage, budget range or preferred timing.
+            </li>
           </ul>
           <p>
             Please do not include sensitive personal information, bank details or your full home address. We will ask
@@ -72,25 +52,30 @@ const pending = [
         </section>
 
         <section aria-labelledby="why">
-          <h2 id="why" style="font-size:1.6rem;margin-bottom:.75rem">Why we use it</h2>
+          <h2 id="why" style="font-size:1.6rem;margin-bottom:.75rem">Why we use it, and our lawful basis</h2>
           <p>
-            We use your details to read and respond to your enquiry, to discuss your project with you and to arrange
+            We use your details to read and respond to your message, to discuss your project with you and to arrange
             a first conversation. We do not use them for marketing lists, advertising or profiling.
-            {!confirmedByOwner && <> Lawful basis: <span class="tbc">To be confirmed</span>.</>}
+          </p>
+          <p>
+            Our lawful basis is that you have asked us to take steps towards a project before any contract is made,
+            and that we have a legitimate interest in responding to enquiries and running our business. For privacy
+            requests and general questions, our legitimate interest is in dealing with your message properly.
           </p>
         </section>
 
         <section aria-labelledby="where">
           <h2 id="where" style="font-size:1.6rem;margin-bottom:.75rem">Where your details go</h2>
           <p>
-            The enquiry form is provided by Formspree, a third-party form service. When you send the form, your
-            details go to Formspree, which stores the submission and emails it to Braid &amp; Hall. Formspree acts as
-            a service provider for us. If you send the form with JavaScript switched off, your browser will show a
-            confirmation page hosted by Formspree, which has its own privacy policy.
+            The form is provided by Formspree, a third-party form service. When you send the form, your details go to
+            Formspree, which stores the submission and emails it to Braid &amp; Hall. Formspree acts as a service
+            provider for us. If you send the form with JavaScript switched off, your browser will show a confirmation
+            page hosted by Formspree, which has its own privacy policy.
           </p>
           <p>
-            Formspree&rsquo;s servers may be outside the UK.
-            {!confirmedByOwner && <> Transfer safeguards: <span class="tbc">To be confirmed</span>.</>}
+            Formspree&rsquo;s servers may be outside the UK, for example in the United States. Where details are
+            transferred outside the UK, we rely on the safeguards that UK data protection law requires. You can ask us
+            for more information using the contact route below.
           </p>
           <p>
             This website is hosted on GitHub Pages. Like most web hosts, GitHub may process technical information
@@ -109,8 +94,9 @@ const pending = [
         <section aria-labelledby="keep">
           <h2 id="keep" style="font-size:1.6rem;margin-bottom:.75rem">How long we keep it</h2>
           <p>
-            {confirmedByOwner ? '' : <span class="tbc">To be confirmed</span>}
-            {!confirmedByOwner && ' '}We keep enquiry details for as long as we need them for the purposes above.
+            We keep your details only for as long as we need them to deal with your message. If an enquiry does not
+            lead to a project, we delete it once it is no longer needed to respond to you. If it does lead to a
+            project, we keep the relevant records for as long as our contract with you and the law require.
           </p>
         </section>
 
@@ -127,15 +113,9 @@ const pending = [
         <section aria-labelledby="contact-privacy">
           <h2 id="contact-privacy" style="font-size:1.6rem;margin-bottom:.75rem">Contacting us about your data</h2>
           <p>
-            {
-              confirmedByOwner ? (
-                'Contact details for privacy requests are published here.'
-              ) : (
-                <>
-                  Contact address for privacy requests: <span class="tbc">To be confirmed</span>.
-                </>
-              )
-            }
+            To make a privacy request or ask a question about your data, use the
+            <a href="/contact/?subject=privacy">enquiry form</a> and choose &ldquo;Privacy request&rdquo; as the
+            subject. You can also write to us at our office address above.
           </p>
         </section>
       </div>

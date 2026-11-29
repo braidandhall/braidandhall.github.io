@@ -9,15 +9,14 @@ import { heroCopy, serviceRoutes, processSteps, budgetItems, illustrativeBriefs 
 
 /**
  * Hero image slot. Today it is an original illustration, labelled as such.
- * To use a real, permissioned photograph: add the optimised file to public/images/,
- * update src/width/height/alt here and set `illustrative` to false.
+ * To use a photograph of Braid & Hall's own completed work (with the homeowner's permission): add the
+ * optimised file to public/images/, add it to ALLOWED_RASTER in scripts/check-dist.mjs, update src/width/height/alt.
  */
 const hero = {
   src: '/images/hero-illustrative-extension.svg',
   width: 1200,
   height: 1100,
   alt: 'Illustrative drawing of a contemporary glazed kitchen extension joined to the back of a traditional stone house.',
-  illustrative: true,
 };
 
 const budgetPreview = budgetItems.slice(0, 6);
@@ -27,13 +26,13 @@ const budgetPreview = budgetItems.slice(0, 6);
   title={`${site.name} | ${site.brandLine}`}
   fullTitle
   path="/"
-  description="Kitchen extensions and structural renovations in Edinburgh and the Lothians. Start with an idea or bring your plans, with a named contact and regular updates."
+  description="Kitchen extensions and structural renovations across Scotland. Start with an idea or bring your plans, with a named contact and regular updates."
 >
   <!-- Hero -->
   <section class="hero" aria-labelledby="hero-heading">
     <div class="hero-panel">
       <div class="inner">
-        <p class="eyebrow">{site.coverage}</p>
+        <p class="eyebrow">Across Scotland</p>
         <h1 id="hero-heading">{heroCopy.heading}</h1>
         <p class="lead">{heroCopy.lead}</p>
         <div class="actions">
@@ -51,7 +50,6 @@ const budgetPreview = budgetItems.slice(0, 6);
         fetchpriority="high"
         decoding="async"
       />
-      {hero.illustrative && <figcaption class="media-label">Illustrative project image</figcaption>}
     </figure>
   </section>
 
@@ -95,8 +93,8 @@ const budgetPreview = budgetItems.slice(0, 6);
         <h2 id="projects-heading">What a brief and a build can look like.</h2>
         <p class="lead">
           Two illustrative briefs show how we describe a project: the original brief, the technical challenge, the
-          scope and the outcome. They are drawings, not completed Braid &amp; Hall projects. Permissioned case
-          studies will follow.
+          scope and the outcome. They are drawings, not completed Braid &amp; Hall projects. We also bring a design to
+          life with drawings, 3D models and video, so you can see it before you commit.
         </p>
       </div>
       <div class="grid-2">

@@ -8,19 +8,21 @@
 type FieldEl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
 const FIELD_LABELS: Record<string, string> = {
+  _subject: 'what your enquiry is about',
   name: 'your name',
   email: 'your email address',
   project_location: 'the project postcode or area',
   project_type: 'a project type',
-  message: 'a short description of your project',
+  message: 'your message',
 };
 
 const REQUIRED_MESSAGES: Record<string, string> = {
+  _subject: 'Select what your enquiry is about.',
   name: 'Enter your name.',
   email: 'Enter your email address.',
   project_location: 'Enter the project postcode or area.',
   project_type: 'Select a project type.',
-  message: 'Tell us a little about your project.',
+  message: 'Enter your message.',
 };
 
 const TIMEOUT_MS = 20000;
@@ -121,6 +123,10 @@ function init() {
   function validate(): { text: string; fieldId: string }[] {
     const problems: { text: string; fieldId: string }[] = [];
     for (const el of fields) {
+      if (el.disabled) {
+        setFieldError(el, '');
+        continue;
+      }
       const message = messageFor(el);
       setFieldError(el, message);
       if (message) problems.push({ text: message, fieldId: el.id });
@@ -137,10 +143,35 @@ function init() {
     el.addEventListener('change', recheck);
   }
 
+  // Subject drives which fields apply. Only "Project enquiry" shows (and requires) the project fields.
+  // Hidden fields are disabled so they are neither validated nor sent.
+  const subject = document.getElementById('subject') as HTMLSelectElement | null;
+  const projectOnly = Array.from(form.querySelectorAll<HTMLElement>('[data-project-only]'));
+  const projectControls = projectOnly.flatMap((c) => Array.from(c.querySelectorAll<FieldEl>('input, select, textarea')));
+  for (const c of projectControls) c.dataset.wasRequired = String(c.required);
+
+  function applySubject() {
+    const isProject = !subject || subject.selectedOptions[0]?.dataset.key === 'project';
+    for (const c of projectOnly) c.hidden = !isProject;
+    for (const c of projectControls) {
+      c.disabled = !isProject;
+      c.required = isProject && c.dataset.wasRequired === 'true';
+      if (!isProject) setFieldError(c, '');
+    }
+  }
+  if (subject) {
+    const wanted = new URLSearchParams(window.location.search).get('subject')?.toLowerCase();
+    const match = wanted && Array.from(subject.options).find((o) => o.dataset.key === wanted);
+    if (match) subject.value = match.value;
+    subject.addEventListener('change', applySubject);
+    form.addEventListener('reset', () => window.setTimeout(applySubject, 0));
+    applySubject();
+  }
+
   function setPending(on: boolean) {
     pending = on;
     submit.setAttribute('aria-disabled', String(on));
-    submit.textContent = on ? 'Sending...' : 'Send enquiry';
+    submit.textContent = on ? 'Sending...' : 'Send message';
     submit.style.opacity = on ? '0.6' : '';
     submit.style.cursor = on ? 'progress' : '';
   }
@@ -157,7 +188,7 @@ function init() {
       showSummary(
         problems.length === 1 ? 'There is a problem' : `There are ${problems.length} problems`,
         problems,
-        'Please fix the following, then send your enquiry again.',
+        'Please fix the following, then send your message again.',
       );
       return;
     }
@@ -165,7 +196,7 @@ function init() {
     setPending(true);
     showStatus('pending', (root) => {
       const p = document.createElement('p');
-      p.textContent = 'Sending your enquiry...';
+      p.textContent = 'Sending your message...';
       root.append(p);
     });
 
@@ -195,14 +226,14 @@ function init() {
           'success',
           (root) => {
             const h = document.createElement('h3');
-            h.textContent = 'Thank you. Your enquiry has been sent.';
+            h.textContent = 'Thank you. Your message has been sent.';
             const p = document.createElement('p');
-            p.textContent = 'We will reply by email to talk about your project and what happens next.';
+            p.textContent = 'We will reply by email.';
             const again = document.createElement('button');
             again.type = 'button';
             again.className = 'btn';
             again.style.marginTop = '1rem';
-            again.textContent = 'Send another enquiry';
+            again.textContent = 'Send another message';
             again.addEventListener('click', () => {
               hideStatus();
               form.hidden = false;
@@ -226,11 +257,11 @@ function init() {
           items.push({ text: message, fieldId: el.id });
         }
         hideStatus();
-        showSummary('There is a problem', items, 'The form service could not accept your enquiry. Your answers have been kept.');
+        showSummary('There is a problem', items, 'The form service could not accept your message. Your answers have been kept.');
       } else {
         hideStatus();
         showSummary(
-          'We could not send your enquiry',
+          'We could not send your message',
           [],
           `The form service returned an error (${response.status}). Your answers have been kept. Please try again in a few minutes.`,
         );
@@ -239,7 +270,7 @@ function init() {
       hideStatus();
       const timedOut = error instanceof DOMException && error.name === 'AbortError';
       showSummary(
-        'We could not send your enquiry',
+        'We could not send your message',
         [],
         timedOut
           ? 'The request took too long. Your answers have been kept. Please check your connection and try again.'

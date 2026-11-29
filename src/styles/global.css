@@ -543,26 +543,6 @@ main:focus {
     min-height: 100%;
   }
 }
-.media-label {
-  position: absolute;
-  left: 1rem;
-  bottom: 1rem;
-  background: var(--pearl);
-  color: var(--ink);
-  padding: 0.35rem 0.75rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.figure-label {
-  margin-top: 0.6rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
 
 /* ---- Cards and rules ---- */
 .ruled {
@@ -946,6 +926,24 @@ main:focus {
   color: var(--ink-soft);
   max-width: none;
 }
+.footer-brand .office {
+  margin-top: 1rem;
+  font-style: normal;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.footer-brand .office-label {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.footer-brand .office-label:first-child {
+  margin-top: 0;
+}
 .footer-col h2 {
   font-family: var(--font-sans);
   font-size: 0.78rem;
@@ -1101,15 +1099,6 @@ main:focus {
   width: 1px;
   height: 1px;
   overflow: hidden;
-}
-.tbc {
-  display: inline-block;
-  padding: 0.05rem 0.5rem;
-  border: 1px solid var(--ink);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 /* ---- Subnav (About page) ---- */

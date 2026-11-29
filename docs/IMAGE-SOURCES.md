@@ -4,8 +4,8 @@ Keep this record up to date whenever an image is added, replaced or removed.
 
 | Asset | Where used | Source | Permission / licence | Notes |
 | :-- | :-- | :-- | :-- | :-- |
-| `public/images/hero-illustrative-extension.svg` | Homepage hero | Original vector drawing created for this site. No third-party imagery. | Created for Braid & Hall. No licence restrictions. | Shown with the label "Illustrative project image". Replace with a permissioned photograph when available. |
-| `src/components/PlanExtension.astro` | Project Examples, homepage thumbnail | Original plan drawing created for this site. | Created for Braid & Hall. | Labelled "Illustrative project image" / "Illustrative brief". Not a real project. |
+| `public/images/hero-illustrative-extension.svg` | Homepage hero | Original vector drawing created for this site. No third-party imagery. | Created for Braid & Hall. No licence restrictions. | No caption overlay. The alt text describes it as an illustrative drawing and the Projects page states the briefs are not completed projects. Replace with a photograph of Braid & Hall's own work, with the homeowner's permission, when available. |
+| `src/components/PlanExtension.astro` | Project Examples, homepage thumbnail | Original plan drawing created for this site. | Created for Braid & Hall. | Tagged "Illustrative brief"; the Projects page states these are not real projects. |
 | `src/components/PlanRemodel.astro` | Project Examples, homepage thumbnail | Original plan drawing created for this site. | Created for Braid & Hall. | As above. |
 | `public/images/lex-sobrinho-400.webp`, `lex-sobrinho-720.webp` | Leadership Team card for Lex Sobrinho | Portrait supplied by Lex Sobrinho for his own card. | Supplied by the subject for this use. | Cropped 4:5 around the face and re-encoded to WebP. All metadata removed, including an embedded Content Credentials (C2PA) manifest present in the original. The original is not in the repository. |
 | `public/favicon.svg` | Browser tab icon | Original: letter "B" in a system serif on ink blue. | Created for Braid & Hall. | |
@@ -14,7 +14,7 @@ Keep this record up to date whenever an image is added, replaced or removed.
 
 ## Not used
 
-- No portraits of any other director. Their cards use a decorative placeholder tile with initials.
+- No portrait of any other director yet. Their cards use a decorative placeholder tile with initials. Izabela Westfal's portrait is pending: the file was not found; add it only with her approval.
 - No stock photography, and no photographs of any building Braid & Hall did not build. This is a firm rule: do not add
   stock or third-party images of houses, even where the licence permits it.
 - No client or project photography has been published yet. Add it only for Braid & Hall's own completed work, with the
