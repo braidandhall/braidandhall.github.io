@@ -1,0 +1,348 @@
+#!/usr/bin/env node
+/**
+ * Pre-deploy checks. Walks the real build output in dist/ and exits non-zero on any failure.
+ *
+ *   npm run build && npm run check
+ *
+ * What it enforces (see README "Checks"):
+ *  - every HTML file carries exactly the noindex robots tag and no conflicting index directive
+ *  - robots.txt is crawlable, no sitemap is advertised or shipped
+ *  - canonical URLs, titles, descriptions, headings, landmarks, skip link, image dimensions and alt text
+ *  - internal links and in-page anchors resolve; no mixed content; no third-party hosts
+ *  - brand spelling, the exact brand line, all six leadership names and titles
+ *  - Lex's portrait is the only portrait, and the published derivative carries no metadata
+ *  - no credentials, private source assets or confidential working material in the output
+ *  - the enquiry form is either a valid Formspree endpoint or an honest unavailable state
+ */
+import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
+import { join, relative, extname, dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parse } from 'node-html-parser';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const dist = process.env.DIST_DIR ? resolve(process.env.DIST_DIR) : join(root, 'dist');
+const ORIGIN = 'https://braidandhall.uk';
+
+const failures = [];
+const warnings = [];
+const fail = (where, msg) => failures.push(`${where}: ${msg}`);
+const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
+
+if (!existsSync(dist)) {
+  console.error('dist/ not found. Run "npm run build" first.');
+  process.exit(1);
+}
+
+/* ------------------------------------------------------------------ helpers */
+const walk = (dir) =>
+  readdirSync(dir).flatMap((name) => {
+    const p = join(dir, name);
+    return statSync(p).isDirectory() ? walk(p) : [p];
+  });
+const files = walk(dist);
+const rel = (p) => relative(dist, p).split('\\').join('/');
+const htmlFiles = files.filter((f) => extname(f) === '.html');
+
+const routeOf = (file) => {
+  const r = rel(file);
+  if (r === 'index.html') return '/';
+  if (r === '404.html') return null;
+  return '/' + r.replace(/index\.html$/, '');
+};
+
+/* --------------------------------------------------------- expected content */
+const BRAND = 'Braid & Hall';
+const BRAND_LINE = 'Home Extensions & Renovations. Carefully Managed.';
+const CTA = 'Discuss your project';
+const LEADERS = [
+  ['Lex Sobrinho', 'Founder & Managing Director'],
+  ['Thiago Wondrak', 'Operations Director'],
+  ['Izabela Westfal', 'Technical Director, Structural Engineering'],
+  ['Peter Szalai', 'Creative Director'],
+  ['Zoltan Szalai', 'Construction Director'],
+  ['Marcin Weglicki', 'Director of Growth & Partnerships'],
+];
+const REQUIRED_ROUTES = ['/', '/services/', '/projects/', '/how-we-work/', '/about/', '/contact/', '/privacy/'];
+
+// Material that must never be published until Lex approves it. Remove an entry only after approval.
+const CONFIDENTIAL = ['business plan', 'cost target', 'qualification range', 'provisional fee', 'shareholder', 'equity', 'lorem ipsum', 'todo', 'fixme'];
+const UNAPPROVED_CLAIMS = [
+  'award-winning', 'award winning', 'accredited', 'guarantee', 'warranty', 'testimonial', 'years of experience',
+  'fully insured', 'checkatrade', 'federation of master builders', 'niceic', 'trustpilot', '5-star', 'five-star',
+];
+const ALLOWED_HOSTS = new Set(['braidandhall.uk', 'formspree.io', 'ico.org.uk', 'www.w3.org']);
+const SECRET_PATTERNS = [
+  /gh[pousr]_[A-Za-z0-9]{20,}/, /github_pat_[A-Za-z0-9_]{20,}/, /AKIA[0-9A-Z]{16}/,
+  /-----BEGIN [A-Z ]*PRIVATE KEY-----/, /xox[baprs]-[A-Za-z0-9-]{10,}/,
+];
+
+/* ---------------------------------------------------------- dist-level checks */
+const names = new Set(files.map(rel));
+if (!names.has('404.html')) fail('dist', '404.html is missing');
+if (!names.has('robots.txt')) fail('dist', 'robots.txt is missing');
+else {
+  const robots = readFileSync(join(dist, 'robots.txt'), 'utf8');
+  if (/^\s*disallow:\s*\/\s*$/im.test(robots)) fail('robots.txt', 'must stay crawlable (no "Disallow: /") so crawlers can read the noindex tag');
+  if (/^\s*sitemap:/im.test(robots)) fail('robots.txt', 'must not advertise a sitemap until indexing is approved');
+}
+for (const n of names) {
+  if (/(^|\/)sitemap[^/]*\.xml$/i.test(n)) fail(n, 'no sitemap may ship until indexing is approved');
+  if (/\.(png|jpe?g|heic|psd|tiff?|env|md|map)$/i.test(n)) fail(n, 'unexpected source/private file type in the deploy output');
+  if (/lex-sobrinho\.png/i.test(n)) fail(n, 'private source portrait must not be published');
+}
+for (const need of ['fonts/baskervville-latin-400-normal.woff2', 'fonts/inter-latin-wght-normal.woff2', 'fonts/LICENSE-Baskervville-OFL.txt', 'fonts/LICENSE-Inter-OFL.txt', 'favicon.svg']) {
+  if (!names.has(need)) fail('dist', `${need} is missing`);
+}
+for (const route of REQUIRED_ROUTES) {
+  const f = route === '/' ? 'index.html' : `${route.slice(1)}index.html`;
+  if (!names.has(f)) fail('dist', `route ${route} has no ${f}`);
+}
+
+// Portrait derivatives: valid WebP, no EXIF / XMP / ICC chunks, no embedded Content Credentials.
+const portraits = files.filter((f) => /images\/lex-sobrinho-\d+\.webp$/.test(rel(f)));
+if (!portraits.length) fail('images', 'Lex portrait derivatives are missing');
+for (const f of portraits) {
+  const buf = readFileSync(f);
+  if (buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WEBP') {
+    fail(rel(f), 'not a valid WebP file');
+    continue;
+  }
+  let off = 12;
+  const chunks = [];
+  while (off + 8 <= buf.length) {
+    chunks.push(buf.toString('ascii', off, off + 4));
+    off += 8 + buf.readUInt32LE(off + 4) + (buf.readUInt32LE(off + 4) % 2);
+  }
+  const banned = chunks.filter((c) => ['EXIF', 'XMP ', 'ICCP'].includes(c));
+  if (banned.length) fail(rel(f), `contains metadata chunk(s): ${banned.join(', ')}`);
+  if (/c2pa|jumb|caBX|Adobe|<x:xmpmeta/i.test(buf.toString('latin1'))) fail(rel(f), 'contains embedded provenance/XMP metadata');
+}
+for (const f of files.filter((f) => /\.(webp|svg|avif)$/.test(f))) {
+  if (statSync(f).size > 150 * 1024) warn(rel(f), `image is ${(statSync(f).size / 1024).toFixed(0)} KB (budget 150 KB)`);
+}
+const jsBytes = files.filter((f) => f.endsWith('.js')).reduce((n, f) => n + statSync(f).size, 0);
+if (jsBytes > 30 * 1024) warn('dist', `client JavaScript is ${(jsBytes / 1024).toFixed(1)} KB (budget 30 KB)`);
+
+// Secrets and third-party hosts across every text asset.
+for (const f of files.filter((f) => /\.(html|css|js|svg|txt|json|xml)$/.test(f))) {
+  const text = readFileSync(f, 'utf8');
+  for (const re of SECRET_PATTERNS) if (re.test(text)) fail(rel(f), `looks like a credential (${re})`);
+  // Licence text files only mention URLs; they are never loaded, so only resource-bearing files are scanned.
+  if (/\.(html|css|js|svg)$/.test(f)) {
+    for (const m of text.matchAll(/https?:\/\/([a-z0-9.-]+)/gi)) {
+      const host = m[1].toLowerCase();
+      if (!ALLOWED_HOSTS.has(host) && !host.endsWith('.braidandhall.uk')) fail(rel(f), `third-party or unexpected host referenced: ${host}`);
+    }
+  }
+  if (/localhost|127\.0\.0\.1/.test(text)) fail(rel(f), 'references localhost (development mock leaked into the build?)');
+}
+
+/* ------------------------------------------------------------- per-page checks */
+const pages = new Map(); // route -> { root, ids }
+for (const file of htmlFiles) {
+  const where = rel(file);
+  const html = readFileSync(file, 'utf8');
+  const doc = parse(html, { comment: false });
+  const route = routeOf(file);
+  const is404 = where === '404.html';
+  pages.set(route ?? '/404.html', { doc, ids: new Set(doc.querySelectorAll('[id]').map((n) => n.getAttribute('id'))) });
+
+  // --- noindex (the hard requirement)
+  const head = doc.querySelector('head');
+  if (!head) { fail(where, 'no <head>'); continue; }
+  const robotsMetas = head.querySelectorAll('meta').filter((m) => /^(robots|googlebot|bingbot|slurp)$/i.test(m.getAttribute('name') ?? ''));
+  const robotsOnly = robotsMetas.filter((m) => /^robots$/i.test(m.getAttribute('name')));
+  if (robotsOnly.length !== 1) fail(where, `expected exactly one <meta name="robots">, found ${robotsOnly.length}`);
+  for (const m of robotsMetas) {
+    const tokens = (m.getAttribute('content') ?? '').toLowerCase().split(/[\s,]+/).filter(Boolean);
+    if (!tokens.includes('noindex')) fail(where, `<meta name="${m.getAttribute('name')}"> lacks noindex (content="${m.getAttribute('content')}")`);
+    for (const bad of ['index', 'all']) if (tokens.includes(bad)) fail(where, `conflicting index directive "${bad}" in <meta name="${m.getAttribute('name')}">`);
+  }
+  if (robotsOnly[0] && robotsOnly[0].getAttribute('content') !== 'noindex') warn(where, `robots content is "${robotsOnly[0].getAttribute('content')}", expected exactly "noindex"`);
+  if (head.querySelectorAll('meta[http-equiv]').some((m) => /x-robots-tag/i.test(m.getAttribute('http-equiv') ?? ''))) fail(where, 'X-Robots-Tag meta found; use only the robots meta');
+  if (!/<meta name="robots" content="noindex">/i.test(html)) fail(where, 'serialised HTML does not contain the exact tag <meta name="robots" content="noindex">');
+  if (/<meta[^>]+name=["']robots["'][^>]*>/i.test(html.slice(html.indexOf('</head>')))) fail(where, 'robots meta found outside <head>');
+
+  // --- document basics
+  if (doc.querySelector('html')?.getAttribute('lang') !== 'en-GB') fail(where, 'html lang must be en-GB');
+  const title = doc.querySelector('title')?.text.trim();
+  if (!title) fail(where, 'missing <title>');
+  else if (!title.includes(BRAND) && !is404) fail(where, `title does not mention ${BRAND}`);
+  const desc = head.querySelector('meta[name="description"]')?.getAttribute('content');
+  if (!desc || desc.length < 50) fail(where, 'meta description missing or too short');
+  else if (desc.length > 200) warn(where, `meta description is ${desc.length} characters`);
+  const canon = head.querySelector('link[rel="canonical"]')?.getAttribute('href');
+  if (is404) { if (canon) fail(where, '404 page must not declare a canonical URL'); }
+  else if (canon !== ORIGIN + route) fail(where, `canonical is "${canon}", expected "${ORIGIN + route}"`);
+  if (!head.querySelector('link[rel="icon"]')) fail(where, 'no favicon link');
+
+  // --- landmarks, skip link, headings
+  if (doc.querySelectorAll('main').length !== 1) fail(where, 'expected exactly one <main>');
+  if (!doc.querySelector('header.site-header') || !doc.querySelector('footer.site-footer')) fail(where, 'missing shared header or footer');
+  const skip = doc.querySelector('a.skip-link');
+  if (!skip || skip.getAttribute('href') !== '#main' || !doc.querySelector('main#main')) fail(where, 'skip link or main#main target missing');
+  const nav = doc.querySelectorAll('nav');
+  for (const n of nav) if (!n.getAttribute('aria-label') && !n.getAttribute('aria-labelledby')) fail(where, 'a <nav> has no accessible name');
+  const headings = doc.querySelectorAll('h1,h2,h3,h4,h5,h6').map((h) => ({ level: Number(h.tagName[1]), text: h.text.trim() }));
+  if (headings.filter((h) => h.level === 1).length !== 1) fail(where, `expected exactly one <h1>, found ${headings.filter((h) => h.level === 1).length}`);
+  let prev = 0;
+  for (const h of headings) {
+    if (prev === 0 && h.level !== 1) fail(where, `first heading is h${h.level}, expected h1`);
+    if (prev && h.level > prev + 1) fail(where, `heading level jumps from h${prev} to h${h.level} at "${h.text.slice(0, 40)}"`);
+    if (!h.text) fail(where, `empty h${h.level}`);
+    prev = h.level;
+  }
+
+  // --- ids unique, aria references resolve
+  const idList = doc.querySelectorAll('[id]').map((n) => n.getAttribute('id'));
+  const dupes = idList.filter((id, i) => idList.indexOf(id) !== i);
+  if (dupes.length) fail(where, `duplicate id(s): ${[...new Set(dupes)].join(', ')}`);
+  const idSet = new Set(idList);
+  for (const n of doc.querySelectorAll('[aria-labelledby],[aria-describedby],[aria-controls]')) {
+    for (const attr of ['aria-labelledby', 'aria-describedby', 'aria-controls']) {
+      for (const ref of (n.getAttribute(attr) ?? '').split(/\s+/).filter(Boolean)) {
+        if (!idSet.has(ref)) fail(where, `${attr}="${ref}" points to a missing id`);
+      }
+    }
+  }
+
+  // --- images
+  for (const img of doc.querySelectorAll('img')) {
+    const src = img.getAttribute('src') ?? '';
+    if (!img.hasAttribute('alt')) fail(where, `<img src="${src}"> has no alt attribute`);
+    if (!img.getAttribute('width') || !img.getAttribute('height')) fail(where, `<img src="${src}"> lacks width/height (layout stability)`);
+    if (/^https?:/i.test(src)) fail(where, `<img> loads from a third party: ${src}`);
+    if (!existsSync(join(dist, src.replace(/^\//, '')))) fail(where, `<img src="${src}"> not found in output`);
+  }
+  for (const img of doc.querySelectorAll('img[loading="lazy"]')) if (img.closest?.('.hero-media')) fail(where, 'hero image must not be lazy-loaded');
+
+  // --- mixed content / external scripts
+  for (const el of doc.querySelectorAll('[src],[href],[action]')) {
+    for (const attr of ['src', 'href', 'action']) {
+      const v = el.getAttribute(attr);
+      if (v && /^http:\/\//i.test(v)) fail(where, `mixed/insecure URL in ${attr}: ${v}`);
+    }
+  }
+  for (const s of doc.querySelectorAll('script[src]')) if (/^https?:/i.test(s.getAttribute('src'))) fail(where, `external script: ${s.getAttribute('src')}`);
+
+  // --- visible text checks (brand, claims, confidentiality)
+  const textDoc = parse(html);
+  textDoc.querySelectorAll('script,style,svg').forEach((n) => n.remove());
+  const visible = textDoc.querySelector('body')?.text.replace(/\s+/g, ' ') ?? '';
+  const searchable = `${visible} ${title ?? ''} ${desc ?? ''}`;
+  if (/\bbraid\s+(and|\+)\s+hall\b/i.test(searchable) || /braid&(amp;)?hall/i.test(searchable) || /\bBraid\s*&\s*hall\b/.test(searchable) || /\bbraid\s*&\s*Hall\b/.test(searchable)) {
+    fail(where, `brand misspelt; must always be "${BRAND}"`);
+  }
+  const lower = searchable.toLowerCase();
+  for (const term of CONFIDENTIAL) if (lower.includes(term)) fail(where, `confidential/working term published: "${term}"`);
+  for (const term of UNAPPROVED_CLAIMS) if (lower.includes(term)) fail(where, `unapproved claim term published: "${term}" (remove until Lex approves)`);
+
+  // --- links
+  for (const a of doc.querySelectorAll('a[href]')) {
+    const href = a.getAttribute('href');
+    if (!href || /^(mailto:|tel:)/i.test(href)) continue;
+    if (/^https?:\/\//i.test(href)) {
+      const host = new URL(href).hostname;
+      if (!ALLOWED_HOSTS.has(host)) fail(where, `link to unexpected external host: ${href}`);
+      continue;
+    }
+    if (href.startsWith('#')) {
+      if (href.length > 1 && !idSet.has(href.slice(1))) fail(where, `in-page anchor ${href} has no target`);
+      continue;
+    }
+    if (!href.startsWith('/')) { fail(where, `relative link "${href}" (use clean root-relative URLs)`); continue; }
+    const [path, hash] = href.split('#');
+    const clean = path.split('?')[0];
+    const target = clean === '/' ? 'index.html' : clean.endsWith('/') ? `${clean.slice(1)}index.html` : clean.slice(1);
+    if (!names.has(target)) fail(where, `broken internal link ${href}`);
+    else if (hash && target.endsWith('.html')) {
+      const tdoc = parse(readFileSync(join(dist, target), 'utf8'));
+      if (!tdoc.querySelector(`[id="${hash}"]`)) fail(where, `link ${href}: anchor #${hash} not found on target page`);
+    }
+    if (clean !== '/' && !clean.endsWith('/') && !/\.[a-z0-9]+$/i.test(clean)) warn(where, `link ${href} lacks a trailing slash`);
+  }
+  // Main navigation labels must match pages that exist.
+  const mainNav = doc.querySelector('nav[aria-label="Main"]');
+  if (!mainNav) fail(where, 'main navigation missing');
+  else if (!mainNav.querySelector(`a[href="/contact/"].btn--primary`)) fail(where, 'primary CTA missing from the masthead');
+  const ctas = doc.querySelectorAll('a.btn--primary').filter((a) => /discuss|send|home/i.test(a.text));
+  for (const a of ctas) if (/discuss/i.test(a.text) && a.text.trim() !== CTA) fail(where, `CTA wording is "${a.text.trim()}", expected "${CTA}"`);
+  if (!is404 && !doc.querySelector('footer a[href="/privacy/"]')) fail(where, 'footer does not link to the privacy policy');
+
+  // --- per-route content
+  if (route === '/') {
+    if (!visible.includes(BRAND_LINE)) fail(where, `homepage must contain the exact brand line "${BRAND_LINE}"`);
+    if (!/Home extensions and renovations, carefully managed\./.test(doc.querySelector('h1')?.text ?? '')) fail(where, 'homepage h1 differs from the approved hero heading');
+    if (!doc.querySelector('a[href="/about/#leadership-team"]')) fail(where, 'homepage must link to the Leadership Team');
+    if (!doc.querySelector('.hero-media .media-label') && /illustrative/i.test(doc.querySelector('.hero-media img')?.getAttribute('alt') ?? '')) fail(where, 'illustrative hero image is not labelled');
+  }
+  if (route === '/' || route === '/about/') {
+    for (const [name, role] of LEADERS) {
+      if (!visible.includes(name)) fail(where, `leadership name missing: ${name}`);
+      if (!visible.includes(role)) fail(where, `leadership title missing or altered: ${role}`);
+    }
+    const cards = doc.querySelectorAll('.person');
+    if (cards.length !== 6) fail(where, `expected 6 leadership cards, found ${cards.length}`);
+    const real = cards.filter((c) => c.querySelector('img'));
+    if (real.length > 1) fail(where, `only Lex's portrait may be published; found ${real.length} portraits`);
+    for (const c of real) if (!/lex-sobrinho/.test(c.querySelector('img').getAttribute('src'))) fail(where, 'a portrait other than Lex Sobrinho is published');
+    for (const c of cards.filter((c) => !c.querySelector('img'))) {
+      const tile = c.querySelector('.portrait--placeholder');
+      if (!tile || tile.getAttribute('aria-hidden') !== 'true') fail(where, 'placeholder tile missing or not decorative for assistive technology');
+    }
+    for (const c of cards) if (!c.querySelector('h3,h4')?.text.trim()) fail(where, 'leadership card name is not HTML heading text');
+  }
+  if (route === '/about/' && !doc.querySelector('#leadership-team')) fail(where, '#leadership-team anchor missing');
+  if (route === '/projects/') {
+    if (!/Illustrative project image/.test(visible)) fail(where, 'illustrative images must be labelled "Illustrative project image"');
+    if (!/not completed Braid & Hall projects/i.test(visible)) fail(where, 'illustrative briefs must state they are not completed projects');
+    if (!/Project Examples/.test(visible)) warn(where, 'page is not labelled "Project Examples" (only valid once approved case studies exist)');
+  }
+  if (route === '/how-we-work/') {
+    if (!doc.querySelector('#faq')) fail(where, 'FAQ section missing from How We Work');
+    if (doc.querySelectorAll('.doc').length !== 3) fail(where, 'expected three labelled HTML examples (scope, weekly update, milestone record)');
+    if (doc.querySelectorAll('.doc .tag').some((t) => !/not a real project/i.test(t.text))) fail(where, 'an example is not labelled as an example');
+  }
+
+  // --- enquiry form
+  const form = doc.querySelector('form#enquiry-form');
+  if (route === '/contact/') {
+    if (form) {
+      const action = form.getAttribute('action') ?? '';
+      if (!/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]{6,}$/.test(action)) fail(where, `form action is not a valid Formspree endpoint: ${action}`);
+      if ((form.getAttribute('method') ?? '').toLowerCase() !== 'post') fail(where, 'form method must be POST');
+      for (const n of ['name', 'email', 'project_location', 'project_type', 'message']) {
+        const el = form.querySelector(`[name="${n}"]`);
+        if (!el) fail(where, `form field missing: ${n}`);
+        else if (!el.hasAttribute('required')) fail(where, `form field should be required: ${n}`);
+        else if (!doc.querySelector(`label[for="${el.getAttribute('id')}"]`)) fail(where, `form field "${n}" has no visible label`);
+      }
+      const em = form.querySelector('[name="email"]');
+      if (em && em.getAttribute('type') !== 'email') fail(where, 'email field must be type=email so Formspree sets the reply address');
+      for (const n of ['phone', 'budget_range', 'timing', 'design_stage']) {
+        const el = form.querySelector(`[name="${n}"]`);
+        if (!el) fail(where, `optional form field missing: ${n}`);
+        else if (el.hasAttribute('required')) fail(where, `optional field is marked required: ${n}`);
+      }
+      if (!form.querySelector('[name="_gotcha"]')) fail(where, 'spam honeypot missing');
+      if (!doc.querySelector('#privacy-note a[href="/privacy/"]')) fail(where, 'privacy notice with policy link must sit by the submit button');
+      console.log(`  contact form: READY (${action})`);
+    } else if (doc.querySelector('[data-enquiry-state="unavailable"]')) {
+      console.log('  contact form: UNAVAILABLE state rendered (no FORMSPREE_ENDPOINT configured). Submissions are off.');
+    } else {
+      fail(where, 'contact page has neither a valid form nor the unavailable state');
+    }
+  } else if (form) {
+    fail(where, 'enquiry form found outside /contact/');
+  }
+}
+
+/* --------------------------------------------------------------------- report */
+console.log(`\nChecked ${htmlFiles.length} HTML files and ${files.length} output files in dist/.`);
+for (const w of warnings) console.log(`  warning  ${w}`);
+if (failures.length) {
+  console.error(`\n${failures.length} check(s) FAILED:`);
+  for (const f of failures) console.error(`  x ${f}`);
+  process.exit(1);
+}
+console.log(`All checks passed${warnings.length ? ` (${warnings.length} warning${warnings.length > 1 ? 's' : ''})` : ''}.`);

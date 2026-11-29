@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1100" width="1200" height="1100" role="img" aria-label="Illustrative drawing of a contemporary glazed kitchen extension joined to a traditional stone house">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E6E0D3"/>
+      <stop offset="1" stop-color="#F4F0E7"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9FB1BE"/>
+      <stop offset="1" stop-color="#C9D5DC"/>
+    </linearGradient>
+    <linearGradient id="eaves" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#202D38" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#202D38" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="ashlar" width="64" height="30" patternUnits="userSpaceOnUse">
+      <rect width="64" height="30" fill="#DED5C4"/>
+      <path d="M0 15H64M0 30H64M32 0V15M0 15V30M64 15V30" stroke="#C7BBA6" stroke-width="1" fill="none"/>
+    </pattern>
+    <pattern id="slate" width="40" height="12" patternUnits="userSpaceOnUse">
+      <rect width="40" height="12" fill="#2F3D49"/>
+      <path d="M0 11.5H40M20 0V11.5" stroke="#3E4E5C" stroke-width="1" fill="none"/>
+    </pattern>
+    <pattern id="slats" width="12" height="10" patternUnits="userSpaceOnUse">
+      <rect width="12" height="10" fill="#9A7B54"/>
+      <path d="M.6 0V10" stroke="#7E6240" stroke-width="1.3"/>
+    </pattern>
+    <pattern id="paving" width="90" height="26" patternUnits="userSpaceOnUse">
+      <rect width="90" height="26" fill="#CDC3B1"/>
+      <path d="M0 .5H90M45 0V26" stroke="#B9AE9B" stroke-width="1"/>
+    </pattern>
+    <symbol id="sash" viewBox="0 0 74 120" preserveAspectRatio="none">
+      <rect x="1.5" y="1.5" width="71" height="117" fill="#B7C4CD" stroke="#202D38" stroke-width="3"/>
+      <path d="M25 1.5V118.5M49 1.5V118.5M1.5 31H72.5M1.5 90H72.5" stroke="#202D38" stroke-width="1.6" fill="none"/>
+      <path d="M1.5 60H72.5" stroke="#202D38" stroke-width="3.2"/>
+    </symbol>
+  </defs>
+
+  <!-- sky and distance -->
+  <rect width="1200" height="880" fill="url(#sky)"/>
+  <g fill="#C9CDB5" opacity=".7">
+    <ellipse cx="1010" cy="640" rx="210" ry="230"/>
+    <ellipse cx="60" cy="700" rx="130" ry="170"/>
+  </g>
+
+  <!-- ground -->
+  <rect y="880" width="1200" height="220" fill="#C4C8AD"/>
+  <rect x="230" y="880" width="780" height="54" fill="url(#paving)"/>
+  <path d="M230 880.5H1010" stroke="#9F9480" stroke-width="1.5"/>
+
+  <!-- traditional stone house -->
+  <rect x="56" y="350" width="638" height="150" fill="url(#slate)"/>
+  <path d="M56 350H694M56 500H694" stroke="#202D38" stroke-width="3"/>
+  <g>
+    <rect x="96" y="262" width="46" height="90" fill="url(#ashlar)" stroke="#BFB39F" stroke-width="1"/>
+    <rect x="90" y="252" width="58" height="12" fill="#EDE6D8" stroke="#BFB39F"/>
+    <rect x="102" y="230" width="12" height="22" fill="#B96A4A" opacity=".9"/>
+    <rect x="124" y="230" width="12" height="22" fill="#B96A4A" opacity=".9"/>
+    <rect x="608" y="262" width="46" height="90" fill="url(#ashlar)" stroke="#BFB39F" stroke-width="1"/>
+    <rect x="602" y="252" width="58" height="12" fill="#EDE6D8" stroke="#BFB39F"/>
+    <rect x="614" y="230" width="12" height="22" fill="#B96A4A" opacity=".9"/>
+    <rect x="636" y="230" width="12" height="22" fill="#B96A4A" opacity=".9"/>
+  </g>
+  <rect x="70" y="500" width="610" height="380" fill="url(#ashlar)"/>
+  <rect x="70" y="500" width="610" height="46" fill="url(#eaves)"/>
+  <rect x="70" y="868" width="610" height="12" fill="#CFC4B1"/>
+  <!-- first-floor windows -->
+  <g>
+    <rect x="130" y="536" width="90" height="12" fill="#EDE6D8" stroke="#BFB39F"/>
+    <rect x="330" y="536" width="90" height="12" fill="#EDE6D8" stroke="#BFB39F"/>
+    <rect x="530" y="536" width="90" height="12" fill="#EDE6D8" stroke="#BFB39F"/>
+    <use href="#sash" x="138" y="548" width="74" height="120"/>
+    <use href="#sash" x="338" y="548" width="74" height="120"/>
+    <use href="#sash" x="538" y="548" width="74" height="120"/>
+    <rect x="132" y="668" width="86" height="9" fill="#EDE6D8" stroke="#BFB39F"/>
+    <rect x="332" y="668" width="86" height="9" fill="#EDE6D8" stroke="#BFB39F"/>
+    <rect x="532" y="668" width="86" height="9" fill="#EDE6D8" stroke="#BFB39F"/>
+  </g>
+  <!-- ground-floor window (left of the extension) -->
+  <rect x="130" y="712" width="90" height="12" fill="#EDE6D8" stroke="#BFB39F"/>
+  <use href="#sash" x="138" y="724" width="74" height="104"/>
+  <rect x="132" y="828" width="86" height="9" fill="#EDE6D8" stroke="#BFB39F"/>
+
+  <!-- contemporary glazed extension -->
+  <rect x="300" y="728" width="72" height="152" fill="url(#slats)"/>
+  <rect x="372" y="728" width="458" height="144" fill="url(#glass)"/>
+  <!-- interior glimpsed through the glass -->
+  <g opacity=".55">
+    <rect x="386" y="800" width="96" height="72" fill="#6F7B88"/>
+    <rect x="522" y="808" width="178" height="64" fill="#5E6A77"/>
+  </g>
+  <rect x="518" y="800" width="186" height="9" fill="#F2EEE5"/>
+  <g stroke="#202D38" stroke-width="1.5" fill="#F2EEE5">
+    <path d="M566 750V782M616 750V782M666 750V782" fill="none"/>
+    <path d="M556 782H576L572 794H560ZM606 782H626L622 794H610ZM656 782H676L672 794H660Z"/>
+  </g>
+  <!-- reflections -->
+  <path d="M430 728L520 728L430 872L390 872Z M690 728L750 728L660 872L610 872Z" fill="#fff" opacity=".16"/>
+  <!-- frames -->
+  <g stroke="#202D38" fill="none">
+    <rect x="374" y="730" width="454" height="140" stroke-width="5"/>
+    <path d="M488 730V870M602 730V870M716 730V870" stroke-width="5"/>
+    <path d="M374 758H828" stroke-width="2.5"/>
+  </g>
+  <rect x="372" y="870" width="458" height="10" fill="#202D38"/>
+  <!-- flat roof, fascia and rooflight -->
+  <polygon points="500,706 524,684 676,684 700,706" fill="#C3D0D8" stroke="#202D38" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M542 684L530 706M584 684V706M626 684V706M658 684L670 706" stroke="#202D38" stroke-width="1.6"/>
+  <rect x="288" y="706" width="554" height="22" fill="#27333E"/>
+  <rect x="288" y="726" width="554" height="2.5" fill="#997A52"/>
+  <rect x="288" y="728" width="554" height="14" fill="url(#eaves)"/>
+
+  <!-- level datum -->
+  <g stroke="#202D38" stroke-width="1.5" fill="none" opacity=".7">
+    <path d="M18 880H56"/>
+    <path d="M30 864L42 864L36 876Z" fill="#202D38"/>
+  </g>
+
+  <!-- planting -->
+  <g>
+    <rect x="0" y="808" width="74" height="72" rx="30" fill="#A3AB8A"/>
+    <path d="M970 880V560" stroke="#6D6657" stroke-width="7" stroke-linecap="round"/>
+    <path d="M970 700L1000 640M970 740L938 676" stroke="#6D6657" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#A7AF8C">
+      <circle cx="970" cy="500" r="74"/>
+      <circle cx="912" cy="560" r="62"/>
+      <circle cx="1030" cy="562" r="64"/>
+      <circle cx="972" cy="606" r="66"/>
+    </g>
+    <g fill="#BBC2A2" opacity=".85">
+      <circle cx="944" cy="486" r="40"/>
+      <circle cx="1004" cy="544" r="36"/>
+    </g>
+    <g fill="#98A17E">
+      <ellipse cx="270" cy="944" rx="62" ry="24"/>
+      <ellipse cx="360" cy="958" rx="46" ry="19"/>
+      <ellipse cx="880" cy="950" rx="70" ry="26"/>
+      <ellipse cx="780" cy="966" rx="44" ry="17"/>
+    </g>
+    <g fill="#B2BA98">
+      <ellipse cx="250" cy="936" rx="30" ry="12"/>
+      <ellipse cx="896" cy="942" rx="34" ry="13"/>
+    </g>
+  </g>
+</svg>

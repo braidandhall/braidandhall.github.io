@@ -1,0 +1,257 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import {
+  processSteps,
+  changeControl,
+  milestoneEvidence,
+  budgetItems,
+  budgetNote,
+  faqs,
+} from '../data/content';
+---
+
+<Base
+  title="How We Work"
+  path="/how-we-work/"
+  description="Five stages from enquiry to handover: what you see and approve at each, how changes are recorded and approved, and what accompanies each milestone invoice."
+>
+  <div class="wrap page-head">
+    <p class="eyebrow">How We Work</p>
+    <h1>Five stages, each one visible to you.</h1>
+    <p class="lead">
+      A home project goes well when you always know what has been agreed, what is happening and what you are being
+      asked to decide. This is how we run one, from the first conversation to handover.
+    </p>
+    <p class="page-links">
+      <a href="#stages">The five stages</a>
+      <a href="#changes">Changes and invoices</a>
+      <a href="#examples">Examples</a>
+      <a href="#budget">Budget</a>
+      <a href="#faq">FAQ</a>
+    </p>
+  </div>
+
+  <section class="section section--ruled" id="stages" aria-labelledby="stages-heading" style="padding-top:clamp(2.5rem,5vw,4rem)">
+    <div class="wrap">
+      <h2 id="stages-heading" class="visually-hidden">The five stages</h2>
+      <ol>
+        {
+          processSteps.map((step) => (
+            <li class="step-detail" id={step.id}>
+              <div>
+                <span class="num">{step.number}</span>
+                <h3>{step.title}</h3>
+              </div>
+              <div class="step-body">
+                <div>
+                  <h4 class="mini-label">What happens</h4>
+                  <p>{step.happens}</p>
+                </div>
+                <div>
+                  <h4 class="mini-label">What you see</h4>
+                  <p>{step.youSee}</p>
+                </div>
+                <div>
+                  <h4 class="mini-label">What you approve</h4>
+                  <p>{step.youApprove}</p>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--limestone" id="changes" aria-labelledby="changes-heading">
+    <div class="wrap grid-2" style="align-items:start">
+      <div class="stack" style="--stack:1.25rem">
+        <p class="eyebrow">When the work changes</p>
+        <h2 id="changes-heading">Every change is written down and approved first.</h2>
+        <p class="measure">{changeControl.intro}</p>
+        <ol class="tick-list">
+          {changeControl.steps.map((s) => <li>{s}</li>)}
+        </ol>
+        <p class="measure">{changeControl.safety}</p>
+      </div>
+      <div class="stack" style="--stack:1.25rem">
+        <p class="eyebrow">Milestone invoices</p>
+        <h2>Evidence comes with every invoice.</h2>
+        <p class="measure">{milestoneEvidence.intro}</p>
+        <ul class="tick-list">
+          {milestoneEvidence.items.map((s) => <li>{s}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="examples" aria-labelledby="examples-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Examples</p>
+        <h2 id="examples-heading">What you would receive.</h2>
+        <p class="lead">
+          Three short examples of the documents you see. They are templates with placeholder content, not records
+          from a real project.
+        </p>
+      </div>
+
+      <div class="stack" style="--stack:2rem">
+        <!-- Scope -->
+        <article class="doc" aria-labelledby="doc-scope">
+          <div class="doc-head">
+            <h3 id="doc-scope">Scope of works (extract)</h3>
+            <span class="tag">Example, not a real project</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <caption class="visually-hidden">Example extract from a scope of works</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Area</th>
+                  <th scope="col">What is included</th>
+                  <th scope="col">Basis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Structural opening</th>
+                  <td>Steel beam and padstones to the engineer’s design, temporary support, making good</td>
+                  <td>Fixed</td>
+                </tr>
+                <tr>
+                  <th scope="row">Extension shell</th>
+                  <td>Foundations, insulated walls, flat roof with rooflight, glazed sliding doors</td>
+                  <td>Fixed</td>
+                </tr>
+                <tr>
+                  <th scope="row">Kitchen units and appliances</th>
+                  <td>Supply of units, worktops and appliances, fitted by us</td>
+                  <td>Allowance: you choose</td>
+                </tr>
+                <tr>
+                  <th scope="row">Floor finishes</th>
+                  <td>Supply and laying of your chosen flooring</td>
+                  <td>Allowance: you choose</td>
+                </tr>
+                <tr>
+                  <th scope="row">Garden landscaping</th>
+                  <td>Not included</td>
+                  <td>Excluded</td>
+                </tr>
+                <tr>
+                  <th scope="row">Contingency</th>
+                  <td>Held for unforeseen conditions. Used only with your approval</td>
+                  <td>Held, reported weekly</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Weekly update -->
+        <article class="doc" aria-labelledby="doc-weekly">
+          <div class="doc-head">
+            <h3 id="doc-weekly">Weekly update</h3>
+            <span class="tag">Example, not a real project</span>
+          </div>
+          <p><strong>Week 6.</strong> Rear extension, structure stage.</p>
+          <p class="doc-sub">Progress this week</p>
+          <ul class="tick-list">
+            <li>Steel beam installed and temporary supports removed.</li>
+            <li>Extension walls built to damp-proof course level.</li>
+          </ul>
+          <p class="doc-sub">Next week</p>
+          <ul class="tick-list">
+            <li>Roof structure and rooflight upstand.</li>
+          </ul>
+          <p class="doc-sub">Decisions needed from you</p>
+          <ul class="tick-list">
+            <li>Confirm the flooring selection by Friday so it can be ordered in time.</li>
+          </ul>
+          <p class="doc-sub">Changes</p>
+          <ul class="tick-list">
+            <li>Change 01 (additional socket positions) is awaiting your approval. Cost and programme effect stated in the attached change record.</li>
+          </ul>
+          <p class="muted" style="margin-top:1rem;font-size:.92rem">Dated photographs would be attached to a real update.</p>
+        </article>
+
+        <!-- Milestone record -->
+        <article class="doc" aria-labelledby="doc-milestone">
+          <div class="doc-head">
+            <h3 id="doc-milestone">Milestone record</h3>
+            <span class="tag">Example, not a real project</span>
+          </div>
+          <p><strong>Milestone 2.</strong> Structure complete.</p>
+          <p class="doc-sub">Completed against the agreed scope</p>
+          <ul class="tick-list">
+            <li>Structural opening formed and beam installed.</li>
+            <li>Extension walls and roof structure complete and weathertight.</li>
+          </ul>
+          <p class="doc-sub">Evidence attached</p>
+          <ul class="tick-list">
+            <li>Dated photographs of each completed item.</li>
+            <li>Inspection or sign-off documents that relate to this milestone, where they apply.</li>
+          </ul>
+          <p class="doc-sub">Approved changes since the previous milestone</p>
+          <ul class="tick-list">
+            <li>Change 01, approved by you, with its stated effect on cost and programme.</li>
+          </ul>
+          <p class="doc-sub">Amount due</p>
+          <p>£ [amount from the agreed schedule, plus any approved changes]</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--limestone" id="budget" aria-labelledby="budget-heading">
+    <div class="wrap grid-2" style="align-items:start">
+      <div class="stack" style="--stack:1.25rem">
+        <p class="eyebrow">Budget</p>
+        <h2 id="budget-heading">How a budget is built.</h2>
+        <p class="lead">
+          A single number rarely tells you much. A budget that separates the parts shows you what can move and why.
+        </p>
+        <p class="measure">{budgetNote}</p>
+      </div>
+      <dl class="defs">
+        {
+          budgetItems.map((item) => (
+            <div>
+              <dt>{item.term}</dt>
+              <dd>{item.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-heading">Common questions.</h2>
+        <p class="lead">
+          Answers depend on your project and the appointments agreed, so treat them as a starting point for our first
+          conversation.
+        </p>
+      </div>
+      <div class="faq">
+        {
+          faqs.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <div class="answer prose">
+                {f.a.map((para) => <p>{para}</p>)}
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

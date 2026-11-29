@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PlanExtension from '../components/PlanExtension.astro';
+import PlanRemodel from '../components/PlanRemodel.astro';
+import { projectsLabel } from '../data/site';
+import { illustrativeBriefs, caseStudyFormat, creditNote } from '../data/content';
+---
+
+<Base
+  title={projectsLabel}
+  path="/projects/"
+  description="Illustrative briefs for a rear kitchen extension and a ground-floor remodel, showing how Braid & Hall describes a project. Permissioned case studies will follow."
+>
+  <div class="wrap page-head">
+    <p class="eyebrow">{projectsLabel}</p>
+    <h1>How a project is described.</h1>
+    <p class="lead">
+      We will publish permissioned case studies here. Until then, these two illustrative briefs show how we set out
+      a project: the original brief, the technical challenge, the scope and the outcome.
+    </p>
+  </div>
+
+  <div class="wrap">
+    <div class="notice" role="note">
+      <p>
+        <strong>These are illustrative briefs, not completed Braid &amp; Hall projects.</strong> The drawings are
+        original illustrations. No photographs, clients or results are being claimed.
+      </p>
+    </div>
+  </div>
+
+  <section class="section" aria-label="Illustrative briefs" style="padding-top:clamp(2rem,4vw,3rem)">
+    <div class="wrap">
+      {
+        illustrativeBriefs.map((brief) => (
+          <article class="brief" id={brief.id} aria-labelledby={`${brief.id}-heading`}>
+            <div class="stack" style="--stack:1.5rem">
+              <p class="tag">Illustrative brief</p>
+              <h2 id={`${brief.id}-heading`} style="font-size:clamp(1.7rem,2vw+1rem,2.3rem)">{brief.title}</h2>
+              <div class="label-block">
+                <h3 class="mini-label">Original brief</h3>
+                <p>{brief.brief}</p>
+              </div>
+              <div class="label-block">
+                <h3 class="mini-label">Technical challenge</h3>
+                <p>{brief.challenge}</p>
+              </div>
+              <div class="label-block">
+                <h3 class="mini-label">Scope</h3>
+                <p>{brief.scope}</p>
+              </div>
+              <div class="label-block">
+                <h3 class="mini-label">Outcome the brief is aiming for</h3>
+                <p>{brief.outcome}</p>
+              </div>
+            </div>
+            <figure>
+              {brief.plan === 'extension' ? <PlanExtension /> : <PlanRemodel />}
+              <figcaption class="figure-label">Illustrative project image</figcaption>
+            </figure>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section section--limestone" aria-labelledby="format-heading">
+    <div class="wrap grid-2" style="align-items:start">
+      <div class="stack" style="--stack:1.25rem">
+        <p class="eyebrow">Case studies to come</p>
+        <h2 id="format-heading">What each case study will contain.</h2>
+        <p class="measure">{creditNote}</p>
+      </div>
+      <dl class="defs">
+        {
+          caseStudyFormat.map((f) => (
+            <div>
+              <dt>{f.term}</dt>
+              <dd>{f.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<script>
+  // Drawings keep a legible minimum width and scroll sideways on narrow screens.
+  // Only then do they become a keyboard-focusable, labelled scroll region.
+  const update = () => {
+    document.querySelectorAll<HTMLElement>('.plan').forEach((el) => {
+      if (el.closest('.thumb')) return;
+      if (el.scrollWidth > el.clientWidth + 1) {
+        el.tabIndex = 0;
+        el.setAttribute('role', 'group');
+        el.setAttribute('aria-label', 'Illustrative drawing. Scroll sideways to see all of it.');
+      } else {
+        el.removeAttribute('tabindex');
+        el.removeAttribute('role');
+        el.removeAttribute('aria-label');
+      }
+    });
+  };
+  update();
+  window.addEventListener('resize', update);
+</script>

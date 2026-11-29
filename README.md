@@ -1,0 +1,135 @@
+# Braid & Hall website
+
+Static brochure site for [braidandhall.uk](https://braidandhall.uk): Home Extensions & Renovations. Carefully Managed.
+Built with [Astro](https://astro.build) (static output), deployed to GitHub Pages by GitHub Actions.
+
+> **Indexing is OFF.** Every HTML page carries `<meta name="robots" content="noindex">`, emitted by the shared layout and
+> enforced in CI. This is an instruction to search engines, not access control: the live site and this public repository
+> remain reachable by anyone with the URL. Do not change this until Lex explicitly authorises indexing (see
+> [Turning indexing on later](#turning-indexing-on-later)).
+
+## Local development
+
+Requires the Node version in `.nvmrc` (24.22.3). Astro needs Node 22.23.4 or newer.
+
+```bash
+npm ci                # install exactly what package-lock.json specifies
+npm run dev           # dev server at http://localhost:4321
+npm run verify        # production build + all pre-deploy checks (what CI runs)
+npm run preview       # serve the built dist/ locally
+```
+
+Try the enquiry form states without touching the real form service:
+
+```bash
+npm run dev:mock      # site at http://localhost:4322 + a local stand-in for Formspree
+```
+
+In the "About your project" box, type `[mock-error]`, `[mock-validation]`, `[mock-network]` or `[mock-slow]` to simulate a
+provider error, a field error, a dropped connection or a slow response. Use dummy data only. The mock is ignored when `CI`
+is set and `check-dist` fails the build if `localhost` ever appears in the output.
+
+## Where things live
+
+| To change | Edit |
+| :-- | :-- |
+| Brand line, coverage, navigation, footer links, "Project Examples" vs "Projects" label | `src/data/site.ts` |
+| Leadership Team (names, titles, remits, portraits) | `src/data/leadership.ts` (single source for the homepage and About) |
+| Services, process stages, budget, FAQs, illustrative briefs | `src/data/content.ts` |
+| Enquiry form option lists | `src/data/enquiry-options.ts` |
+| Page layout and wording specific to one page | `src/pages/*.astro` |
+| Colours, type, spacing | `src/styles/global.css` (design tokens at the top) |
+| Privacy policy text and its "to be confirmed" items | `src/pages/privacy.astro` |
+| Hero image | `hero` constant at the top of `src/pages/index.astro` |
+
+Images live in `public/images/`. Record the source and permission of every image in
+[`docs/IMAGE-SOURCES.md`](docs/IMAGE-SOURCES.md) when you add or replace one. Fonts are self-hosted in `public/fonts/`
+with their licences.
+
+### Adding or replacing a photograph
+
+1. Export the photo at 2x its display size, as WebP (`cwebp -q 80 in.jpg -o public/images/name.webp`). Strip metadata
+   (`cwebp` does this unless you pass `-metadata`).
+2. Set `src`, `width`, `height` and `alt` in the `hero` constant, and set `illustrative: false` only for a real,
+   permissioned photograph of a Braid & Hall project.
+3. Never commit original/source files. `.gitignore` excludes `/Lex-Sobrinho.png` and `/source-assets/`.
+
+### Leadership portraits
+
+Only Lex Sobrinho's approved portrait is published. The other five cards use a decorative placeholder tile. `check-dist`
+fails the build if more than one portrait is published or if the portrait derivative contains EXIF, XMP, ICC or embedded
+Content Credentials (C2PA) metadata. The original supplied file carried a C2PA manifest, which is why the published
+derivatives are re-encoded from the cropped pixels only:
+
+```bash
+cwebp -crop 293 0 864 1080 -resize 720 900 -q 80 -m 6 -metadata none Lex-Sobrinho.png -o public/images/lex-sobrinho-720.webp
+cwebp -crop 293 0 864 1080 -resize 400 500 -q 80 -m 6 -metadata none Lex-Sobrinho.png -o public/images/lex-sobrinho-400.webp
+```
+
+## Enquiry form (Formspree)
+
+The form posts to Formspree. The endpoint is public configuration (it is visible in the HTML) and is set at build time:
+
+1. In Formspree, create the form and copy its endpoint, `https://formspree.io/f/<FORM_ID>`.
+2. In GitHub: **Settings > Secrets and variables > Actions > Variables > New repository variable**, name
+   `FORMSPREE_ENDPOINT`, value the endpoint. Re-run the **Build and deploy** workflow.
+3. In the Formspree dashboard (not in this repo), link and verify the recipient inbox and select it as the form's target
+   email. The recipient address is deliberately not stored in the site.
+4. After the production hostname works, optionally set Formspree's **Restrict to domain** to `braidandhall.uk`. The site
+   sends `Referrer-Policy: strict-origin-when-cross-origin` (via `<meta name="referrer">`), which is compatible. Submit
+   once from the live site with dummy data and confirm the email arrives.
+
+The endpoint is validated as `https://formspree.io/f/<id>`. If it is missing or invalid, the contact page shows an honest
+"not open yet" state with no active submission and no fake success message. With JavaScript disabled, the form still posts
+natively and Formspree shows its own confirmation page.
+
+## Deploying
+
+Pushing to `main` runs `.github/workflows/deploy.yml`: install from the lockfile, build, run `npm run check`, upload the
+Pages artifact and deploy through the `github-pages` environment. Pull requests build and check but never deploy.
+Third-party actions are pinned to commit SHAs.
+
+Repository settings that must stay as they are: **Pages > Source: GitHub Actions**, and the `github-pages` environment
+limited to the `main` branch. No `CNAME` file is needed with Actions deployments; the custom domain is set in Pages
+settings.
+
+### Domain and DNS (123 Reg)
+
+The domain is registered at 123-Reg and is served by `ns05.domaincontrol.com` / `ns06.domaincontrol.com`; edit records in
+the 123 Reg control panel under **Domain > DNS**. Leave any mail records and unrelated DNS entries alone.
+
+1. In GitHub, **organisation Settings > Pages > Add a domain** `braidandhall.uk`. GitHub shows a TXT challenge. Add it at
+   123 Reg with host `_github-pages-challenge-braidandhall` and the exact value shown. Keep it after verification.
+2. Replace the existing parking records for `@` and `www` with these (one record per value):
+
+   | Type | Host | Value |
+   | :-- | :-- | :-- |
+   | A | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+   | AAAA | `@` | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
+   | CNAME | `www` | `braidandhall.github.io` |
+
+3. In the repository **Settings > Pages**, set the custom domain to `braidandhall.uk`, wait for the DNS check, then tick
+   **Enforce HTTPS** once the certificate is issued.
+4. Verify: `node scripts/check-live.mjs https://braidandhall.uk`.
+
+## Checks
+
+`npm run check` walks the real `dist/` output and fails on: missing or conflicting noindex; a crawl-blocking robots.txt or
+any sitemap; wrong canonical URLs, titles, descriptions, heading order, landmarks or skip link; images without alt text or
+dimensions; broken links or anchors; mixed content and any third-party host; brand misspellings, the brand line, all six
+leadership names and titles; extra portraits or portrait metadata; credentials or private source files; confidential or
+unapproved-claim terms; and a malformed enquiry form. The term lists are at the top of `scripts/check-dist.mjs`.
+
+`node scripts/check-live.mjs <origin>` runs read-only checks against a deployed site (status codes, noindex in each live
+head, a real HTTP 404, robots, redirects).
+
+## Rolling back
+
+Every deploy is a workflow run on `main`. To restore an earlier version, either revert the offending commit
+(`git revert <sha>` and push) or open **Actions > Build and deploy**, choose the last good run and **Re-run all jobs**.
+The first release has no earlier deployment; to take the site down entirely, unpublish Pages in **Settings > Pages**.
+
+## Turning indexing on later
+
+Only on Lex's explicit written instruction: remove the robots meta tag from `src/layouts/Base.astro`, update the noindex
+checks in `scripts/check-dist.mjs` and `scripts/check-live.mjs`, add a sitemap, and re-verify. Until then, leave it alone.

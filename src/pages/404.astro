@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Page not found" description="The page you were looking for could not be found. Use these routes to return to the Braid & Hall homepage, services or contact page.">
+  <div class="wrap page-head" style="min-height:50vh">
+    <p class="eyebrow">Error 404</p>
+    <h1>This page could not be found.</h1>
+    <p class="lead">
+      The address may have been typed incorrectly, or the page may have moved. These routes will get you back on
+      track.
+    </p>
+    <ul class="actions" style="margin-top:2rem">
+      <li><a class="btn btn--primary" href="/">Home</a></li>
+      <li><a class="btn" href="/services/">Services</a></li>
+      <li><a class="btn" href={site.primaryCta.href}>Contact</a></li>
+    </ul>
+  </div>
+</Base>

@@ -1,0 +1,25 @@
+{
+  "name": "braidandhall-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static brochure site for Braid & Hall (braidandhall.uk).",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "dev:mock": "node scripts/dev-mock.mjs",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "node scripts/check-dist.mjs",
+    "verify": "npm run build && npm run check"
+  },
+  "dependencies": {
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "node-html-parser": "9.0.7"
+  }
+}

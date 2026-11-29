@@ -1,0 +1,150 @@
+---
+import { resolveEnquiryConfig } from '../lib/formspree';
+import { projectTypes, designStages, budgetRanges, timings } from '../data/enquiry-options';
+
+const config = resolveEnquiryConfig();
+---
+
+{
+  config.state === 'unavailable' ? (
+    <div class="notice" role="status" data-enquiry-state="unavailable">
+      <p>
+        <strong>The online enquiry form is not open yet.</strong>
+      </p>
+      <p>
+        We are not accepting enquiries through this website at the moment, and nothing you type here would be
+        sent anywhere. Please check back soon.
+      </p>
+    </div>
+  ) : (
+    <div data-enquiry-state="ready">
+      <div id="form-status" class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+      <div id="form-summary" class="form-summary" tabindex="-1" hidden></div>
+
+      <form
+        id="enquiry-form"
+        class="form"
+        method="POST"
+        action={config.action}
+        data-endpoint={config.action}
+        data-mock={config.mock ? 'true' : undefined}
+        accept-charset="utf-8"
+      >
+        <p class="form-note">All fields are required unless marked optional.</p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" />
+            <p class="field-error" id="name-error" hidden />
+          </div>
+
+          <div class="field">
+            <label for="email">Email address</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              inputmode="email"
+              spellcheck="false"
+              required
+              aria-describedby="email-error"
+            />
+            <p class="field-error" id="email-error" hidden />
+          </div>
+
+          <div class="field">
+            <label for="project_location">Project postcode or area</label>
+            <p class="hint" id="project_location-hint">For example EH10 or Morningside. A full address is not needed yet.</p>
+            <input
+              id="project_location"
+              name="project_location"
+              type="text"
+              autocomplete="postal-code"
+              required
+              aria-describedby="project_location-hint project_location-error"
+            />
+            <p class="field-error" id="project_location-error" hidden />
+          </div>
+
+          <div class="field">
+            <label for="project_type">Project type</label>
+            <p class="hint" id="project_type-hint">Choose &ldquo;Unsure&rdquo; if you are not certain yet.</p>
+            <select id="project_type" name="project_type" required aria-describedby="project_type-hint project_type-error">
+              <option value="" selected disabled>Select a project type</option>
+              {projectTypes.map((o) => <option value={o}>{o}</option>)}
+            </select>
+            <p class="field-error" id="project_type-error" hidden />
+          </div>
+
+          <div class="field full">
+            <label for="message">About your project</label>
+            <p class="hint" id="message-hint">A few sentences is enough: what you would like to change, and why.</p>
+            <textarea
+              id="message"
+              name="message"
+              rows="6"
+              maxlength="4000"
+              required
+              aria-describedby="message-hint message-error"></textarea>
+            <p class="field-error" id="message-error" hidden />
+          </div>
+        </div>
+
+        <fieldset class="optional-group" style="border:0;padding:0;margin:0;min-width:0">
+          <legend class="mini-label" style="padding:0;margin-bottom:1rem">Optional details</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="phone">Phone <span class="opt">(optional)</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+            </div>
+            <div class="field">
+              <label for="design_stage">Design stage <span class="opt">(optional)</span></label>
+              <select id="design_stage" name="design_stage">
+                <option value="">Select a stage</option>
+                {designStages.map((o) => <option value={o}>{o}</option>)}
+              </select>
+            </div>
+            <div class="field">
+              <label for="budget_range">Budget range <span class="opt">(optional)</span></label>
+              <select id="budget_range" name="budget_range">
+                <option value="">Select a range</option>
+                {budgetRanges.map((o) => <option value={o}>{o}</option>)}
+              </select>
+            </div>
+            <div class="field">
+              <label for="timing">Preferred timing <span class="opt">(optional)</span></label>
+              <select id="timing" name="timing">
+                <option value="">Select timing</option>
+                {timings.map((o) => <option value={o}>{o}</option>)}
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <input type="hidden" name="_subject" value="Braid & Hall project enquiry" />
+        <div class="hp" aria-hidden="true">
+          <label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <div class="submit-row">
+          <p class="form-note" id="privacy-note">
+            We use your details to respond to your enquiry. They are sent to Braid &amp; Hall by email through our
+            form provider, Formspree. This site uses no analytics or tracking cookies. Read our
+            <a href="/privacy/">privacy policy</a>.
+          </p>
+          <div>
+            <button class="btn btn--primary" type="submit" id="submit-button" aria-describedby="privacy-note">
+              Send enquiry
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  )
+}
+
+<script>
+  import '../scripts/enquiry-form';
+</script>

@@ -1,0 +1,84 @@
+---
+/** Illustrative plan: rear kitchen extension. Original drawing; not a real project. */
+interface Props {
+  /** Decorative thumbnail: hidden from assistive technology (the full labelled version is elsewhere). */
+  decorative?: boolean;
+}
+const { decorative = false } = Astro.props;
+---
+<div class="plan">
+  <svg viewBox="0 0 800 620" xmlns="http://www.w3.org/2000/svg" role={decorative ? undefined : 'img'} aria-labelledby={decorative ? undefined : 'plan-ext-title plan-ext-desc'} aria-hidden={decorative ? 'true' : undefined} focusable="false">
+    {!decorative && <title id="plan-ext-title">Illustrative plan of a rear kitchen extension</title>}
+    {!decorative && <desc id="plan-ext-desc">A house with a new single-storey extension at the back. A wide structural opening in the old rear wall joins the existing rooms to a new kitchen with an island and a dining table, glazed doors to the garden and a rooflight above.</desc>}
+    <defs>
+      <pattern id="hatch-ext" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="7" height="7" fill="#F5F1E9"/>
+        <path d="M0 0V7" stroke="#46525D" stroke-width="1.4"/>
+      </pattern>
+    </defs>
+    <style>
+      .t{font-family:var(--font-sans);font-size:17px;fill:#202D38}
+      .s{font-family:var(--font-sans);font-size:14.5px;fill:#46525D}
+      .k{font-family:var(--font-sans);font-size:13px;font-weight:600;letter-spacing:.1em;fill:#46525D;text-transform:uppercase}
+    </style>
+    <rect width="800" height="620" fill="#FBF9F5"/>
+    <!-- garden -->
+    <rect x="30" y="480" width="740" height="90" fill="#E7E8D8"/>
+    <text class="k" x="46" y="506">Garden</text>
+    <!-- existing house -->
+    <rect x="60" y="50" width="680" height="210" fill="#F5F1E9"/>
+    <path d="M300 56V254M520 56V254" stroke="#46525D" stroke-width="3" fill="none"/>
+    <text class="t" x="180" y="150" text-anchor="middle">Sitting room</text>
+    <text class="t" x="410" y="150" text-anchor="middle">Dining room</text>
+    <text class="t" x="630" y="150" text-anchor="middle">Existing kitchen</text>
+    <!-- existing walls (hatched) -->
+    <g fill="url(#hatch-ext)" stroke="#202D38" stroke-width="1.5">
+      <rect x="54" y="44" width="692" height="12"/>
+      <rect x="54" y="44" width="12" height="222"/>
+      <rect x="734" y="44" width="12" height="222"/>
+      <rect x="54" y="254" width="260" height="14"/>
+      <rect x="706" y="254" width="40" height="14"/>
+    </g>
+    <!-- new extension -->
+    <rect x="300" y="268" width="440" height="200" fill="#FFFFFF"/>
+    <g fill="#202D38">
+      <rect x="296" y="266" width="12" height="206"/>
+      <rect x="732" y="266" width="12" height="206"/>
+    </g>
+    <!-- glazed doors -->
+    <g stroke="#202D38" fill="none">
+      <rect x="296" y="466" width="448" height="9" fill="#C9D5DC" stroke-width="1.5"/>
+      <path d="M400 466V475M510 466V475M620 466V475" stroke-width="2.5"/>
+    </g>
+    <!-- opening in old rear wall -->
+    <path d="M314 261H706" stroke="#202D38" stroke-width="2.5" stroke-dasharray="14 5 3 5" fill="none"/>
+    <text class="s" x="320" y="287">Steel beam above new opening</text>
+    <!-- rooflight -->
+    <rect x="420" y="330" width="200" height="110" fill="none" stroke="#46525D" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <text class="s" x="520" y="456" text-anchor="middle">Rooflight above</text>
+    <!-- kitchen -->
+    <rect x="310" y="300" width="26" height="150" fill="#E3DBCF" stroke="#202D38" stroke-width="1.5"/>
+    <rect x="440" y="344" width="160" height="40" fill="#E3DBCF" stroke="#202D38" stroke-width="1.5"/>
+    <text class="t" x="520" y="369" text-anchor="middle">Island</text>
+    <rect x="662" y="330" width="62" height="100" fill="#FBF9F5" stroke="#202D38" stroke-width="1.5"/>
+    <text class="t" x="693" y="385" text-anchor="middle">Dining</text>
+    <g fill="#FBF9F5" stroke="#202D38" stroke-width="1.5">
+      <circle cx="650" cy="350" r="7"/><circle cx="650" cy="380" r="7"/><circle cx="650" cy="410" r="7"/>
+    </g>
+    <!-- north arrow -->
+    <g transform="translate(766,92)">
+      <circle r="16" fill="none" stroke="#46525D" stroke-width="1.2"/>
+      <path d="M0 -11L5 6L0 3L-5 6Z" fill="#46525D"/>
+    </g>
+    <!-- legend -->
+    <g transform="translate(46,590)">
+      <rect width="22" height="12" fill="url(#hatch-ext)" stroke="#202D38"/>
+      <text class="s" x="30" y="11">Existing wall</text>
+      <rect x="140" width="22" height="12" fill="#202D38"/>
+      <text class="s" x="170" y="11">New wall</text>
+      <path d="M260 6H292" stroke="#202D38" stroke-width="2.5" stroke-dasharray="14 5 3 5"/>
+      <text class="s" x="302" y="11">Beam above</text>
+      <text class="s" x="440" y="11">Illustrative plan, not to scale</text>
+    </g>
+  </svg>
+</div>

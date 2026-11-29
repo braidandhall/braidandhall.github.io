@@ -1,0 +1,5 @@
+# Every page carries <meta name="robots" content="noindex">.
+# This file stays crawlable on purpose so crawlers can read that tag.
+# No sitemap is advertised until indexing is approved.
+User-agent: *
+Allow: /

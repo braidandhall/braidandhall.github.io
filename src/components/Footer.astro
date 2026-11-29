@@ -1,0 +1,35 @@
+---
+import { footerLinks, site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="wordmark" href="/">
+          <span class="wordmark-name">Braid &amp; Hall</span>
+          <span class="visually-hidden"> - Home</span>
+        </a>
+        <p>{site.brandLine}</p>
+        <p class="coverage">Serving {site.coverage}.</p>
+      </div>
+      <nav class="footer-col" aria-labelledby="footer-explore">
+        <h2 id="footer-explore">Explore</h2>
+        <ul>
+          {footerLinks.explore.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="footer-enquire">
+        <h2 id="footer-enquire">Enquire</h2>
+        <ul>
+          {footerLinks.enquire.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-legal">
+      <span>&copy; {year} Braid &amp; Hall</span>
+      <span>Images marked &ldquo;Illustrative&rdquo; are drawings, not completed projects.</span>
+    </div>
+  </div>
+</footer>

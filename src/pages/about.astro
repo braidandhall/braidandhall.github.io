@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import LeadershipTeam from '../components/LeadershipTeam.astro';
+import { site } from '../data/site';
+---
+
+<Base
+  title="About"
+  path="/about/"
+  description="Braid & Hall is a residential construction firm managing kitchen extensions, structural remodelling and renovations across Edinburgh and the Lothians, with a named contact on every project."
+>
+  <div class="wrap page-head">
+    <p class="eyebrow">About</p>
+    <h1>A construction firm that keeps you informed.</h1>
+    <p class="lead">
+      Braid &amp; Hall is a residential construction firm. We manage kitchen extensions, ground-floor structural
+      remodelling and substantial home renovations across {site.coverage}.
+    </p>
+    <p class="page-links">
+      <a href="#firm">The firm</a>
+      <a href="#area">Where we work</a>
+      <a href="#contact-person">Your named contact</a>
+      <a href="#leadership-team">Leadership Team</a>
+    </p>
+  </div>
+
+  <section class="section section--ruled" id="firm" aria-labelledby="firm-heading" style="padding-top:clamp(2.5rem,5vw,4rem)">
+    <div class="wrap grid-2" style="align-items:start">
+      <div>
+        <h2 id="firm-heading">The firm</h2>
+      </div>
+      <div class="prose">
+        <p>
+          We take on home projects where the structure, the design and the build all need to work together: a
+          kitchen that opens to the garden, a ground floor that finally connects, a renovation that touches every
+          room.
+        </p>
+        <p>
+          You can start with an idea and let us coordinate the design team, or bring plans prepared by your own
+          architect. Either way the aim is the same: a clear scope, no surprises you have not agreed to, and a
+          finished home that works the way you wanted it to.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--limestone" id="area" aria-labelledby="area-heading">
+    <div class="wrap grid-2" style="align-items:start">
+      <div>
+        <h2 id="area-heading">Where we work</h2>
+      </div>
+      <div class="prose">
+        <p>
+          We work across Edinburgh and the Lothians. If you are not sure whether your address is within our area,
+          ask when you get in touch.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact-person" aria-labelledby="contact-heading">
+    <div class="wrap grid-2" style="align-items:start">
+      <div>
+        <h2 id="contact-heading">Why one named contact matters</h2>
+      </div>
+      <div class="prose">
+        <p>
+          On a home project, most frustrations come down to communication: who to ask, who decides, and whether
+          anyone has the full picture. Every Braid &amp; Hall project has one named client contact who knows the
+          scope, the programme and what has been agreed.
+        </p>
+        <p>
+          Behind that person is the Leadership Team below, with named site responsibility assigned on each job.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--limestone" id="leadership-team" aria-labelledby="leadership-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Leadership Team</p>
+        <h2 id="leadership-heading">The people who lead Braid &amp; Hall.</h2>
+        <p class="lead">Six directors, each with a clear area of responsibility.</p>
+      </div>
+      <LeadershipTeam />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

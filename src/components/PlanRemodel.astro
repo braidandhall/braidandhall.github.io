@@ -1,0 +1,83 @@
+---
+/** Illustrative plan: ground-floor remodel, existing and proposed. Original drawing; not a real project. */
+interface Props {
+  /** Decorative thumbnail: hidden from assistive technology (the full labelled version is elsewhere). */
+  decorative?: boolean;
+}
+const { decorative = false } = Astro.props;
+---
+<div class="plan">
+  <svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role={decorative ? undefined : 'img'} aria-labelledby={decorative ? undefined : 'plan-rem-title plan-rem-desc'} aria-hidden={decorative ? 'true' : undefined} focusable="false">
+    {!decorative && <title id="plan-rem-title">Illustrative ground-floor plans, existing and proposed</title>}
+    {!decorative && <desc id="plan-rem-desc">Two plans of the same ground floor. The existing plan has a hall, a small kitchen, a dining room and a sitting room, all separated by walls. In the proposed plan the walls between the kitchen, dining room and sitting room are opened up and supported by steel beams, while the hall and the chimney breast are kept.</desc>}
+    <defs>
+      <pattern id="hatch-rem" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="7" height="7" fill="#F5F1E9"/>
+        <path d="M0 0V7" stroke="#46525D" stroke-width="1.4"/>
+      </pattern>
+    </defs>
+    <style>
+      .t{font-family:var(--font-sans);font-size:17px;fill:#202D38}
+      .s{font-family:var(--font-sans);font-size:14.5px;fill:#46525D}
+      .k{font-family:var(--font-sans);font-size:13px;font-weight:600;letter-spacing:.1em;fill:#46525D;text-transform:uppercase}
+    </style>
+    <rect width="960" height="560" fill="#FBF9F5"/>
+
+    <!-- EXISTING -->
+    <text class="k" x="30" y="40">Existing ground floor</text>
+    <g transform="translate(30,60)">
+      <rect width="420" height="340" fill="#F5F1E9"/>
+      <g fill="url(#hatch-rem)" stroke="#202D38" stroke-width="1.5">
+        <rect x="-6" y="-6" width="432" height="12"/><rect x="-6" y="334" width="432" height="12"/>
+        <rect x="-6" y="-6" width="12" height="352"/><rect x="414" y="-6" width="12" height="352"/>
+        <!-- partitions -->
+        <rect x="144" y="6" width="9" height="130"/><rect x="144" y="176" width="9" height="158"/>
+        <rect x="153" y="164" width="95" height="9"/><rect x="288" y="164" width="126" height="9"/>
+        <rect x="272" y="6" width="9" height="158"/>
+        <!-- chimney breast -->
+        <rect x="372" y="236" width="42" height="64"/>
+      </g>
+      <text class="t" x="75" y="236" text-anchor="middle">Hall</text>
+      <text class="t" x="208" y="100" text-anchor="middle">Kitchen</text>
+      <text class="t" x="343" y="100" text-anchor="middle">Dining</text>
+      <text class="t" x="262" y="262" text-anchor="middle">Sitting room</text>
+      <text class="s" x="393" y="316" text-anchor="middle">Chimney</text>
+    </g>
+
+    <!-- PROPOSED -->
+    <text class="k" x="510" y="40">Proposed ground floor</text>
+    <g transform="translate(510,60)">
+      <rect width="420" height="340" fill="#F5F1E9"/>
+      <g fill="url(#hatch-rem)" stroke="#202D38" stroke-width="1.5">
+        <rect x="-6" y="-6" width="432" height="12"/><rect x="-6" y="334" width="432" height="12"/>
+        <rect x="-6" y="-6" width="12" height="352"/><rect x="414" y="-6" width="12" height="352"/>
+        <!-- retained hall wall with door gap -->
+        <rect x="144" y="6" width="9" height="130"/><rect x="144" y="176" width="9" height="158"/>
+        <!-- short nibs remain where walls were opened -->
+        <rect x="153" y="164" width="22" height="9"/><rect x="392" y="164" width="22" height="9"/>
+        <rect x="272" y="6" width="9" height="22"/><rect x="272" y="142" width="9" height="22"/>
+        <!-- chimney breast kept -->
+        <rect x="372" y="236" width="42" height="64"/>
+      </g>
+      <!-- steel beams (dashed = above) -->
+      <g stroke="#202D38" stroke-width="3" stroke-dasharray="14 5 3 5" fill="none">
+        <path d="M153 168.500H414"/>
+        <path d="M276.500 28V142"/>
+      </g>
+      <text class="t" x="75" y="236" text-anchor="middle">Hall</text>
+      <text class="t" x="210" y="100" text-anchor="middle">Kitchen</text>
+      <text class="t" x="345" y="100" text-anchor="middle">Dining</text>
+      <text class="t" x="262" y="262" text-anchor="middle">Sitting room</text>
+      <text class="s" x="393" y="316" text-anchor="middle">Chimney</text>
+    </g>
+
+    <!-- legend -->
+    <g transform="translate(30,450)">
+      <rect width="22" height="12" fill="url(#hatch-rem)" stroke="#202D38"/>
+      <text class="s" x="32" y="11">Wall</text>
+      <path d="M110 6H142" stroke="#202D38" stroke-width="3" stroke-dasharray="14 5 3 5"/>
+      <text class="s" x="152" y="11">Steel beam above, to the engineer’s design</text>
+    </g>
+    <text class="s" x="30" y="505">Illustrative plans, not to scale. Not a completed Braid &amp; Hall project.</text>
+  </svg>
+</div>

@@ -1,0 +1,42 @@
+---
+import { leadership } from '../data/leadership';
+
+interface Props {
+  /** Compact cards (name and title only) for the homepage preview. */
+  compact?: boolean;
+  /** Heading level for each person's name. */
+  headingLevel?: 'h3' | 'h4';
+}
+const { compact = false, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<ul class:list={['team-grid', !compact && 'team-grid--full']}>
+  {
+    leadership.map((person) => (
+      <li class="person">
+        {person.portrait ? (
+          <div class="portrait">
+            <img
+              src={person.portrait.src}
+              srcset={person.portrait.srcset}
+              sizes="(min-width: 900px) 360px, (min-width: 480px) 45vw, 90vw"
+              width={person.portrait.width}
+              height={person.portrait.height}
+              alt={person.portrait.alt}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        ) : (
+          <div class="portrait portrait--placeholder" aria-hidden="true">
+            <span class="initials">{person.initials}</span>
+          </div>
+        )}
+        <Heading>{person.name}</Heading>
+        <p class="role">{person.title}</p>
+        {!compact && <p class="remit">{person.remit}</p>}
+      </li>
+    ))
+  }
+</ul>

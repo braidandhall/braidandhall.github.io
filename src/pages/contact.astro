@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+---
+
+<Base
+  title="Discuss your project"
+  path="/contact/"
+  description="Send a short project enquiry to Braid & Hall. Tell us where the project is, what you would like to do and how far your plans have got."
+>
+  <div class="wrap page-head">
+    <p class="eyebrow">Contact</p>
+    <h1>Discuss your project.</h1>
+    <p class="lead">
+      A short enquiry is enough to start. We will reply by email to talk through what you would like to do and which
+      route suits you.
+    </p>
+  </div>
+
+  <section class="section section--ruled" aria-labelledby="enquiry-heading" style="padding-top:clamp(2.5rem,5vw,4rem)">
+    <div class="wrap" style="display:grid;gap:clamp(2rem,5vw,4rem)" id="enquiry-layout">
+      <aside class="stack" style="--stack:1.5rem" aria-labelledby="include-heading">
+        <h2 id="include-heading" style="font-size:1.6rem">What to include</h2>
+        <ul class="tick-list">
+          <li>Where the project is: a postcode or area is enough.</li>
+          <li>What you would like to do: a kitchen extension, a structural remodel or a renovation.</li>
+          <li>How far your plans have got: an idea, an architect, or drawings.</li>
+          <li>Your preferred timing and budget range, if you are comfortable sharing them.</li>
+          <li>Anything that may affect approvals, such as a listed building or a conservation area.</li>
+        </ul>
+        <p class="muted">
+          You do not need to send drawings or your full address now. We will ask for those later.
+        </p>
+        <p>
+          Not sure what to expect? Read the <a href="/how-we-work/#faq">frequently asked questions</a>.
+        </p>
+      </aside>
+
+      <div>
+        <h2 id="enquiry-heading" style="font-size:1.6rem;margin-bottom:1.5rem">Your enquiry</h2>
+        <EnquiryForm />
+      </div>
+    </div>
+  </section>
+
+  <style>
+    @media (min-width: 62rem) {
+      #enquiry-layout {
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+        align-items: start;
+      }
+    }
+  </style>
+</Base>

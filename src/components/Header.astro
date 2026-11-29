@@ -1,0 +1,84 @@
+---
+import { nav, site } from '../data/site';
+
+interface Props {
+  currentPath: string;
+}
+const { currentPath } = Astro.props;
+
+const isCurrent = (href: string) => {
+  if (href.includes('#')) return false;
+  return currentPath === href || (href !== '/' && currentPath.startsWith(href));
+};
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="/">
+      <span class="wordmark-name">Braid &amp; Hall</span>
+      <span class="wordmark-descriptor">{site.descriptor}</span>
+      <span class="visually-hidden"> - Home</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+      Menu
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul class="nav-list">
+        {
+          nav.map((item) => (
+            <li class:list={[item.children && 'has-sub']}>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+              {item.children && (
+                <ul class="subnav" aria-label={`${item.label} pages`}>
+                  {item.children.map((child) => (
+                    <li>
+                      <a href={child.href}>{child.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+      <a class="btn btn--primary nav-cta" href={site.primaryCta.href}>{site.primaryCta.label}</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const nav = document.getElementById('site-nav');
+
+  if (toggle && nav) {
+    const setOpen = (open: boolean) => {
+      nav.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+
+  // Desktop submenu: Escape dismisses it without moving focus away (WCAG 1.4.13).
+  document.querySelectorAll<HTMLElement>('.has-sub').forEach((item) => {
+    item.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        item.classList.add('is-dismissed');
+        item.querySelector<HTMLElement>(':scope > a')?.focus();
+      }
+    });
+    item.addEventListener('mouseleave', () => item.classList.remove('is-dismissed'));
+    item.addEventListener('focusout', (event) => {
+      if (!item.contains(event.relatedTarget as Node | null)) item.classList.remove('is-dismissed');
+    });
+  });
+</script>

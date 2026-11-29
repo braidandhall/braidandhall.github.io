@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { serviceTypes, serviceRoutes, rolesInPlainEnglish } from '../data/content';
+---
+
+<Base
+  title="Services"
+  path="/services/"
+  description="Kitchen extensions, ground-floor structural remodelling and substantial renovations in Edinburgh and the Lothians, through Design & Build or Build From Your Plans."
+>
+  <div class="wrap page-head">
+    <p class="eyebrow">Services</p>
+    <h1>What we build, and two ways to begin.</h1>
+    <p class="lead">
+      Braid &amp; Hall is a residential construction firm. We manage kitchen extensions, ground-floor structural
+      remodelling and substantial home renovations across Edinburgh and the Lothians.
+    </p>
+  </div>
+
+  <section class="section section--ruled" aria-labelledby="types-heading" style="padding-top:clamp(2.5rem,5vw,4rem)">
+    <div class="wrap">
+      <h2 id="types-heading" class="visually-hidden">Types of work</h2>
+      <div class="grid-3">
+        {
+          serviceTypes.map((s) => (
+            <article class="ruled" id={s.id}>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    serviceRoutes.map((route, i) => (
+      <section
+        class:list={['section', i % 2 === 0 && 'section--limestone']}
+        id={route.id}
+        aria-labelledby={`${route.id}-heading`}
+      >
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">{`Route ${route.number}`}</p>
+            <h2 id={`${route.id}-heading`}>{route.title}</h2>
+            <p class="lead">{route.kicker}.</p>
+            <p>{route.summary}</p>
+          </div>
+          <div class="grid-3">
+            <div class="label-block">
+              <h3 class="mini-label">Who it suits</h3>
+              <ul class="tick-list">
+                {route.suits.map((t) => <li>{t}</li>)}
+              </ul>
+            </div>
+            <div class="label-block">
+              <h3 class="mini-label">What Braid &amp; Hall coordinates</h3>
+              <ul class="tick-list">
+                {route.coordinates.map((t) => <li>{t}</li>)}
+              </ul>
+            </div>
+            <div class="label-block">
+              <h3 class="mini-label">What to bring to the first conversation</h3>
+              <ul class="tick-list">
+                {route.bring.map((t) => <li>{t}</li>)}
+              </ul>
+            </div>
+          </div>
+          <p style="margin-top:2.5rem">
+            <a class="btn btn--primary" href="/contact/">Discuss your project</a>
+          </p>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section" id="roles" aria-labelledby="roles-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">In plain English</p>
+        <h2 id="roles-heading">Architect, drawings, engineering and approvals.</h2>
+        <p class="lead">
+          Who does what depends on your project and the appointments agreed. We confirm roles in writing at the
+          start so there are no surprises.
+        </p>
+      </div>
+      <dl class="defs">
+        {
+          rolesInPlainEnglish.map((r) => (
+            <div>
+              <dt>{r.title}</dt>
+              <dd>{r.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

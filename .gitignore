@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Private source assets - never commit. The published portrait derivatives live in public/images/.
+/Lex-Sobrinho.png
+/source-assets/
+*.psd
+*.heic
+.claude/
+public/__axe*

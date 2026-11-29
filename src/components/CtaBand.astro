@@ -1,0 +1,25 @@
+---
+import { site } from '../data/site';
+interface Props {
+  heading?: string;
+  text?: string;
+}
+const {
+  heading = 'Thinking about an extension or renovation?',
+  text = 'Tell us about your project. A short enquiry is enough to start a conversation about what you want to change and which route suits you.',
+} = Astro.props;
+---
+
+<section class="section section--limestone cta-band" aria-labelledby="cta-heading">
+  <div class="wrap">
+    <div class="inner">
+      <div class="stack" style="--stack: 1rem">
+        <h2 id="cta-heading">{heading}</h2>
+        <p class="lead measure">{text}</p>
+      </div>
+      <div>
+        <a class="btn btn--primary" href={site.primaryCta.href}>{site.primaryCta.label}</a>
+      </div>
+    </div>
+  </div>
+</section>

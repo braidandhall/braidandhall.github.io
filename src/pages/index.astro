@@ -1,0 +1,193 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import LeadershipTeam from '../components/LeadershipTeam.astro';
+import PlanExtension from '../components/PlanExtension.astro';
+import PlanRemodel from '../components/PlanRemodel.astro';
+import { site, projectsLabel } from '../data/site';
+import { heroCopy, serviceRoutes, processSteps, budgetItems, illustrativeBriefs } from '../data/content';
+
+/**
+ * Hero image slot. Today it is an original illustration, labelled as such.
+ * To use a real, permissioned photograph: add the optimised file to public/images/,
+ * update src/width/height/alt here and set `illustrative` to false.
+ */
+const hero = {
+  src: '/images/hero-illustrative-extension.svg',
+  width: 1200,
+  height: 1100,
+  alt: 'Illustrative drawing of a contemporary glazed kitchen extension joined to the back of a traditional stone house.',
+  illustrative: true,
+};
+
+const budgetPreview = budgetItems.slice(0, 6);
+---
+
+<Base
+  title={`${site.name} | ${site.brandLine}`}
+  fullTitle
+  path="/"
+  description="Kitchen extensions and structural renovations in Edinburgh and the Lothians. Start with an idea or bring your plans, with a named contact and regular updates."
+>
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-panel">
+      <div class="inner">
+        <p class="eyebrow">{site.coverage}</p>
+        <h1 id="hero-heading">{heroCopy.heading}</h1>
+        <p class="lead">{heroCopy.lead}</p>
+        <div class="actions">
+          <a class="btn btn--primary" href={site.primaryCta.href}>{site.primaryCta.label}</a>
+          <a class="text-link" href="/how-we-work/">See how we work</a>
+        </div>
+      </div>
+    </div>
+    <figure class="hero-media">
+      <img
+        src={hero.src}
+        width={hero.width}
+        height={hero.height}
+        alt={hero.alt}
+        fetchpriority="high"
+        decoding="async"
+      />
+      {hero.illustrative && <figcaption class="media-label">Illustrative project image</figcaption>}
+    </figure>
+  </section>
+
+  <!-- Two service routes -->
+  <section class="section" aria-labelledby="routes-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Two ways to start</p>
+        <h2 id="routes-heading">Start with an idea, or bring your plans.</h2>
+        <p class="lead">
+          Kitchen extensions, ground-floor structural remodelling and substantial renovations, managed from first
+          conversation to handover.
+        </p>
+      </div>
+      <div class="grid-2">
+        {
+          serviceRoutes.map((route) => (
+            <article class="ruled">
+              <span class="num">{route.number}</span>
+              <h3>{route.title}</h3>
+              <p class="mini-label" style="margin-top:.25rem">{route.kicker}</p>
+              <p>{route.summary}</p>
+              <p style="margin-top:1.25rem">
+                <a class="text-link" href={`/services/#${route.id}`}>
+                  About {route.title}
+                  <span class="visually-hidden"> on the Services page</span>
+                </a>
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Project preview -->
+  <section class="section section--limestone" aria-labelledby="projects-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">{projectsLabel}</p>
+        <h2 id="projects-heading">What a brief and a build can look like.</h2>
+        <p class="lead">
+          Two illustrative briefs show how we describe a project: the original brief, the technical challenge, the
+          scope and the outcome. They are drawings, not completed Braid &amp; Hall projects. Permissioned case
+          studies will follow.
+        </p>
+      </div>
+      <div class="grid-2">
+        {
+          illustrativeBriefs.map((brief) => (
+            <article class="ruled">
+              <div class="thumb">{brief.plan === 'extension' ? <PlanExtension decorative /> : <PlanRemodel decorative />}</div>
+              <p class="tag">Illustrative brief</p>
+              <h3 style="margin-top:1rem">{brief.title}</h3>
+              <p>{brief.brief}</p>
+              <p style="margin-top:1.25rem">
+                <a class="text-link" href={`/projects/#${brief.id}`}>
+                  Read the brief
+                  <span class="visually-hidden">: {brief.title}</span>
+                </a>
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Management process -->
+  <section class="section" aria-labelledby="process-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How we manage a project</p>
+        <h2 id="process-heading">Five stages. You see and approve what matters at each one.</h2>
+      </div>
+      <ol class="grid-5 steps">
+        {
+          processSteps.map((step) => (
+            <li class="step">
+              <span class="num">{step.number}</span>
+              <h3>{step.title}</h3>
+              <p>{step.short}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p style="margin-top:2.5rem">
+        <a class="text-link" href="/how-we-work/">How We Work, in detail</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Budget -->
+  <section class="section section--limestone" aria-labelledby="budget-heading">
+    <div class="wrap grid-2" style="align-items:start">
+      <div class="stack" style="--stack:1.25rem">
+        <p class="eyebrow">Budget</p>
+        <h2 id="budget-heading">A budget you can read line by line.</h2>
+        <p class="lead">
+          Every quote separates what is being built from what is allowed for, what is professional fees and what is
+          held in reserve, so you can see where the money goes.
+        </p>
+        <p>
+          <a class="text-link" href="/how-we-work/#budget">How budgets are built</a>
+        </p>
+      </div>
+      <dl class="defs">
+        {
+          budgetPreview.map((item) => (
+            <div>
+              <dt>{item.term}</dt>
+              <dd>{item.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- Leadership Team preview -->
+  <section class="section" aria-labelledby="team-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Leadership Team</p>
+        <h2 id="team-heading">Six directors, one named contact for you.</h2>
+        <p class="lead">
+          You will have a named point of contact throughout. Behind them is a Leadership Team covering the homeowner
+          relationship, operations, structural engineering, design, construction and partnerships.
+        </p>
+      </div>
+      <LeadershipTeam compact />
+      <p style="margin-top:2.5rem">
+        <a class="text-link" href="/about/#leadership-team">Meet the Leadership Team</a>
+      </p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
