@@ -4,6 +4,7 @@ import CtaBand from '../components/CtaBand.astro';
 import LeadershipTeam from '../components/LeadershipTeam.astro';
 import PlanExtension from '../components/PlanExtension.astro';
 import PlanRemodel from '../components/PlanRemodel.astro';
+import JunctionDetail from '../components/JunctionDetail.astro';
 import { site, projectsLabel } from '../data/site';
 import {
   heroCopy,
@@ -11,10 +12,7 @@ import {
   processSteps,
   illustrativeBriefs,
   homeDetailing,
-  workedExample,
-  exampleFigures,
-  changeTitle,
-  gbp,
+  bespokeDetailing,
 } from '../data/content';
 
 /**
@@ -29,15 +27,13 @@ const hero = {
   alt: 'Illustrative drawing of a contemporary glazed kitchen extension joined to the back of a traditional stone house.',
 };
 
-// The preview is an excerpt of the worked example on How We Work, so its figures come from the same data.
-const { weekly, change } = workedExample;
 ---
 
 <Base
   title={`${site.name} | ${site.brandLine}`}
   fullTitle
   path="/"
-  description="Kitchen extensions and structural renovations in Scotland, managed with Home Detailing: a written scope, approved changes and the work behind each stage invoice."
+  description="Carefully managed home extensions and renovations in Scotland, with optional bespoke detailing for selected features."
 >
   <!-- Hero -->
   <section class="hero" aria-labelledby="hero-heading">
@@ -48,7 +44,7 @@ const { weekly, change } = workedExample;
         <p class="lead">{heroCopy.lead}</p>
         <div class="actions">
           <a class="btn btn--primary" href={site.primaryCta.href}>{site.primaryCta.label}</a>
-          <a class="text-link" href="/how-we-work/">See how we work</a>
+          <a class="text-link" href="#home-detailing">Explore Home Detailing</a>
         </div>
       </div>
     </div>
@@ -69,27 +65,25 @@ const { weekly, change } = workedExample;
     <div class="wrap grid-2" style="align-items:start">
       <div class="stack" style="--stack:1.25rem">
         <h2 id="home-detailing-heading">{homeDetailing.heading}</h2>
-        <p class="lead">{homeDetailing.definition}</p>
-        <ul class="tick-list">
-          {homeDetailing.points.map((point) => <li>{point}</li>)}
-        </ul>
-        <div class="actions" style="padding-top:.5rem">
-          <a class="btn" href={homeDetailing.cta.href}>{homeDetailing.cta.label}</a>
+        <div class="stack" style="--stack:.6rem">
+          <h3>{bespokeDetailing.heading}</h3>
+          <p>{bespokeDetailing.lead}</p>
+          <p><a class="text-link" href={bespokeDetailing.href}>What bespoke detailing includes</a></p>
+        </div>
+        <div class="stack" style="--stack:.6rem">
+          <h3>{homeDetailing.core}</h3>
+          <p>{homeDetailing.promise} Included with every managed extension or renovation.</p>
+          <p><a class="text-link" href={homeDetailing.cta.href}>{homeDetailing.cta.label}</a></p>
         </div>
       </div>
 
-      <article class="doc preview" aria-labelledby="preview-heading">
-        <div class="doc-head">
-          <h3 id="preview-heading">{weekly.heading}</h3>
-          <span class="tag">Illustrative example</span>
-        </div>
-        <div class="stack" style="--stack:.6rem">
-          <p class="doc-sub" style="margin:0">Awaiting your approval</p>
-          <p>{change.ref}: {changeTitle.toLowerCase()}.</p>
-          <p><strong>+{gbp(exampleFigures.change)}, excluding VAT.</strong> No change to the programme.</p>
-          <p class="muted">{weekly.coversShort}</p>
-        </div>
-      </article>
+      <figure class="stack" style="--stack:.75rem">
+        <JunctionDetail />
+        <figcaption class="stack" style="--stack:.4rem">
+          <p class="muted">Illustrative drawing of new glazing meeting original stone.</p>
+          <p><a class="text-link" href={bespokeDetailing.exampleHref}>See how the junction is checked</a></p>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
