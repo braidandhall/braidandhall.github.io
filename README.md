@@ -127,7 +127,7 @@ head, a real HTTP 404, robots, redirects).
 
 Every deploy is a workflow run on `main`. To restore an earlier version, either revert the offending commit
 (`git revert <sha>` and push) or open **Actions > Build and deploy**, choose the last good run and **Re-run all jobs**.
-The first release has no earlier deployment; to take the site down entirely, unpublish Pages in **Settings > Pages**.
+The first release is commit `099528d` (workflow run 46205013600); it has no earlier deployment, so to take the site down entirely, unpublish Pages in **Settings > Pages**.
 
 ## Turning indexing on later
 
