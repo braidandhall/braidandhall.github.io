@@ -11,6 +11,7 @@ import {
   practiceRows,
   workedExample as ex,
   exampleFigures,
+  changeTitle,
   gbp,
 } from '../data/content';
 
@@ -233,6 +234,9 @@ const exampleRecords = [
           </ul>
           <p class="doc-sub">Decision needed from you</p>
           <p>{ex.weekly.decision}</p>
+          <p style="margin-top:.6rem">
+            <strong>What this covers.</strong> {ex.weekly.covers}
+          </p>
           <p class="doc-sub">Cost and programme</p>
           <dl class="facts" style="margin-top:0">
             <div>
@@ -246,8 +250,8 @@ const exampleRecords = [
             <div>
               <dt>Awaiting your approval</dt>
               <dd>
-                Change 01: +{gbp(exampleFigures.change)}, excluding VAT. It is not part of the agreed amount until you
-                approve it.
+                Change 01, {changeTitle.toLowerCase()}: +{gbp(exampleFigures.change)}, excluding VAT. It is not part of
+                the agreed amount until you approve it.
               </dd>
             </div>
             <div>
@@ -307,6 +311,12 @@ const exampleRecords = [
             }
           </ul>
           <p class="slot"><strong>Evidence slot.</strong> {ex.payment.slot}</p>
+          <div class="not-included">
+            <p class="doc-sub">{ex.payment.notIncludedHeading}</p>
+            <ul class="tick-list">
+              {ex.payment.notIncluded.map((t) => <li>{t}</li>)}
+            </ul>
+          </div>
           <p class="doc-sub">{ex.payment.amountsHeading}</p>
           <table class="amounts">
             <caption class="visually-hidden">Amount due for Milestone 2, excluding VAT</caption>
@@ -316,7 +326,7 @@ const exampleRecords = [
                 <td>{gbp(exampleFigures.milestone)}</td>
               </tr>
               <tr>
-                <th scope="row">Approved Change 01: four additional socket outlets</th>
+                <th scope="row">Approved Change 01: {changeTitle.toLowerCase()}</th>
                 <td>+{gbp(exampleFigures.change)}</td>
               </tr>
               <tr class="total">
@@ -326,8 +336,7 @@ const exampleRecords = [
             </tbody>
           </table>
           <p class="muted" style="margin-top:1rem;font-size:.92rem">
-            {ex.vatBasis} Change 01 is carried into this milestone only and is not charged again in any other invoice.
-            {ex.payment.pendingNote}
+            {ex.vatBasis} {ex.payment.chargeNote} {ex.payment.pendingNote}
           </p>
         </article>
       </div>

@@ -91,12 +91,16 @@ const { weekly, change } = workedExample;
         <p>{weekly.decision}</p>
         <dl class="facts">
           <div>
+            <dt>Covers</dt>
+            <dd>{weekly.coversShort}</dd>
+          </div>
+          <div>
             <dt>Price effect</dt>
             <dd>+{gbp(exampleFigures.change)}, excluding VAT</dd>
           </div>
           <div>
             <dt>Programme effect</dt>
-            <dd>None. Fitted during first-fix electrics already in the programme.</dd>
+            <dd>None. Wired during first-fix electrics already in the programme.</dd>
           </div>
           <div>
             <dt>Status</dt>

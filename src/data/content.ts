@@ -170,9 +170,9 @@ export const changeControl = {
     'Home projects change: a choice is revisited, or something unexpected turns up when walls are opened. What matters is that every change is visible and agreed.',
   steps: [
     'The change is written down: what is changing and why.',
-    'The effect on cost and on the programme is stated.',
+    'The effect on cost and on the programme is stated, with what the change covers and what it leaves out.',
     'Your approval is recorded before the changed work goes ahead.',
-    'Approved changes are listed in the weekly update and carried into the next milestone invoice.',
+    'Approved changes are listed in the weekly update and charged once, in the milestone where the changed work is completed and evidenced.',
   ],
   safety:
     'If something unforeseen affects safety, we will tell you straight away and record what was done.',
@@ -250,7 +250,7 @@ export const faqs = [
   {
     q: 'What happens if the work changes?',
     a: [
-      'Any change to scope, cost or schedule is written down, with its effect on cost and programme, and approved by you before it goes ahead. Approved changes appear in the weekly update and in the next milestone invoice.',
+      'Any change to scope, cost or schedule is written down, with its effect on cost and programme, and approved by you before it goes ahead. Approved changes appear in the weekly update and are charged once, in the milestone where the changed work is completed and evidenced.',
     ],
   },
   {
@@ -410,6 +410,14 @@ export const exampleFigures = {
 };
 export const gbp = (n: number) => `£${n.toLocaleString('en-GB')}`;
 
+/**
+ * Change 01 is a first-fix-only change. The same title is used in the homepage preview, the week 6 update, the
+ * written approval and the stage payment record, so the work that is priced, approved, completed, evidenced and
+ * invoiced is one and the same. Second fix (final fittings, connection and testing) is outside the £480 and
+ * outside Milestone 2: it is agreed separately and charged at Milestone 3.
+ */
+export const changeTitle = 'First-fix wiring for four additional socket points';
+
 export const workedExample = {
   eyebrow: 'Worked example',
   heading: 'One project, followed from quote to stage payment.',
@@ -432,22 +440,27 @@ export const workedExample = {
     {
       when: 'Weeks 4 to 6',
       what: 'Extension walls built. The opening in the stone rear wall is formed and the steel beam installed.',
-      record: 'Weekly update, week 6 (record 2). The homeowner asks for extra sockets: Change 01.',
+      record: 'Weekly update, week 6 (record 2). The homeowner asks for four additional socket points. Change 01 is awaiting a decision.',
     },
     {
       when: 'Weeks 7 to 8',
       what: 'Roof structure and covering, rooflight and glazed sliding doors. The extension is weathertight.',
-      record: 'Change 01 is approved in week 7, before any extra sockets are added (record 3).',
+      record: 'Change 01 is approved in week 7, before the first-fix wiring for the extra points starts (record 3).',
     },
     {
       when: 'Weeks 9 to 10',
-      what: 'First-fix electrics, including the four extra sockets from Change 01, and first-fix plumbing.',
+      what: 'First-fix electrics, including the cabling and back boxes for the four extra socket points from Change 01, and first-fix plumbing.',
       record: '',
     },
     {
       when: 'End of week 10',
       what: 'Milestone 2 is complete.',
       record: 'Stage payment record, issued with the invoice (record 4).',
+    },
+    {
+      when: 'After Milestone 2',
+      what: 'Second fix and testing (Milestone 3): the sockets and switches are fitted, connected and tested. The four extra points are included once their second-fix change has been agreed separately.',
+      record: 'Not part of the Milestone 2 payment record. Charged at Milestone 3.',
     },
   ],
 
@@ -468,7 +481,12 @@ export const workedExample = {
       },
       {
         area: 'Electrical first fix',
-        text: 'Wiring and socket positions as shown on the agreed electrical layout.',
+        text: 'Cabling and back boxes for the sockets and switches on the agreed electrical layout. Charged at Milestone 2.',
+        kind: 'scope',
+      },
+      {
+        area: 'Electrical second fix and testing',
+        text: 'Fitting the sockets and switches on the agreed layout, connecting them and testing the circuits. Scheduled after Milestone 2 and charged at Milestone 3.',
         kind: 'scope',
       },
       {
@@ -479,6 +497,11 @@ export const workedExample = {
       {
         area: 'Garden landscaping',
         text: 'Not included. Paths, planting and garden levels outside the extension are not part of this price.',
+        kind: 'excluded',
+      },
+      {
+        area: 'Extra socket points requested later',
+        text: 'Not included. A request becomes a written change that says what is covered at first fix and what at second fix, with each amount agreed before that work is instructed.',
         kind: 'excluded',
       },
     ],
@@ -498,7 +521,11 @@ export const workedExample = {
       'Roof covering, rooflight and glazed sliding doors (week 8).',
     ],
     decision:
-      'Approve or decline Change 01, four additional socket outlets, by Friday so that the work can be included at first fix.',
+      'Approve or decline Change 01, first-fix wiring for four additional socket points (two on the kitchen island, two on the garden wall), by Friday so that it can be included at first fix.',
+    coversShort:
+      'First fix only: the cabling and back boxes. Fittings, connection and testing are second fix, agreed separately.',
+    covers:
+      'First fix only: the cabling and back boxes for the four points. Final socket fittings, connection and testing are second fix. They are not in this amount and will be priced and agreed with you separately before they are instructed.',
     programme: 'On programme. The Milestone 2 record is due at the end of week 10.',
     slot: 'Dated photographs would go here: the beam and padstones in place, and the walls at roof level. A real update attaches them.',
   },
@@ -507,22 +534,34 @@ export const workedExample = {
     heading: 'Written change approval: Change 01',
     ref: 'Change 01',
     status: 'Approved',
-    slot: 'A real record carries the homeowner’s signed or emailed approval, and its date, here.',
+    slot: 'Illustrative. A real record carries the homeowner’s signed or emailed approval, and its date, here, with the electrical layout marking the four agreed locations.',
     rows: [
-      { term: 'Reference', text: 'Change 01: additional socket outlets.' },
+      { term: 'Reference', text: `Change 01: ${changeTitle.toLowerCase()}.` },
       { term: 'Requested', text: 'Week 6, by the homeowner.' },
       {
         term: 'Reason',
-        text: 'Two extra sockets are wanted on the kitchen island and two on the garden wall, beyond the positions on the agreed electrical layout.',
+        text: 'Two extra socket points are wanted on the kitchen island and two on the garden wall, beyond the positions on the agreed electrical layout.',
       },
       {
-        term: 'Scope',
-        text: 'Supply and fit four additional double socket outlets with their cabling, and make good. Nothing else changes.',
+        term: 'Scope: included',
+        text: 'Supply and install the cabling and back boxes for four additional socket points at the agreed locations, marked on the electrical layout issued with this approval. Nothing else changes.',
       },
-      { term: 'Price effect', text: `+${gbp(480)}, excluding VAT.` },
+      {
+        term: 'Scope: not included',
+        text: 'Final socket fittings, connection and testing. They are scheduled for second fix, after Milestone 2, and are excluded from this change.',
+      },
+      { term: 'Price effect', text: `+${gbp(480)}, excluding VAT, for the first-fix wiring only.` },
+      {
+        term: 'Second fix',
+        text: 'Priced and agreed separately, in writing, before it is instructed. It is charged at Milestone 3, not in Milestone 2.',
+      },
       {
         term: 'Programme effect',
-        text: 'None. The cabling goes in during the first-fix electrics in weeks 9 to 10, which are already in the programme.',
+        text: 'None. The wiring goes in during the first-fix electrics in weeks 9 to 10, which are already in the programme.',
+      },
+      {
+        term: 'Evidence at completion',
+        text: 'Dated photographs of the cabling and back boxes at all four locations, taken before they are covered, checked against the agreed locations and this written approval.',
       },
       {
         term: 'Approval',
@@ -558,14 +597,21 @@ export const workedExample = {
         evidence: 'Dated photographs. Any inspection or sign-off record that applies at this stage.',
       },
       {
-        item: 'Change 01: four additional socket outlets, approved in week 7.',
+        item: `Change 01: ${changeTitle.toLowerCase()}, approved in week 7.`,
         when: 'Weeks 9 to 10',
-        evidence: 'Dated photograph of the cabling before it was covered.',
+        evidence:
+          'Dated photographs of the cabling and back boxes at all four agreed locations, taken before they were covered and checked against the locations in the written approval (record 3). Illustrative only: a real record attaches the photographs.',
       },
     ],
-    slot: 'In a real record these evidence items are attached or linked, not described. Genuine photographs and sign-offs appear only on real projects.',
+    notIncludedHeading: 'Not in this milestone',
+    notIncluded: [
+      'Second fix: final socket and switch fittings, connection and testing, including the four Change 01 points. Scheduled for Milestone 3 and not charged here. The second-fix work for the four points is agreed separately, in writing, before it is instructed.',
+    ],
+    slot: 'The evidence items above are illustrative. In a real record they are attached or linked, not described. Genuine photographs and sign-offs appear only on real projects.',
     amountsHeading: 'Amount due',
     pendingNote: 'Changes not yet approved are not included. In this example there are none.',
+    chargeNote:
+      'Change 01 is charged in this milestone only, because its first-fix work is complete and evidenced here. Its second-fix work is charged once, at Milestone 3, under its own agreed amount, so nothing is invoiced twice.',
     checkNote: 'Where the detail is explained',
   },
 };

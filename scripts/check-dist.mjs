@@ -55,6 +55,7 @@ const routeOf = (file) => {
 
 /* --------------------------------------------------------- expected content */
 const BRAND = 'Braid & Hall';
+const CHANGE_TITLE = 'first-fix wiring for four additional socket points';
 const BRAND_LINE = 'Home Extensions & Renovations. Carefully Managed.';
 const CTA = 'Discuss your project';
 const OFFICE = '48 West George Street, 2nd Floor, Glasgow, G2 1BP, Scotland';
@@ -329,6 +330,7 @@ for (const file of htmlFiles) {
   if (!/Company registration number/.test(footerText)) fail(where, 'footer does not show the company registration number line');
   if (/\[to be added\]/i.test(footerText) && where === 'index.html') warn(where, 'company registration number is still a placeholder ("[to be added]") in the footer');
   if (/Edinburgh|Lothian/i.test(visible)) fail(where, 'stale Edinburgh/Lothians coverage wording; coverage is all of Scotland');
+  if (/socket outlets|extra sockets|double socket|supply and fit four/i.test(visible)) fail(where, 'stale Change 01 scope wording (supply and fit of socket outlets); Change 01 is first-fix wiring for four additional socket points only');
 
   // --- per-route content
   if (route === '/') {
@@ -353,7 +355,10 @@ for (const file of htmlFiles) {
       else if (!/^\/how-we-work\/#example-/.test(cta.getAttribute('href') ?? '')) fail(where, 'the sample update link must deep-link to the worked example on How We Work');
       if (cta?.classList.contains('btn--primary')) fail(where, 'the sample update link must not compete with the primary enquiry action');
       if (!hd.querySelector('.preview .tag') || !/illustrative example/i.test(hd.querySelector('.preview .tag').text)) fail(where, 'the Home Detailing preview must be labelled "Illustrative example"');
-      if (!/£480/.test(hd.text) || !/Change 01/.test(hd.text)) fail(where, 'the homepage preview must draw on the worked example (Change 01, £480)');
+      const hdText = hd.text.replace(/\s+/g, ' ');
+      if (!/£480/.test(hdText) || !/Change 01/.test(hdText)) fail(where, 'the homepage preview must draw on the worked example (Change 01, £480)');
+      if (!hdText.toLowerCase().includes(CHANGE_TITLE)) fail(where, `the homepage preview must name Change 01 as "${CHANGE_TITLE}"`);
+      if (!/second fix/i.test(hdText) || !/first fix only/i.test(hdText)) fail(where, 'the homepage preview must say the £480 covers first fix only and that second fix is separate');
     }
   }
   if (route === '/' || route === '/about/') {
@@ -417,6 +422,33 @@ for (const file of htmlFiles) {
     }
     const at = (id) => (doc.querySelector(`#${id}`)?.text ?? '').replace(/\s+/g, ' ');
     if (!/Change 01/.test(at('example-weekly-update')) || !/awaiting your approval/i.test(at('example-weekly-update'))) fail(where, 'the weekly update must show Change 01 as awaiting approval');
+    // Change 01 is first-fix wiring only. The work that is priced, approved, completed, evidenced and invoiced must be the same.
+    for (const id of ['example-weekly-update', 'example-change', 'example-payment']) {
+      if (!at(id).toLowerCase().includes(CHANGE_TITLE)) fail(where, `#${id} must name Change 01 as "${CHANGE_TITLE}"`);
+    }
+    if (/approved by the homeowner|week 7 approval/i.test(at('example-weekly-update'))) fail(where, 'the week 6 update must show Change 01 as pending, not approved');
+    if (!/Change 01 is approved in week 7/i.test(exampleText) || !/approved by the homeowner in week 7/i.test(at('example-change'))) fail(where, 'the week 7 approval must be recorded in the timeline and the written approval');
+    const chg = at('example-change');
+    if (!/back boxes/i.test(chg) || !/cabling/i.test(chg)) fail(where, 'the written approval must define the scope as cabling and back boxes');
+    if (!/not included/i.test(chg) || !/final socket fittings, connection and testing/i.test(chg) || !/second fix/i.test(chg)) fail(where, 'the written approval must exclude final fittings, connection and testing and place them at second fix');
+    if (!/priced and agreed separately/i.test(chg) || !/Milestone 3/.test(chg)) fail(where, 'the written approval must say second fix is agreed separately and charged at Milestone 3');
+    if (!/dated photographs of the cabling and back boxes/i.test(chg) || !/agreed locations/i.test(chg)) fail(where, 'the written approval must name its evidence (dated photographs of the cabling and back boxes, agreed locations)');
+    if (!/second fix/i.test(at('example-weekly-update')) || !/separately/i.test(at('example-weekly-update'))) fail(where, 'the week 6 update must tell the homeowner second fix is outside the £480 and agreed separately');
+    const scopeText = at('example-scope');
+    if (!/second fix and testing/i.test(scopeText) || !/Milestone 3/.test(scopeText)) fail(where, 'the scope extract must say where final fittings, connection and testing sit (second fix, Milestone 3)');
+    if (!/Extra socket points requested later/i.test(scopeText)) fail(where, 'the scope extract must state that later extra socket points are excluded until agreed in writing');
+    const payRoot = doc.querySelector('#example-payment');
+    const notHere = (payRoot?.querySelector('.not-included')?.text ?? '').replace(/\s+/g, ' ');
+    if (!/second fix/i.test(notHere) || !/Milestone 3/.test(notHere) || !/not charged here/i.test(notHere)) fail(where, 'the stage payment record must list second fix as outside Milestone 2 and not charged there');
+    const payItems = payRoot?.querySelectorAll('ul.rows > li') ?? [];
+    const chgItem = payItems.find((li) => /Change 01/.test(li.text));
+    if (!chgItem) fail(where, 'the stage payment record must list Change 01 as completed work');
+    else {
+      const t = chgItem.text.replace(/\s+/g, ' ');
+      if (!/dated photographs of the cabling and back boxes/i.test(t) || !/illustrative/i.test(t)) fail(where, 'the Change 01 line in the stage payment record needs illustrative, dated evidence of the cabling and back boxes');
+      if (/fittings|connect|testing/i.test(t.replace(/final socket fittings, connection and testing/i, ''))) warn(where, 'the Change 01 line in the stage payment record mentions second-fix work');
+    }
+    if (!/charged once, at Milestone 3/i.test(at('example-payment'))) fail(where, 'the stage payment record must say the second-fix work is charged once, at Milestone 3');
     if (!/Change 01/.test(at('example-change')) || !/approved/i.test(at('example-change'))) fail(where, 'the change record must carry the same reference and show the approval');
     // The stage payment must reconcile: agreed milestone + approved change = amount due, with the change carried forward once.
     const pay = at('example-payment');
