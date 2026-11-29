@@ -8,13 +8,14 @@ Keep this record up to date whenever an image is added, replaced or removed.
 | `src/components/PlanExtension.astro` | Project Examples, homepage thumbnail | Original plan drawing created for this site. | Created for Braid & Hall. | Tagged "Illustrative brief"; the Projects page states these are not real projects. |
 | `src/components/PlanRemodel.astro` | Project Examples, homepage thumbnail | Original plan drawing created for this site. | Created for Braid & Hall. | As above. |
 | `public/images/lex-sobrinho-400.webp`, `lex-sobrinho-720.webp` | Leadership Team card for Lex Sobrinho | Portrait supplied by Lex Sobrinho for his own card. | Supplied by the subject for this use. | Cropped 4:5 around the face and re-encoded to WebP. All metadata removed, including an embedded Content Credentials (C2PA) manifest present in the original. The original is not in the repository. |
+| `public/images/izabela-westfal-400.webp`, `izabela-westfal-720.webp` | Leadership Team card for Izabela Westfal | Portrait supplied by Lex Sobrinho for Izabela's card (`Izabela Westfal.png`, 1122 x 1402, added 2026-11-29). | Supplied by Lex for this use. Izabela's own approval for website use is for Lex to confirm. | Already 4:5, so kept whole and re-encoded to WebP. All metadata removed. The original carried a Content Credentials (C2PA) manifest recording that it was created with OpenAI ChatGPT (`gpt-image`) on 2026-11-28, digital source type "trained algorithmic media" (AI-generated or AI-edited). The original is not in the repository. |
 | `public/favicon.svg` | Browser tab icon | Original: letter "B" in a system serif on ink blue. | Created for Braid & Hall. | |
 | `public/fonts/baskervville-latin-400-normal.woff2`, `...-400-italic.woff2` | Headings | Baskervville, via the Fontsource package `@fontsource/baskervville` 5.3.0. | SIL Open Font License 1.1 (`public/fonts/LICENSE-Baskervville-OFL.txt`). | Latin subset, self-hosted. |
 | `public/fonts/inter-latin-wght-normal.woff2` | Body and interface text | Inter variable, via `@fontsource-variable/inter` 5.3.0. | SIL Open Font License 1.1 (`public/fonts/LICENSE-Inter-OFL.txt`). | Latin subset, self-hosted. |
 
 ## Not used
 
-- No portrait of any other director yet. Their cards use a decorative placeholder tile with initials. Izabela Westfal's portrait is pending: the file was not found; add it only with her approval.
+- No portrait of any other director yet. Their cards use a decorative placeholder tile with initials.
 - No stock photography, and no photographs of any building Braid & Hall did not build. This is a firm rule: do not add
   stock or third-party images of houses, even where the licence permits it.
 - No client or project photography has been published yet. Add it only for Braid & Hall's own completed work, with the

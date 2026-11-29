@@ -2,8 +2,8 @@
  * Leadership Team - single source for the homepage preview and the About page.
  *
  * Portraits: only portraits that the person (or Lex on their behalf) has approved for the website may be
- * published. Currently that is Lex Sobrinho only. Every other card uses the decorative placeholder tile
- * (initials only). To add a portrait: crop 4:5, re-encode to WebP with ALL metadata stripped, add it to
+ * published. Currently that is Lex Sobrinho and Izabela Westfal. Every other card uses the decorative
+ * placeholder tile (initials only). To add a portrait: crop 4:5, re-encode to WebP with ALL metadata stripped, add it to
  * public/images/, add it to ALLOWED_RASTER in scripts/check-dist.mjs and record it in docs/IMAGE-SOURCES.md.
  */
 export interface Person {
@@ -41,6 +41,13 @@ export const leadership: Person[] = [
     remit:
       'Leads structural engineering and coordinates technical design with the appointed architect and construction team.',
     initials: 'IW',
+    portrait: {
+      src: '/images/izabela-westfal-400.webp',
+      srcset: '/images/izabela-westfal-400.webp 400w, /images/izabela-westfal-720.webp 720w',
+      width: 400,
+      height: 500,
+      alt: 'Portrait of Izabela Westfal',
+    },
   },
   {
     name: 'Thiago Wondrak',

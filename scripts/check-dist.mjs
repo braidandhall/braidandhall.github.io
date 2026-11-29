@@ -10,7 +10,7 @@
  *  - canonical URLs, titles, descriptions, headings, landmarks, skip link, image dimensions and alt text
  *  - internal links and in-page anchors resolve; no mixed content; no third-party hosts
  *  - brand spelling, the exact brand line, all six leadership names and titles
- *  - Lex's portrait is the only portrait, and the published derivative carries no metadata
+ *  - Lex's and Izabela's portraits are the only portraits, and the published derivatives carry no metadata
  *  - no credentials, private source assets or confidential working material in the output
  *  - the enquiry form is either a valid Formspree endpoint or an honest unavailable state
  */
@@ -89,7 +89,7 @@ else {
 for (const n of names) {
   if (/(^|\/)sitemap[^/]*\.xml$/i.test(n)) fail(n, 'no sitemap may ship until indexing is approved');
   if (/\.(png|jpe?g|heic|psd|tiff?|env|md|map)$/i.test(n)) fail(n, 'unexpected source/private file type in the deploy output');
-  if (/lex-sobrinho\.png/i.test(n)) fail(n, 'private source portrait must not be published');
+  if (/(lex-sobrinho|izabela[ _-]?westfal)\.png/i.test(n)) fail(n, 'private source portrait must not be published');
 }
 for (const need of ['fonts/baskervville-latin-400-normal.woff2', 'fonts/inter-latin-wght-normal.woff2', 'fonts/LICENSE-Baskervville-OFL.txt', 'fonts/LICENSE-Inter-OFL.txt', 'favicon.svg']) {
   if (!names.has(need)) fail('dist', `${need} is missing`);
@@ -105,7 +105,6 @@ for (const route of REQUIRED_ROUTES) {
 const ALLOWED_RASTER = new Set([
   'images/lex-sobrinho-400.webp',
   'images/lex-sobrinho-720.webp',
-  // Izabela Westfal: add her file only once Lex has supplied it and she has approved it for the website.
   'images/izabela-westfal-400.webp',
   'images/izabela-westfal-720.webp',
 ]);
@@ -117,7 +116,7 @@ for (const n of names) {
 
 // Portrait derivatives: valid WebP, no EXIF / XMP / ICC chunks, no embedded Content Credentials.
 const portraits = files.filter((f) => /images\/(lex-sobrinho|izabela-westfal)-\d+\.webp$/.test(rel(f)));
-if (!portraits.length) fail('images', 'Lex portrait derivatives are missing');
+if (!portraits.length) fail('images', 'portrait derivatives are missing');
 for (const f of portraits) {
   const buf = readFileSync(f);
   if (buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WEBP') {
@@ -307,7 +306,7 @@ for (const file of htmlFiles) {
     if (JSON.stringify(order) !== JSON.stringify(LEADERS.map((l) => l[0]))) fail(where, `leadership order is ${order.join(', ')}; expected ${LEADERS.map((l) => l[0]).join(', ')}`);
     if (cards.length !== 6) fail(where, `expected 6 leadership cards, found ${cards.length}`);
     const real = cards.filter((c) => c.querySelector('img'));
-    if (real.length > 2) fail(where, `only Lex's and (once supplied) Izabela's approved portraits may be published; found ${real.length}`);
+    if (real.length > 2) fail(where, `only Lex's and Izabela's approved portraits may be published; found ${real.length}`);
     for (const c of real) if (!/lex-sobrinho|izabela-westfal/.test(c.querySelector('img').getAttribute('src'))) fail(where, 'a portrait other than the approved ones is published');
     for (const c of cards.filter((c) => !c.querySelector('img'))) {
       const tile = c.querySelector('.portrait--placeholder');
