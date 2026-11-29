@@ -579,9 +579,8 @@ main:focus {
   height: 1px;
   background: var(--bronze);
 }
-.label-block + .label-block {
-  margin-top: 1.5rem;
-}
+/* Space between label blocks comes from their container (.stack, or the grid gap), never from a sibling margin.
+   A sibling margin pushed the 2nd and 3rd column down on Services, so their headings sat lower than the 1st. */
 .label-block h4,
 .mini-label {
   font-family: var(--font-sans);
