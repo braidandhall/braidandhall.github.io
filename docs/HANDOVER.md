@@ -43,15 +43,16 @@ What a homeowner can now see, page by page:
 
 - **Homepage.** A "Home Detailing by Braid & Hall" section sits straight after the hero and ahead of the two service
   routes. It pairs the name with "home extensions and renovations", lists the three promises, and shows a labelled
-  "Illustrative example" excerpt of the sample weekly update (Change 01, +£480 excluding VAT, no programme effect,
-  awaiting approval). "See a sample project update" deep-links to that update on How We Work. "Discuss your project"
+  "Illustrative example" excerpt of the sample weekly update (Change 01, first-fix wiring for four additional socket
+  points, +£480 excluding VAT, no programme effect, awaiting approval). "See a sample project update" deep-links to that update on How We Work. "Discuss your project"
   is untouched as the main action.
 - **How We Work.** New "What Home Detailing looks like in practice" table (before the build, during, when scope changes,
   before a stage payment, at handover). The old three templates became one linked, fictional worked example in the
   same `#examples` section: a timeline, then (1) scope and quote extract with agreed scope, provisional allowance and
   excluded work visibly different, (2) week 6 update with Change 01 awaiting approval, (3) the written Change 01
   approval, (4) the Milestone 2 stage payment record. The money reconciles: £12,000 agreed milestone + £480 approved
-  change = £12,480 example amount due, all excluding VAT, with the change carried into one invoice only. Every record has a
+  change = £12,480 example amount due, all excluding VAT, with the change carried into one invoice only. (The scope of
+  Change 01 was corrected in the follow-up below.) Every record has a
   local "Fictional example, not a real project" tag and labelled evidence slots where dated photographs and genuine sign-offs
   would go. The figures are computed from one data object, so they cannot drift apart.
 - **Project Examples.** The rear kitchen extension brief gained "A detail worth getting right": where new glazing meets
@@ -69,6 +70,40 @@ homepage, How We Work, Projects and Services at 375, 768 and desktop widths with
 375 or 768 px; keyboard focus visible and the sample update link working from the keyboard; the contact form built with a
 dummy endpoint (`check-dist` reports it READY) and submitted once to the local mock. **No live test enquiry was sent.**
 
+### Follow-up: Change 01 corrected to first fix only (29 November 2026)
+
+A live audit found that the fictional change approval priced "supply and fit" of four sockets, while the Milestone 2
+record charged the full £480 against a photograph of cabling only. The example now keeps the work priced, approved,
+completed, evidenced and invoiced identical.
+
+**Charging approach used: the £480 is a first-fix-only change, kept in Milestone 2, so £12,480 stands.**
+
+- **Change 01: first-fix wiring for four additional socket points.** Supply and install the cabling and back boxes for
+  four additional socket points (two on the kitchen island, two on the garden wall). +£480 excluding VAT, no programme
+  effect. Pending in the week 6 update, approved by the homeowner in week 7 before the work starts.
+- **Where second fix sits.** Final socket fittings, connection and testing are second fix, after Milestone 2. The
+  scope extract now has an agreed-scope line "Electrical second fix and testing" (charged at Milestone 3) and an excluded
+  line "Extra socket points requested later". The four extra points' second fix is excluded from the £480, is priced and
+  agreed separately in writing before it is instructed, and is charged once, at Milestone 3. No second-fix amount is
+  invented in the example.
+- **Evidence for both parts.** The written approval names the agreed locations (marked on the electrical layout issued
+  with it) and the evidence at completion; the Milestone 2 line asks for dated photographs of the cabling and back boxes
+  at all four locations, taken before they were covered. The evidence is described as illustrative.
+- **Duplicate charges.** The stage payment record lists second fix under "Not in this milestone" and says Change 01 is
+  charged in this milestone only; its second-fix work is charged once, at Milestone 3. The generic change-control copy
+  now says approved changes are charged once, in the milestone where the changed work is completed and evidenced.
+- **One source.** The title, figures and scope text live in `workedExample`, `changeTitle` and `exampleFigures` in
+  `src/data/content.ts`, so the homepage preview, scope extract, timeline, week 6 update, written approval and
+  milestone record cannot drift. `scripts/check-dist.mjs` now checks the shared title in all four places, the
+  first-fix scope, the second-fix exclusion and separate agreement, the evidence, the "Not in this milestone" block, the
+  week 6 pending versus week 7 approval, the reconciliation (12000 + 480 = 12480, exactly three amounts) and rejects
+  the old "socket outlets" wording anywhere on the site. Twelve deliberately broken copies of the build were all caught.
+- Anchors are unchanged (`#examples`, `#example-scope`, `#example-weekly-update`, `#example-change`, `#example-payment`,
+  `/projects/#glazing-stone-detail`, `/projects/#rear-kitchen-extension`), and the glazing-to-stone check is still linked.
+
+Launch items checked in this follow-up: **no confirmed information was supplied for any of them**, so wording, data and
+the placeholder are unchanged. They remain open as H1 to H5 below and in the first-case-study list.
+
 ### Depends on Lex
 
 | # | Item | Why it is open |
@@ -76,7 +111,7 @@ dummy endpoint (`check-dist` reports it READY) and submitted once to the local m
 | H1 | **Coverage.** Confirm "all of Scotland" reflects where Braid & Hall can really deliver. The only record is commit `ae689e3` and the line above; no region-level detail is on file. | Wording left as it was, on every page, the footer address and the metadata. `check-dist` still rejects Edinburgh and Lothians wording. |
 | H2 | **Company number and appointments.** A search of the public Companies House register on 2026-11-29 found no company called Braid & Hall (only unrelated names), so no number was added and `companyNumber` in `src/data/site.ts` is still `null`. | The "[to be added]" placeholder stays in the footer and the privacy page until Lex supplies the registered name, number and officers. |
 | H3 | **Design service and fee wording.** The copy says what the design service includes, and what it costs, is agreed in writing before design work starts. | Drafted from the existing "appointments confirmed in writing" wording. Confirm it matches the real design service and how its fee is set. |
-| H4 | **Worked example facts.** Check the Milestone 2 scope, the 10 week timeline, and what the engineer inspects and when. | Fictional, but a homeowner will read it as the way Braid & Hall works. Edit `workedExample` in `src/data/content.ts`; the checker will flag a total that no longer reconciles. |
+| H4 | **Worked example facts.** Check the Milestone 2 scope, the 10 week timeline, what the engineer inspects and when, and that a first-fix-only change with its second fix charged separately at Milestone 3 is how Braid & Hall would run it. | Fictional, but a homeowner will read it as the way Braid & Hall works. Edit `workedExample` in `src/data/content.ts`; the checker will flag a total that no longer reconciles. |
 | H5 | **Real detail drawing D-04.** Swap the invented reference and drawing for a real one when a project permits. | The current drawing is original and labelled illustrative. |
 
 ### First case study: the material needed
