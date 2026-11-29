@@ -48,11 +48,17 @@ with their licences.
 
 ### Adding or replacing a photograph
 
+**Only publish photographs of Braid & Hall's own completed work, used with the homeowner's permission.** Never use stock
+photography or photographs of buildings Braid & Hall did not build, even if the licence allows it. Until real project
+photographs exist, the site uses original drawings labelled "Illustrative project image".
+
 1. Export the photo at 2x its display size, as WebP (`cwebp -q 80 in.jpg -o public/images/name.webp`). Strip metadata
    (`cwebp` does this unless you pass `-metadata`).
 2. Set `src`, `width`, `height` and `alt` in the `hero` constant, and set `illustrative: false` only for a real,
    permissioned photograph of a Braid & Hall project.
-3. Never commit original/source files. `.gitignore` excludes `/Lex-Sobrinho.png` and `/source-assets/`.
+3. Add the new file name to `ALLOWED_RASTER` in `scripts/check-dist.mjs` (the build fails on any other photograph) and
+   record its source and the homeowner's permission in `docs/IMAGE-SOURCES.md`.
+4. Never commit original/source files. `.gitignore` excludes `/Lex-Sobrinho.png` and `/source-assets/`.
 
 ### Leadership portraits
 

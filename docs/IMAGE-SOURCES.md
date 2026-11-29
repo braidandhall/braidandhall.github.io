@@ -15,4 +15,7 @@ Keep this record up to date whenever an image is added, replaced or removed.
 ## Not used
 
 - No portraits of any other director. Their cards use a decorative placeholder tile with initials.
-- No stock photography, client photography or project photography has been published.
+- No stock photography, and no photographs of any building Braid & Hall did not build. This is a firm rule: do not add
+  stock or third-party images of houses, even where the licence permits it.
+- No client or project photography has been published yet. Add it only for Braid & Hall's own completed work, with the
+  homeowner's permission recorded in this table.

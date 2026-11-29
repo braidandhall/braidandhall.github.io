@@ -98,6 +98,16 @@ for (const route of REQUIRED_ROUTES) {
   if (!names.has(f)) fail('dist', `route ${route} has no ${f}`);
 }
 
+// Photographs: the only raster images allowed are the ones listed here. Never add stock photography or photographs
+// of buildings Braid & Hall did not build. Add a file here only for Braid & Hall's own completed work, with the
+// homeowner's permission, and record it in docs/IMAGE-SOURCES.md.
+const ALLOWED_RASTER = new Set(['images/lex-sobrinho-400.webp', 'images/lex-sobrinho-720.webp']);
+for (const n of names) {
+  if (/\.(webp|avif|jpe?g|gif|png)$/i.test(n) && !ALLOWED_RASTER.has(n)) {
+    fail(n, 'photograph is not on the approved list (ALLOWED_RASTER in scripts/check-dist.mjs); only Braid & Hall\'s own work or the leadership portrait may be published');
+  }
+}
+
 // Portrait derivatives: valid WebP, no EXIF / XMP / ICC chunks, no embedded Content Credentials.
 const portraits = files.filter((f) => /images\/lex-sobrinho-\d+\.webp$/.test(rel(f)));
 if (!portraits.length) fail('images', 'Lex portrait derivatives are missing');
