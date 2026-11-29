@@ -357,7 +357,8 @@ for (const file of htmlFiles) {
   }
   if (route === '/about/' && !doc.querySelector('#leadership-team')) fail(where, '#leadership-team anchor missing');
   if (route === '/projects/') {
-    if (!/not completed Braid & Hall projects/i.test(visible)) fail(where, 'illustrative briefs must state they are not completed projects');
+    const briefs = doc.querySelectorAll('.brief');
+    if (!briefs.length || briefs.some((b) => !/illustrative brief/i.test(b.querySelector('.tag')?.text ?? ''))) fail(where, 'every project example must be tagged "Illustrative brief" while none is a real completed project');
     if (doc.querySelector('video') && !/not a Braid & Hall project/i.test(visible)) fail(where, 'the illustrative video must be labelled as not a Braid & Hall project');
     if (!/Project Examples/.test(visible)) warn(where, 'page is not labelled "Project Examples" (only valid once approved case studies exist)');
   }

@@ -52,7 +52,7 @@ with their licences.
 
 **Only publish photographs of Braid & Hall's own completed work, used with the homeowner's permission.** Never use stock
 photography or photographs of buildings Braid & Hall did not build, even if the licence allows it. Until real project
-photographs exist, the site uses original drawings, and the Projects page states that they are illustrative briefs, not completed projects.
+photographs exist, the site uses original drawings, and every example on the Projects page is tagged "Illustrative brief".
 
 1. Export the photo at 2x its display size, as WebP (`cwebp -q 80 in.jpg -o public/images/name.webp`). Strip metadata
    (`cwebp` does this unless you pass `-metadata`).

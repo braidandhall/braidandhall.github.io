@@ -19,9 +19,9 @@ Owners: **Lex** (site owner) or **Build** (whoever maintains this repository).
 | :-- | :-- | :-- | :-- |
 | 1 | Build | Enforce HTTPS and run the live checks. | **Done.** |
 | 2 | Lex | In Formspree, link and verify the recipient inbox and select it as the form's target email. Confirm the form is activated. | Not verified from here. |
-| 3 | Lex | **Confirm the test email arrived.** One dummy submission ("TEST - website launch check", subject "Project enquiry") was sent from https://braidandhall.uk/contact/ on 29 November 2026 and Formspree accepted it (HTTP 200, `ok: true`). Look for it in the target inbox, including spam, and for any Formspree activation email you must confirm. Then optionally set Formspree "Restrict to domain" to `braidandhall.uk` and send one more test. | Provider acceptance verified. **Mailbox delivery not yet seen.** |
+| 3 | Lex | **Spam folder.** The 29 November test ("TEST - website launch check", a dummy `example.com` address) was accepted by Formspree (HTTP 200, `ok: true`) but filed in Formspree's **Spam** tab, so no email was sent. In Formspree: open the form's Submissions, Spam tab, mark the test as **Not spam**, then send a realistic test yourself from a real browser or phone using your own details. If a realistic submission still lands in Spam, note exactly what you entered and check the form's spam-protection settings. Then optionally set "Restrict to domain" to `braidandhall.uk`. | Form works. **Real-world delivery not yet confirmed.** |
 | 4 | Lex | **Company registration number.** Set `companyNumber` in `src/data/site.ts`. Until then a visible "[to be added]" placeholder appears in the footer and the privacy policy, and the build warns. | Placeholder in place. |
-| 5 | Lex | **Izabela Westfal's photo.** Published on her card (4:5 WebP, all metadata stripped). Confirm she has approved it for the website. The source file's Content Credentials record it as generated with ChatGPT (`gpt-image`); decide whether that is acceptable for a team portrait (see `docs/IMAGE-SOURCES.md`). | Published. Approval to be confirmed by Lex. |
+| 5 | Lex | **Izabela Westfal's photo.** Published on her card (4:5 WebP, all metadata stripped). The source file's Content Credentials record it as generated with ChatGPT (`gpt-image`) on 2026-11-28. Lex was told this and decided on 2026-11-29 to keep it published (see `docs/IMAGE-SOURCES.md`). | **Decided: keep.** Izabela's own approval for website use remains Lex's to hold. |
 | 6 | Lex | Review wording drafted from the brief: the five stage descriptions, change-record and milestone-evidence steps, FAQ answers, budget definitions, form budget bands (`src/data/enquiry-options.ts`), the "leading AI-assisted visualisation tools" claim on Project Examples, and the privacy policy's lawful-basis, retention and international-transfer paragraphs (drafted on Lex's confirmation; worth a quick check against Formspree's own terms). | Awaiting review. |
 | 7 | Lex | Case studies, testimonials, memberships, accreditations, warranty terms, a public phone number or email: supply and approve before any are published. `scripts/check-dist.mjs` blocks a list of unapproved-claim terms until they are removed from its guard list. | Not yet supplied. |
 
@@ -48,3 +48,10 @@ homeowner's permission, can replace the drawings later; record each in `docs/IMA
 For a short time after Enforce HTTPS was switched on, some GitHub edge caches still served the old redirect for
 `http://www.braidandhall.uk/...` (to `http://braidandhall.uk/...`, then on to https: two hops instead of one). It clears
 by itself once the cached redirect expires. `https://www...` and `http://braidandhall.uk/...` always redirect in a single hop.
+
+## Formspree spam filter
+
+Formspree keeps submissions that its filter classes as spam in a separate **Spam** tab and does **not** email them. Real
+enquiries can occasionally be caught, so check the Spam tab regularly, at least while the form is new, and mark genuine
+ones as **Not spam**. Obvious test data (dummy `example.com` addresses, "test" messages) is the most likely to be flagged.
+The form already includes Formspree's honeypot field (`_gotcha`), which stays empty for people.
