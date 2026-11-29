@@ -987,6 +987,36 @@ main:focus {
   .form-grid .full {
     grid-column: 1 / -1;
   }
+  /*
+   * Each field spans four shared rows (label, hint, control, error) so that side-by-side fields line up
+   * their controls even when one hint wraps to more lines than the other, or only one shows an error.
+   */
+  .form-grid {
+    /* Vertical spacing comes from each field's margin, so empty rows (no hint) add no gap. */
+    row-gap: 0;
+    margin-bottom: -1.5rem;
+  }
+  .form-grid > .field {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    margin-bottom: 1.5rem;
+  }
+  .form-grid > .field > label {
+    grid-row: 1;
+  }
+  .form-grid > .field > .hint {
+    grid-row: 2;
+  }
+  .form-grid > .field > input,
+  .form-grid > .field > select,
+  .form-grid > .field > textarea {
+    grid-row: 3;
+  }
+  .form-grid > .field > .field-error {
+    grid-row: 4;
+  }
 }
 .field label,
 .field .label {
