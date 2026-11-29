@@ -732,8 +732,157 @@ main:focus {
 .doc ul li + li {
   margin-top: 0.35rem;
 }
-.table-scroll {
-  overflow-x: auto;
+
+/* ---- Worked example: facts, line kinds, evidence slots, amounts ---- */
+.facts {
+  display: grid;
+  margin-top: 1rem;
+}
+.facts > div {
+  display: grid;
+  gap: 0.1rem 1.5rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--rule);
+}
+.facts > div:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.facts dt {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+@media (min-width: 520px) {
+  .facts > div {
+    grid-template-columns: 11rem minmax(0, 1fr);
+  }
+}
+
+/* Each kind of scope line differs by label and border style, never by colour alone. */
+.kind {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--ink);
+  background: var(--pearl);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.35;
+}
+.kind--scope {
+  border-style: solid;
+}
+.kind--allowance {
+  border-style: dashed;
+  border-width: 2px;
+}
+.kind--excluded {
+  border-style: dotted;
+  border-width: 2px;
+  color: var(--ink-soft);
+}
+
+.rows > li {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.rows > li:first-child {
+  border-top: 1px solid var(--rule);
+}
+.rows .rows-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.3rem;
+}
+.rows .row-title {
+  font-weight: 600;
+}
+.rows .row-evidence {
+  margin-top: 0.3rem;
+  font-size: 0.93rem;
+  color: var(--ink-soft);
+}
+.rows .row-detail {
+  margin-top: 0.5rem;
+  padding-left: 0.85rem;
+  border-left: 3px solid var(--bronze);
+  font-size: 0.93rem;
+}
+
+.slot {
+  margin-top: 1.25rem;
+  padding: 0.8rem 1rem;
+  border: 1px dashed var(--rule-strong);
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+.slot strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.amounts {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+  font-variant-numeric: tabular-nums;
+}
+.amounts th,
+.amounts td {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  text-align: left;
+}
+.amounts td {
+  padding-left: 1rem;
+  text-align: right;
+  white-space: nowrap;
+}
+.amounts tr.total th,
+.amounts tr.total td {
+  border-top: 2px solid var(--ink);
+  border-bottom: 0;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.example-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem 1rem;
+}
+.example-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin-top: 1.25rem;
+  font-weight: 500;
+}
+.detail-check {
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+}
+.detail-check > * + * {
+  margin-top: 0.6rem;
+}
+.key {
+  list-style: decimal;
+  padding-left: 1.25rem;
+  font-size: 0.95rem;
+}
+.key li + li {
+  margin-top: 0.3rem;
 }
 
 /* ---- FAQ ---- */
@@ -850,6 +999,10 @@ main:focus {
   width: 100%;
   min-width: 34rem;
   height: auto;
+}
+/* The junction detail is cropped tight, so it fits a phone without sideways scrolling. */
+.plan--detail svg {
+  min-width: 18rem;
 }
 .thumb .plan {
   overflow: hidden;

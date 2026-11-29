@@ -47,7 +47,7 @@ export const serviceRoutes = [
       'The brief and early concept options, with the appointed architect.',
       'Structural engineering input to the design.',
       'The planning and building warrant steps your project needs.',
-      'Drawings, 3D models and video visualisation of the design, so you can see it before you commit.',
+      'Design drawings, with 3D views and walkthroughs where the agreed design service includes them, so you can decide before approving the construction scope.',
       'A detailed written scope and quote before the build starts.',
       'The build programme, weekly reporting and handover.',
     ],
@@ -96,6 +96,10 @@ export const rolesInPlainEnglish = [
     text: 'Drawings explain what will be built. Planning drawings, building warrant drawings and construction details show different things and are prepared for different audiences. We will tell you which your project needs, and when.',
   },
   {
+    title: 'Drawings, 3D views and walkthroughs',
+    text: 'These are provided where they are included in the agreed design service, and they help you decide before you approve the construction scope. What the design service includes, and what it costs, is agreed in writing before design work starts. They show design intent: final materials, finishes, dimensions and cost are confirmed in the written scope and quote.',
+  },
+  {
     title: 'Structural engineering',
     text: 'A structural engineer is needed whenever the structure changes, such as removing a load-bearing wall or forming a wide opening. The engineer’s calculations and details normally form part of the building warrant application and guide the work on site. Our Technical Director leads structural engineering and coordinates it with your architect.',
   },
@@ -125,7 +129,7 @@ export const processSteps = [
     short: 'The design is developed and the approvals your project needs are sought.',
     happens:
       'With your appointed architect and our structural engineering lead, the design is developed and the approvals your project needs are identified and sought. Depending on the project, that can include planning permission and a building warrant.',
-    youSee: 'Design drawings, 3D models and a video visualisation, plus the materials direction and the structural approach.',
+    youSee: 'Design drawings, plus 3D views and walkthroughs where the agreed design service includes them, with the materials direction and the structural approach.',
     youApprove: 'The design, before it goes forward for approvals and pricing.',
   },
   {
@@ -155,7 +159,8 @@ export const processSteps = [
     short: 'We complete and check the work with you.',
     happens:
       'We complete and check the work with you, walk you through what has been built and hand over the documentation relevant to your project, such as completion paperwork where it applies.',
-    youSee: 'A walk-through of the finished work and a list of anything outstanding, with dates.',
+    youSee:
+      'A walk-through of the finished work, a snagging list with agreed follow-up, and the relevant project documents. For a finished junction, surface or installation, you can see what it was checked against.',
     youApprove: 'That the work is complete against the agreed scope.',
   },
 ];
@@ -166,7 +171,7 @@ export const changeControl = {
   steps: [
     'The change is written down: what is changing and why.',
     'The effect on cost and on the programme is stated.',
-    'You approve it before the work goes ahead.',
+    'Your approval is recorded before the changed work goes ahead.',
     'Approved changes are listed in the weekly update and carried into the next milestone invoice.',
   ],
   safety:
@@ -273,6 +278,26 @@ export const illustrativeBriefs = [
     outcome:
       'One light kitchen and dining space with direct garden access, and the original stone house still legible beside a clearly contemporary addition.',
     plan: 'extension',
+    /** The one physical detail this brief explains. Tied to a check in the stage payment record on How We Work. */
+    detail: {
+      heading: 'Where the new glazing meets the original stone',
+      decision:
+        'The new glazed wall stops just short of the old stone, leaving a narrow, even gap closed with a flexible seal. A metal flashing across the gap is tucked into a mortar joint instead of being cut into the stone.',
+      why: 'Stone and a metal frame move by different amounts with temperature and damp. A joint fixed hard to both can crack or let water in. A deliberate gap lets each move freely, leaves the original stone uncut, and shows plainly where old ends and new begins.',
+      result:
+        'The finish it is meant to achieve: a straight, even line the full height of the junction, with the stone face unmarked and no sealant smeared across it.',
+      drawing: 'D-04',
+      checks: [
+        'The flashing is tucked into a mortar joint, with no cutting into the stone.',
+        'The gap is even along its full height, to the width and tolerance stated on the drawing.',
+        'The seal is continuous and neat, and none is left on the stone face.',
+      ],
+      checkNote:
+        'Dated photographs are taken before the joint is covered. The same check is made again at handover.',
+    },
+    /** Link to the worked example for this brief on How We Work. */
+    exampleHref: '/how-we-work/#examples',
+    checkHref: '/how-we-work/#example-payment',
   },
   {
     id: 'ground-floor-remodel',
@@ -301,23 +326,246 @@ export const creditNote =
 
 /* ------------------------------------------------------------ Visualisation */
 
+/**
+ * Design-stage wording. Drawings, 3D views and walkthroughs come with the agreed design service, not with every
+ * enquiry, and they help the homeowner decide before the construction scope is approved. Keep AI-assisted
+ * production secondary to what the homeowner can see and decide.
+ */
 export const visualisation = {
-  eyebrow: 'See it before you commit',
-  heading: 'Drawings, 3D models and video.',
-  lead: 'Before any commitment starts, we show you what you are agreeing to. Alongside conventional drawings, we produce 3D models and contemporary video visualisations of your design, made with leading AI-assisted visualisation tools.',
+  eyebrow: 'Design stage',
+  heading: 'Drawings, 3D views and walkthroughs.',
+  lead: 'Drawings, 3D views and walkthroughs are provided where they are included in the agreed design service. They help you decide before you approve the construction scope.',
   items: [
     {
       term: 'Drawings',
       text: 'Plans, elevations and sections that set out the layout, dimensions and construction in the conventional way.',
     },
     {
-      term: '3D modelling',
-      text: 'A three-dimensional model of your design, so you can see how the spaces connect and how light, volume and materials work together.',
+      term: '3D views',
+      text: 'Where included, a three-dimensional view of your design, so you can see how the spaces connect and how light, volume and materials work together.',
     },
     {
-      term: 'Video visualisation',
-      text: 'A walk-through video of the proposed design in a polished, contemporary style, so you can experience the finished project before any work begins.',
+      term: 'Walkthroughs',
+      text: 'Where included, a short walk-through video of the proposed design, to help you picture the finished space before the construction scope is approved.',
     },
   ],
-  note: 'Visualisations show design intent. Final materials, finishes, dimensions and cost are confirmed in the written scope and quote.',
+  note: 'What the design service includes, and what it costs, is agreed in writing before design work starts. Visualisations show design intent. Final materials, finishes, dimensions and cost are confirmed in the written scope and quote.',
+  /** Secondary detail about how some visuals are made. Never lead with this. */
+  production:
+    'Some 3D views and walkthroughs are produced with AI-assisted tools. The drawings, the scope and the quote remain the record of what will be built.',
+};
+
+/* ------------------------------------------------------------- Home Detailing */
+
+/** Homepage section, placed straight after the hero. */
+export const homeDetailing = {
+  eyebrow: 'Our approach to extensions and renovations',
+  heading: 'Home Detailing by Braid & Hall',
+  definition: 'Home Detailing is how Braid & Hall delivers home extensions and renovations.',
+  body: 'We apply the same care to how your renovation is run as we do to how it’s finished.',
+  points: [
+    'See what’s included before you commit to the build.',
+    'Approve changes with the cost and timing set out in writing.',
+    'See the work behind each stage invoice before you pay.',
+  ],
+  cta: { label: 'See a sample project update', href: '/how-we-work/#example-weekly-update' },
+  more: { label: 'What Home Detailing looks like in practice', href: '/how-we-work/#home-detailing' },
+};
+
+/** What the homeowner sees or approves, by point in the project. Only expectations the team can deliver. */
+export const practiceRows = [
+  {
+    when: 'Before agreeing to the build',
+    sees: 'The written scope, inclusions, exclusions, allowances and the basis for pricing. Design drawings or visualisations where they are included in the agreed design scope.',
+  },
+  {
+    when: 'During the build',
+    sees: 'A named contact and a weekly update showing progress, next steps, decisions needed and any effect on the programme or price.',
+  },
+  {
+    when: 'When scope changes',
+    sees: 'A written description of the change, its reason, its cost and its timing effect, and a record of your approval before the changed work goes ahead under the agreed process. If something unforeseen affects safety, we will tell you straight away and record what was done.',
+  },
+  {
+    when: 'Before a stage payment',
+    sees: 'The milestone record: the work completed against the agreed scope, dated photographs, relevant inspection or sign-off records where they apply, approved changes and the amount due.',
+  },
+  {
+    when: 'At handover',
+    sees: 'A walk-through, a snagging list with agreed follow-up and the relevant project documents. For a finished junction, surface or installation, you can see what it was checked against.',
+  },
+];
+
+/* --------------------------------------------------------------- Worked example */
+
+/**
+ * One fictional project followed through four records. The figures are computed here so the stage payment
+ * always reconciles with the change approval: agreed milestone + approved change = amount due. Fictional
+ * figures, all on the same VAT basis, never published prices or internal costings.
+ */
+export const exampleFigures = {
+  milestone: 12000,
+  change: 480,
+  due: 12000 + 480,
+};
+export const gbp = (n: number) => `£${n.toLocaleString('en-GB')}`;
+
+export const workedExample = {
+  eyebrow: 'Worked example',
+  heading: 'One project, followed from quote to stage payment.',
+  lead: 'Four records from one fictional project: the scope and quote extract, a weekly update, a written change approval and a stage payment record. Each one picks up where the last left off, so you can see how they fit together.',
+  fictionalLabel: 'Fictional example',
+  fictionalNotice:
+    'The house, the homeowner, the dates and every figure below are invented to show how the records work. This is not a real Braid & Hall project, quote or invoice, and the figures are not prices.',
+  vatBasis:
+    'All amounts in this example are shown excluding VAT. On a real quote or invoice, VAT is shown separately where it applies.',
+  project: 'The illustrative rear kitchen extension to a stone-built house',
+  briefHref: '/projects/#rear-kitchen-extension',
+  localTag: 'Fictional example, not a real project',
+
+  timeline: [
+    {
+      when: 'Weeks 1 to 3',
+      what: 'Groundworks and foundations.',
+      record: 'Milestone 1 record (not shown here).',
+    },
+    {
+      when: 'Weeks 4 to 6',
+      what: 'Extension walls built. The opening in the stone rear wall is formed and the steel beam installed.',
+      record: 'Weekly update, week 6 (record 2). The homeowner asks for extra sockets: Change 01.',
+    },
+    {
+      when: 'Weeks 7 to 8',
+      what: 'Roof structure and covering, rooflight and glazed sliding doors. The extension is weathertight.',
+      record: 'Change 01 is approved in week 7, before any extra sockets are added (record 3).',
+    },
+    {
+      when: 'Weeks 9 to 10',
+      what: 'First-fix electrics, including the four extra sockets from Change 01, and first-fix plumbing.',
+      record: '',
+    },
+    {
+      when: 'End of week 10',
+      what: 'Milestone 2 is complete.',
+      record: 'Stage payment record, issued with the invoice (record 4).',
+    },
+  ],
+
+  scope: {
+    heading: 'Scope and quote extract',
+    intro:
+      'Every line is one of three kinds. Agreed scope is fixed and priced. A provisional allowance is a placeholder sum until you choose. Excluded work is not in the price at all.',
+    rows: [
+      {
+        area: 'Structural opening',
+        text: 'Steel beam and padstones to the engineer’s design, temporary support, making good.',
+        kind: 'scope',
+      },
+      {
+        area: 'Extension shell',
+        text: 'Foundations, insulated walls, flat roof with rooflight, glazed sliding doors. The junction between the new glazing and the original stone is built to detail D-04.',
+        kind: 'scope',
+      },
+      {
+        area: 'Electrical first fix',
+        text: 'Wiring and socket positions as shown on the agreed electrical layout.',
+        kind: 'scope',
+      },
+      {
+        area: 'Kitchen units and appliances',
+        text: 'Supply of units, worktops and appliances, fitted by us. The allowance is replaced by the actual cost once you choose.',
+        kind: 'allowance',
+      },
+      {
+        area: 'Garden landscaping',
+        text: 'Not included. Paths, planting and garden levels outside the extension are not part of this price.',
+        kind: 'excluded',
+      },
+    ],
+    note: 'This extract leaves out the prices on purpose. The only figures in this example are in records 2 to 4.',
+  },
+
+  weekly: {
+    heading: 'Weekly update: week 6',
+    phase: 'Structure stage',
+    from: 'From your named contact at Braid & Hall. A real update carries their name.',
+    progress: [
+      'Steel beam and padstones installed in the new opening in the stone rear wall. Temporary supports removed after the engineer’s inspection.',
+      'Extension walls built up to roof level.',
+    ],
+    next: [
+      'Roof structure and rooflight upstand (week 7).',
+      'Roof covering, rooflight and glazed sliding doors (week 8).',
+    ],
+    decision:
+      'Approve or decline Change 01, four additional socket outlets, by Friday so that the work can be included at first fix.',
+    programme: 'On programme. The Milestone 2 record is due at the end of week 10.',
+    slot: 'Dated photographs would go here: the beam and padstones in place, and the walls at roof level. A real update attaches them.',
+  },
+
+  change: {
+    heading: 'Written change approval: Change 01',
+    ref: 'Change 01',
+    status: 'Approved',
+    slot: 'A real record carries the homeowner’s signed or emailed approval, and its date, here.',
+    rows: [
+      { term: 'Reference', text: 'Change 01: additional socket outlets.' },
+      { term: 'Requested', text: 'Week 6, by the homeowner.' },
+      {
+        term: 'Reason',
+        text: 'Two extra sockets are wanted on the kitchen island and two on the garden wall, beyond the positions on the agreed electrical layout.',
+      },
+      {
+        term: 'Scope',
+        text: 'Supply and fit four additional double socket outlets with their cabling, and make good. Nothing else changes.',
+      },
+      { term: 'Price effect', text: `+${gbp(480)}, excluding VAT.` },
+      {
+        term: 'Programme effect',
+        text: 'None. The cabling goes in during the first-fix electrics in weeks 9 to 10, which are already in the programme.',
+      },
+      {
+        term: 'Approval',
+        text: 'Approved by the homeowner in week 7 (recorded in this fictional example). The work was not started before this approval.',
+      },
+    ],
+  },
+
+  payment: {
+    heading: 'Stage payment record: Milestone 2',
+    phase: 'Shell and first fix complete, end of week 10.',
+    done: [
+      {
+        item: 'Structural opening formed and steel beam installed.',
+        when: 'Week 6',
+        evidence: 'Dated photographs. The engineer’s inspection note.',
+      },
+      {
+        item: 'Extension walls, roof structure, roof covering and rooflight.',
+        when: 'Weeks 6 to 8',
+        evidence: 'Dated photographs of each item.',
+      },
+      {
+        item: 'Glazed sliding doors fitted and the extension weathertight.',
+        when: 'Week 8',
+        evidence:
+          'Checked against detail D-04: flashing in a mortar joint, even gap, neat seal. Dated photographs taken before the joint was covered.',
+        detail: true,
+      },
+      {
+        item: 'First-fix electrics and plumbing.',
+        when: 'Weeks 9 to 10',
+        evidence: 'Dated photographs. Any inspection or sign-off record that applies at this stage.',
+      },
+      {
+        item: 'Change 01: four additional socket outlets, approved in week 7.',
+        when: 'Weeks 9 to 10',
+        evidence: 'Dated photograph of the cabling before it was covered.',
+      },
+    ],
+    slot: 'In a real record these evidence items are attached or linked, not described. Genuine photographs and sign-offs appear only on real projects.',
+    amountsHeading: 'Amount due',
+    pendingNote: 'Changes not yet approved are not included. In this example there are none.',
+    checkNote: 'Where the detail is explained',
+  },
 };

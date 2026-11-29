@@ -36,6 +36,7 @@ is set and `check-dist` fails the build if `localhost` ever appears in the outpu
 | Brand line, coverage, navigation, footer links, "Project Examples" vs "Projects" label | `src/data/site.ts` |
 | Leadership Team (names, titles, remits, portraits) | `src/data/leadership.ts` (single source for the homepage and About) |
 | Services, process stages, budget, FAQs, illustrative briefs | `src/data/content.ts` |
+| Home Detailing copy (homepage section, "in practice" table), the worked example on How We Work and its figures, the glazing-to-stone detail | `src/data/content.ts` (`homeDetailing`, `practiceRows`, `exampleFigures`, `workedExample`, and `detail` on the rear kitchen extension brief). The junction drawing is `src/components/JunctionDetail.astro`. |
 | Enquiry form option lists | `src/data/enquiry-options.ts` |
 | Page layout and wording specific to one page | `src/pages/*.astro` |
 | Colours, type, spacing | `src/styles/global.css` (design tokens at the top) |
@@ -132,7 +133,10 @@ the 123 Reg control panel under **Domain > DNS**. Leave any mail records and unr
 any sitemap; wrong canonical URLs, titles, descriptions, heading order, landmarks or skip link; images without alt text or
 dimensions; broken links or anchors; mixed content and any third-party host; brand misspellings, the brand line, all six
 leadership names and titles; extra portraits or portrait metadata; credentials or private source files; confidential or
-unapproved-claim terms; and a malformed enquiry form. The term lists are at the top of `scripts/check-dist.mjs`.
+unapproved-claim terms; a malformed enquiry form; the Home Detailing section not sitting straight after the homepage hero,
+the name "Home Detailing" written any other way, or visualisation wording that implies every design is shown before
+commitment; and a worked example on How We Work that is not labelled fictional, states no VAT basis, or whose stage payment
+does not reconcile with its change approval. The term lists are at the top of `scripts/check-dist.mjs`.
 
 `node scripts/check-live.mjs <origin>` runs read-only checks against a deployed site (status codes, noindex in each live
 head, a real HTTP 404, robots, redirects).
