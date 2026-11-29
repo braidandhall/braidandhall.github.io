@@ -8,6 +8,7 @@ dist/
 
 # Private source assets - never commit. The published portrait derivatives live in public/images/.
 /Lex-Sobrinho.png
+/Izabela Westfal.png
 /source-assets/
 *.psd
 *.heic
