@@ -6,7 +6,7 @@
 
 export const heroCopy = {
   heading: 'Home extensions and renovations, carefully managed.',
-  lead: 'Kitchen extensions and structural renovations across Scotland. Start with an idea or bring your architect’s plans. You’ll have a named point of contact, a clear scope and regular updates through to handover.',
+  lead: 'Kitchen extensions and structural renovations in Scotland. Start with an idea or bring your architect’s plans. You’ll have a named point of contact, a clear scope and regular updates through to handover.',
 };
 
 /* ------------------------------------------------------------------ Services */
