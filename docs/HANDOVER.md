@@ -10,7 +10,7 @@ Owners: **Lex** (site owner) or **Build** (whoever maintains this repository).
 - HTTPS: live. Let's Encrypt certificate for `braidandhall.uk` and `www.braidandhall.uk`, issued 29 November 2026, expires 27 February 2027 (GitHub renews it automatically). **Enforce HTTPS** is on. `node scripts/check-live.mjs https://braidandhall.uk` passes 53/53. The first issuance stalled for about 45 minutes; clearing and re-adding the custom domain in Pages settings restarted it and it was issued within a minute.
 - Enquiry form: live. `FORMSPREE_ENDPOINT` is set as a repository variable. The form has a subject selector (project enquiry, privacy request, partnership or referral, general question, something else).
 - Privacy policy: confirmed by Lex. Office address: 48 West George Street, 2nd Floor, Glasgow, G2 1BP, Scotland.
-- Coverage wording: all of Scotland (changed from Edinburgh and the Lothians in commit `ae689e3`). The Home Detailing revision kept it unchanged; see "Home Detailing revision" below.
+- Coverage wording: just "Scotland", decided by Lex on 29 November 2026 (it had said "all of Scotland" since commit `ae689e3`, which replaced Edinburgh and the Lothians). No region, criteria or distance is stated anywhere. See "Coverage decision" below.
 - Every page is `noindex`. Indexing stays off until Lex explicitly asks for it.
 
 ## Actions
@@ -102,16 +102,30 @@ completed, evidenced and invoiced identical.
   `/projects/#glazing-stone-detail`, `/projects/#rear-kitchen-extension`), and the glazing-to-stone check is still linked.
 
 Launch items checked in this follow-up: **no confirmed information was supplied for any of them**, so wording, data and
-the placeholder are unchanged. They remain open as H1 to H5 below and in the first-case-study list.
+the placeholder are unchanged. H1 has since been decided (see "Coverage decision"); the rest remain open as H2 to H5 below and in the first-case-study list.
+
+### Coverage decision (29 November 2026)
+
+Lex decided coverage should read as just **Scotland**, kept vague. Applied everywhere it appeared:
+
+- Homepage hero eyebrow and lead, Services lead and meta description, About lead, "Where we work" and meta description,
+  homepage meta description: "across Scotland" is now "in Scotland", and the hero eyebrow is the single word "Scotland".
+- Footer: "Serving all of Scotland." is now the single word "Scotland". The Privacy policy already said "serving Scotland"
+  and is unchanged. The office address line (Glasgow, Scotland) is unchanged.
+- No core areas, distances or criteria for far-away projects are stated, and the enquiry form still asks for a project
+  postcode or area, so the team can say yes or no case by case. The About page keeps its line inviting people to ask
+  if they are unsure their location suits.
+- `check-dist` now fails if "all of Scotland", "across Scotland", "throughout Scotland" or "nationwide" returns, until
+  Lex approves region-level wording. It still rejects Edinburgh and Lothians wording.
 
 ### Depends on Lex
 
 | # | Item | Why it is open |
 | :-- | :-- | :-- |
-| H1 | **Coverage.** Confirm "all of Scotland" reflects where Braid & Hall can really deliver. The only record is commit `ae689e3` and the line above; no region-level detail is on file. | Wording left as it was, on every page, the footer address and the metadata. `check-dist` still rejects Edinburgh and Lothians wording. |
-| H2 | **Company number and appointments.** A search of the public Companies House register on 2026-11-29 found no company called Braid & Hall (only unrelated names), so no number was added and `companyNumber` in `src/data/site.ts` is still `null`. | The "[to be added]" placeholder stays in the footer and the privacy page until Lex supplies the registered name, number and officers. |
-| H3 | **Design service and fee wording.** The copy says what the design service includes, and what it costs, is agreed in writing before design work starts. | Drafted from the existing "appointments confirmed in writing" wording. Confirm it matches the real design service and how its fee is set. |
-| H4 | **Worked example facts.** Check the Milestone 2 scope, the 10 week timeline, what the engineer inspects and when, and that a first-fix-only change with its second fix charged separately at Milestone 3 is how Braid & Hall would run it. | Fictional, but a homeowner will read it as the way Braid & Hall works. Edit `workedExample` in `src/data/content.ts`; the checker will flag a total that no longer reconciles. |
+| H1 | **Coverage.** Decided: the word "Scotland" only, kept deliberately vague. | **Done** on 29 November 2026. See "Coverage decision". |
+| H2 | **Company number and appointments.** A search of the public Companies House register on 2026-11-29 found no company called Braid & Hall (only unrelated names), so no number was added and `companyNumber` in `src/data/site.ts` is still `null`. | The "[to be added]" placeholder stays in the footer and the privacy page until Lex supplies the registered name, number and officers. **Skipped for now, on Lex's instruction.** |
+| H3 | **Design service and fee wording.** The copy says what the design service includes, and what it costs, is agreed in writing before design work starts. | Drafted from the existing "appointments confirmed in writing" wording. Confirm it matches the real design service and how its fee is set. **On hold: Lex is consulting the other directors.** Wording unchanged. |
+| H4 | **Worked example facts.** Check the Milestone 2 scope, the 10 week timeline, what the engineer inspects and when, and that a first-fix-only change with its second fix charged separately at Milestone 3 is how Braid & Hall would run it. | Fictional, but a homeowner will read it as the way Braid & Hall works. Edit `workedExample` in `src/data/content.ts`; the checker will flag a total that no longer reconciles. **On hold: Lex is consulting the other directors.** Wording unchanged. |
 | H5 | **Real detail drawing D-04.** Swap the invented reference and drawing for a real one when a project permits. | The current drawing is original and labelled illustrative. |
 
 ### First case study: the material needed

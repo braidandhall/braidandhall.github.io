@@ -329,7 +329,8 @@ for (const file of htmlFiles) {
   if (!footerText.includes(OFFICE)) fail(where, `footer does not show the office address "${OFFICE}"`);
   if (!/Company registration number/.test(footerText)) fail(where, 'footer does not show the company registration number line');
   if (/\[to be added\]/i.test(footerText) && where === 'index.html') warn(where, 'company registration number is still a placeholder ("[to be added]") in the footer');
-  if (/Edinburgh|Lothian/i.test(visible)) fail(where, 'stale Edinburgh/Lothians coverage wording; coverage is all of Scotland');
+  if (/Edinburgh|Lothian/i.test(visible)) fail(where, 'stale Edinburgh/Lothians coverage wording; coverage is just "Scotland"');
+  if (/\ball of Scotland\b|\bacross (?:all of )?Scotland\b|\bthroughout Scotland\b|\bnationwide\b/i.test(visible)) fail(where, 'coverage wording must stay just "Scotland" (no "all of", "across", "throughout" or "nationwide") until Lex approves region-level wording');
   if (/socket outlets|extra sockets|double socket|supply and fit four/i.test(visible)) fail(where, 'stale Change 01 scope wording (supply and fit of socket outlets); Change 01 is first-fix wiring for four additional socket points only');
 
   // --- per-route content
