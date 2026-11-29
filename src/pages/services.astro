@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { serviceTypes, serviceRoutes, rolesInPlainEnglish } from '../data/content';
+import { serviceTypes, serviceRoutes, rolesInPlainEnglish, homeDetailing, bespokeDetailing } from '../data/content';
 ---
 
 <Base
   title="Services"
   path="/services/"
-  description="Kitchen extensions, ground-floor structural remodelling and substantial renovations in Scotland, through Design & Build or Build From Your Plans."
+  description="Managed extensions and renovations in Scotland. Choose Design & Build or Build From Your Plans, with optional Bespoke Home Detailing on either route."
 >
   <div class="wrap page-head">
     <p class="eyebrow">Services</p>
@@ -17,9 +17,8 @@ import { serviceTypes, serviceRoutes, rolesInPlainEnglish } from '../data/conten
       remodelling and substantial home renovations in Scotland.
     </p>
     <p class="measure" style="margin-top:1.25rem">
-      Both routes are delivered with Home Detailing, our approach to running extensions and renovations: a written
-      scope before you commit to the build, changes approved in writing, and the work behind each stage invoice.
-      <a class="text-link" href="/how-we-work/#home-detailing">What that looks like in practice</a>.
+      <strong>{homeDetailing.core}</strong> covers the agreed finish and required checks. {homeDetailing.promise}
+      <a class="text-link" href="/how-we-work/#home-detailing">See the managed build process</a>.
     </p>
   </div>
 
@@ -80,6 +79,32 @@ import { serviceTypes, serviceRoutes, rolesInPlainEnglish } from '../data/conten
       </section>
     ))
   }
+
+  <section class="section section--ruled" id="bespoke-home-detailing" aria-labelledby="bespoke-detailing-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="bespoke-detailing-heading">{bespokeDetailing.heading}</h2>
+        <p class="lead">{bespokeDetailing.lead}</p>
+        <p class="measure">
+          Add it to either <a href="#design-and-build">Design &amp; Build</a> or
+          <a href="#build-from-your-plans">Build From Your Plans</a>. We agree responsibilities with your appointed
+          architect or designer where they are involved.
+        </p>
+      </div>
+      <dl class="defs">
+        {bespokeDetailing.steps.map((step) => (
+          <div>
+            <dt>{step.title}</dt>
+            <dd>{step.text}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="measure" style="margin-top:1.5rem">{bespokeDetailing.fee}</p>
+      <p style="margin-top:1rem">
+        <a class="text-link" href={bespokeDetailing.exampleHref}>See an illustrative glazing-to-stone detail</a>
+      </p>
+    </div>
+  </section>
 
   <section class="section" id="roles" aria-labelledby="roles-heading">
     <div class="wrap">
