@@ -1,0 +1,1427 @@
+[
+  {
+    "group": "Logo masters",
+    "platform": "All",
+    "id": "logo-mark-ink-on-pearl",
+    "label": "Monogram / avatar mark, ink on pearl",
+    "purpose": "Square monogram for avatars, favicons and stamps.",
+    "kind": "logo",
+    "variant": "ink-on-pearl",
+    "w": 512,
+    "h": 512,
+    "svg": "svg/logo/logo-mark-ink-on-pearl-512x512.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 512,
+        "h": 512,
+        "file": "png/logo/logo-mark-ink-on-pearl-512x512.png",
+        "bytes": 7548
+      },
+      {
+        "scale": 2,
+        "w": 1024,
+        "h": 1024,
+        "file": "png/logo/logo-mark-ink-on-pearl-1024x1024@2x.png",
+        "bytes": 17009
+      },
+      {
+        "scale": 3,
+        "w": 1536,
+        "h": 1536,
+        "file": "png/logo/logo-mark-ink-on-pearl-1536x1536@3x.png",
+        "bytes": 28580
+      }
+    ],
+    "transparent": false
+  },
+  {
+    "group": "Logo masters",
+    "platform": "All",
+    "id": "logo-mark-pearl-on-ink",
+    "label": "Monogram / avatar mark, pearl on ink",
+    "purpose": "Square monogram for avatars, favicons and stamps.",
+    "kind": "logo",
+    "variant": "pearl-on-ink",
+    "w": 512,
+    "h": 512,
+    "svg": "svg/logo/logo-mark-pearl-on-ink-512x512.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 512,
+        "h": 512,
+        "file": "png/logo/logo-mark-pearl-on-ink-512x512.png",
+        "bytes": 7633
+      },
+      {
+        "scale": 2,
+        "w": 1024,
+        "h": 1024,
+        "file": "png/logo/logo-mark-pearl-on-ink-1024x1024@2x.png",
+        "bytes": 17161
+      },
+      {
+        "scale": 3,
+        "w": 1536,
+        "h": 1536,
+        "file": "png/logo/logo-mark-pearl-on-ink-1536x1536@3x.png",
+        "bytes": 28909
+      }
+    ],
+    "transparent": false
+  },
+  {
+    "group": "Logo masters",
+    "platform": "All",
+    "id": "logo-mark-one-colour-ink",
+    "label": "Monogram / avatar mark, one colour ink",
+    "purpose": "Square monogram for avatars, favicons and stamps.",
+    "kind": "logo",
+    "variant": "one-colour-ink",
+    "w": 512,
+    "h": 512,
+    "svg": "svg/logo/logo-mark-one-colour-ink-512x512.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 512,
+        "h": 512,
+        "file": "png/logo/logo-mark-one-colour-ink-512x512.png",
+        "bytes": 6663
+      },
+      {
+        "scale": 2,
+        "w": 1024,
+        "h": 1024,
+        "file": "png/logo/logo-mark-one-colour-ink-1024x1024@2x.png",
+        "bytes": 15250
+      },
+      {
+        "scale": 3,
+        "w": 1536,
+        "h": 1536,
+        "file": "png/logo/logo-mark-one-colour-ink-1536x1536@3x.png",
+        "bytes": 26095
+      }
+    ],
+    "transparent": true
+  },
+  {
+    "group": "Logo masters",
+    "platform": "All",
+    "id": "logo-mark-one-colour-pearl",
+    "label": "Monogram / avatar mark, one colour pearl",
+    "purpose": "Square monogram for avatars, favicons and stamps.",
+    "kind": "logo",
+    "variant": "one-colour-pearl",
+    "w": 512,
+    "h": 512,
+    "svg": "svg/logo/logo-mark-one-colour-pearl-512x512.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 512,
+        "h": 512,
+        "file": "png/logo/logo-mark-one-colour-pearl-512x512.png",
+        "bytes": 6546
+      },
+      {
+        "scale": 2,
+        "w": 1024,
+        "h": 1024,
+        "file": "png/logo/logo-mark-one-colour-pearl-1024x1024@2x.png",
+        "bytes": 15199
+      },
+      {
+        "scale": 3,
+        "w": 1536,
+        "h": 1536,
+        "file": "png/logo/logo-mark-one-colour-pearl-1536x1536@3x.png",
+        "bytes": 25985
+      }
+    ],
+    "transparent": true
+  },
+  {
+    "group": "Logo masters",
+    "platform": "All",
+    "id": "logo-wordmark-ink-on-pearl",
+    "label": "Horizontal wordmark, ink on pearl",
+    "purpose": "Name, rule and descriptor on one line, for headers, signatures and documents.",
+    "kind": "logo",
+    "variant": "ink-on-pearl",
+    "w": 1200,
+    "h": 460,
+    "svg": "svg/logo/logo-wordmark-ink-on-pearl-1200x460.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 1200,
+        "h": 460,
+        "file": "png/logo/logo-wordmark-ink-on-pearl-1200x460.png",
+        "bytes": 43880
+      },
+      {
+        "scale": 2,
+        "w": 2400,
+        "h": 920,
+        "file": "png/logo/logo-wordmark-ink-on-pearl-2400x920@2x.png",
+        "bytes": 92243
+      },
+      {
+        "scale": 3,
+        "w": 3600,
+        "h": 1380,
+        "file": "png/logo/logo-wordmark-ink-on-pearl-3600x1380@3x.png",
+        "bytes": 145140
+      }
+    ],
+    "transparent": false
+  },
+  {
+    "group": "Logo masters",
+    "platform": "All",
+    "id": "logo-wordmark-pearl-on-ink",
+    "label": "Horizontal wordmark, pearl on ink",
+    "purpose": "Name, rule and descriptor on one line, for headers, signatures and documents.",
+    "kind": "logo",
+    "variant": "pearl-on-ink",
+    "w": 1200,
+    "h": 460,
+    "svg": "svg/logo/logo-wordmark-pearl-on-ink-1200x460.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 1200,
+        "h": 460,
+        "file": "png/logo/logo-wordmark-pearl-on-ink-1200x460.png",
+        "bytes": 43907
+      },
+      {
+        "scale": 2,
+        "w": 2400,
+        "h": 920,
+        "file": "png/logo/logo-wordmark-pearl-on-ink-2400x920@2x.png",
+        "bytes": 92431
+      },
+      {
+        "scale": 3,
+        "w": 3600,
+        "h": 1380,
+        "file": "png/logo/logo-wordmark-pearl-on-ink-3600x1380@3x.png",
+        "bytes": 145358
+      }
+    ],
+    "transparent": false
+  },
+  {
+    "group": "Logo masters",
+    "platform": "All",
+    "id": "logo-wordmark-one-colour-ink",
+    "label": "Horizontal wordmark, one colour ink",
+    "purpose": "Name, rule and descriptor on one line, for headers, signatures and documents.",
+    "kind": "logo",
+    "variant": "one-colour-ink",
+    "w": 1200,
+    "h": 460,
+    "svg": "svg/logo/logo-wordmark-one-colour-ink-1200x460.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 1200,
+        "h": 460,
+        "file": "png/logo/logo-wordmark-one-colour-ink-1200x460.png",
+        "bytes": 41902
+      },
+      {
+        "scale": 2,
+        "w": 2400,
+        "h": 920,
+        "file": "png/logo/logo-wordmark-one-colour-ink-2400x920@2x.png",
+        "bytes": 87781
+      },
+      {
+        "scale": 3,
+        "w": 3600,
+        "h": 1380,
+        "file": "png/logo/logo-wordmark-one-colour-ink-3600x1380@3x.png",
+        "bytes": 138612
+      }
+    ],
+    "transparent": true
+  },
+  {
+    "group": "Logo masters",
+    "platform": "All",
+    "id": "logo-wordmark-one-colour-pearl",
+    "label": "Horizontal wordmark, one colour pearl",
+    "purpose": "Name, rule and descriptor on one line, for headers, signatures and documents.",
+    "kind": "logo",
+    "variant": "one-colour-pearl",
+    "w": 1200,
+    "h": 460,
+    "svg": "svg/logo/logo-wordmark-one-colour-pearl-1200x460.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 1200,
+        "h": 460,
+        "file": "png/logo/logo-wordmark-one-colour-pearl-1200x460.png",
+        "bytes": 41207
+      },
+      {
+        "scale": 2,
+        "w": 2400,
+        "h": 920,
+        "file": "png/logo/logo-wordmark-one-colour-pearl-2400x920@2x.png",
+        "bytes": 86360
+      },
+      {
+        "scale": 3,
+        "w": 3600,
+        "h": 1380,
+        "file": "png/logo/logo-wordmark-one-colour-pearl-3600x1380@3x.png",
+        "bytes": 136319
+      }
+    ],
+    "transparent": true
+  },
+  {
+    "group": "Logo masters",
+    "platform": "All",
+    "id": "logo-stacked-ink-on-pearl",
+    "label": "Stacked lockup, ink on pearl",
+    "purpose": "Monogram over the name and descriptor, for square and portrait spaces.",
+    "kind": "logo",
+    "variant": "ink-on-pearl",
+    "w": 1000,
+    "h": 752,
+    "svg": "svg/logo/logo-stacked-ink-on-pearl-1000x752.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 1000,
+        "h": 752,
+        "file": "png/logo/logo-stacked-ink-on-pearl-1000x752.png",
+        "bytes": 44343
+      },
+      {
+        "scale": 2,
+        "w": 2000,
+        "h": 1504,
+        "file": "png/logo/logo-stacked-ink-on-pearl-2000x1504@2x.png",
+        "bytes": 95140
+      },
+      {
+        "scale": 3,
+        "w": 3000,
+        "h": 2256,
+        "file": "png/logo/logo-stacked-ink-on-pearl-3000x2256@3x.png",
+        "bytes": 151112
+      }
+    ],
+    "transparent": false
+  },
+  {
+    "group": "Logo masters",
+    "platform": "All",
+    "id": "logo-stacked-pearl-on-ink",
+    "label": "Stacked lockup, pearl on ink",
+    "purpose": "Monogram over the name and descriptor, for square and portrait spaces.",
+    "kind": "logo",
+    "variant": "pearl-on-ink",
+    "w": 1000,
+    "h": 752,
+    "svg": "svg/logo/logo-stacked-pearl-on-ink-1000x752.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 1000,
+        "h": 752,
+        "file": "png/logo/logo-stacked-pearl-on-ink-1000x752.png",
+        "bytes": 44456
+      },
+      {
+        "scale": 2,
+        "w": 2000,
+        "h": 1504,
+        "file": "png/logo/logo-stacked-pearl-on-ink-2000x1504@2x.png",
+        "bytes": 95587
+      },
+      {
+        "scale": 3,
+        "w": 3000,
+        "h": 2256,
+        "file": "png/logo/logo-stacked-pearl-on-ink-3000x2256@3x.png",
+        "bytes": 151645
+      }
+    ],
+    "transparent": false
+  },
+  {
+    "group": "Logo masters",
+    "platform": "All",
+    "id": "logo-stacked-one-colour-ink",
+    "label": "Stacked lockup, one colour ink",
+    "purpose": "Monogram over the name and descriptor, for square and portrait spaces.",
+    "kind": "logo",
+    "variant": "one-colour-ink",
+    "w": 1000,
+    "h": 752,
+    "svg": "svg/logo/logo-stacked-one-colour-ink-1000x752.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 1000,
+        "h": 752,
+        "file": "png/logo/logo-stacked-one-colour-ink-1000x752.png",
+        "bytes": 41952
+      },
+      {
+        "scale": 2,
+        "w": 2000,
+        "h": 1504,
+        "file": "png/logo/logo-stacked-one-colour-ink-2000x1504@2x.png",
+        "bytes": 89237
+      },
+      {
+        "scale": 3,
+        "w": 3000,
+        "h": 2256,
+        "file": "png/logo/logo-stacked-one-colour-ink-3000x2256@3x.png",
+        "bytes": 143271
+      }
+    ],
+    "transparent": true
+  },
+  {
+    "group": "Logo masters",
+    "platform": "All",
+    "id": "logo-stacked-one-colour-pearl",
+    "label": "Stacked lockup, one colour pearl",
+    "purpose": "Monogram over the name and descriptor, for square and portrait spaces.",
+    "kind": "logo",
+    "variant": "one-colour-pearl",
+    "w": 1000,
+    "h": 752,
+    "svg": "svg/logo/logo-stacked-one-colour-pearl-1000x752.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 1000,
+        "h": 752,
+        "file": "png/logo/logo-stacked-one-colour-pearl-1000x752.png",
+        "bytes": 41344
+      },
+      {
+        "scale": 2,
+        "w": 2000,
+        "h": 1504,
+        "file": "png/logo/logo-stacked-one-colour-pearl-2000x1504@2x.png",
+        "bytes": 87923
+      },
+      {
+        "scale": 3,
+        "w": 3000,
+        "h": 2256,
+        "file": "png/logo/logo-stacked-one-colour-pearl-3000x2256@3x.png",
+        "bytes": 141714
+      }
+    ],
+    "transparent": true
+  },
+  {
+    "group": "LinkedIn",
+    "platform": "LinkedIn",
+    "id": "linkedin-profile",
+    "label": "Page logo",
+    "kind": "avatar",
+    "w": 400,
+    "h": 400,
+    "scales": [
+      1,
+      2,
+      3
+    ],
+    "purpose": "Company Page logo. Shown square on the Page and as a circle or rounded square in feeds and comments.",
+    "safe": {
+      "circle": 0.84
+    },
+    "source": "official",
+    "note": "400 x 400 recommended, 268 x 268 minimum, PNG or JPEG, up to 3 MB.",
+    "svg": "svg/linkedin/linkedin-profile-400x400.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 400,
+        "h": 400,
+        "file": "png/linkedin/linkedin-profile-400x400.png",
+        "bytes": 5738
+      },
+      {
+        "scale": 2,
+        "w": 800,
+        "h": 800,
+        "file": "png/linkedin/linkedin-profile-800x800@2x.png",
+        "bytes": 12432
+      },
+      {
+        "scale": 3,
+        "w": 1200,
+        "h": 1200,
+        "file": "png/linkedin/linkedin-profile-1200x1200@3x.png",
+        "bytes": 21209
+      }
+    ]
+  },
+  {
+    "group": "LinkedIn",
+    "platform": "LinkedIn",
+    "id": "linkedin-cover",
+    "label": "Page cover",
+    "kind": "cover",
+    "w": 1512,
+    "h": 256,
+    "scales": [
+      1,
+      2
+    ],
+    "purpose": "Company Page cover banner. The Page logo overlaps the lower left.",
+    "safe": {
+      "x": 189,
+      "y": 31,
+      "w": 1134,
+      "h": 194
+    },
+    "keepout": [
+      {
+        "x": 0,
+        "y": 110,
+        "w": 210,
+        "h": 146,
+        "label": "Logo overlaps"
+      }
+    ],
+    "source": "official",
+    "note": "1512 x 256 is both the minimum and the recommended size, up to 3 MB.",
+    "svg": "svg/linkedin/linkedin-cover-1512x256.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 1512,
+        "h": 256,
+        "file": "png/linkedin/linkedin-cover-1512x256.png",
+        "bytes": 53038
+      },
+      {
+        "scale": 2,
+        "w": 3024,
+        "h": 512,
+        "file": "png/linkedin/linkedin-cover-3024x512@2x.png",
+        "bytes": 114531
+      }
+    ]
+  },
+  {
+    "group": "LinkedIn",
+    "platform": "LinkedIn",
+    "id": "linkedin-post",
+    "label": "Post / link image",
+    "kind": "post",
+    "w": 1200,
+    "h": 627,
+    "scales": [
+      1,
+      2
+    ],
+    "light": true,
+    "purpose": "Image post or shared-link image (1.91:1).",
+    "safe": {
+      "x": 72,
+      "y": 48,
+      "w": 1056,
+      "h": 531
+    },
+    "source": "official",
+    "note": "1200 x 627 (1.91:1) for images added to a post with a link.",
+    "svg": "svg/linkedin/linkedin-post-1200x627.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 1200,
+        "h": 627,
+        "file": "png/linkedin/linkedin-post-1200x627.png",
+        "bytes": 68513
+      },
+      {
+        "scale": 2,
+        "w": 2400,
+        "h": 1254,
+        "file": "png/linkedin/linkedin-post-2400x1254@2x.png",
+        "bytes": 146406
+      }
+    ]
+  },
+  {
+    "group": "Facebook",
+    "platform": "Facebook",
+    "id": "facebook-profile",
+    "label": "Page profile picture",
+    "kind": "avatar",
+    "w": 320,
+    "h": 320,
+    "scales": [
+      1,
+      2,
+      3
+    ],
+    "purpose": "Page profile picture. Displayed as a circle, about 176 px on computers and 196 px on phones.",
+    "safe": {
+      "circle": 0.84
+    },
+    "source": "reported",
+    "note": "Upload at least 320 x 320. Larger squares stay sharper on high-density screens, hence 2x and 3x.",
+    "svg": "svg/facebook/facebook-profile-320x320.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 320,
+        "h": 320,
+        "file": "png/facebook/facebook-profile-320x320.png",
+        "bytes": 4542
+      },
+      {
+        "scale": 2,
+        "w": 640,
+        "h": 640,
+        "file": "png/facebook/facebook-profile-640x640@2x.png",
+        "bytes": 9714
+      },
+      {
+        "scale": 3,
+        "w": 960,
+        "h": 960,
+        "file": "png/facebook/facebook-profile-960x960@3x.png",
+        "bytes": 15582
+      }
+    ]
+  },
+  {
+    "group": "Facebook",
+    "platform": "Facebook",
+    "id": "facebook-cover",
+    "label": "Page cover photo",
+    "kind": "cover",
+    "w": 851,
+    "h": 315,
+    "scales": [
+      1,
+      2
+    ],
+    "purpose": "Page cover. Desktop shows 820 x 312, phones show a centred 16:9 crop (640 x 360); the profile picture overlaps the lower left.",
+    "safe": {
+      "x": 146,
+      "y": 24,
+      "w": 560,
+      "h": 267
+    },
+    "keepout": [
+      {
+        "x": 0,
+        "y": 215,
+        "w": 340,
+        "h": 100,
+        "label": "Profile picture overlaps"
+      }
+    ],
+    "source": "reported",
+    "note": "851 x 315 is the size Meta lists as fastest to load. The safe zone is the centred 16:9 phone crop (560 x 315), inset.",
+    "svg": "svg/facebook/facebook-cover-851x315.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 851,
+        "h": 315,
+        "file": "png/facebook/facebook-cover-851x315.png",
+        "bytes": 31769
+      },
+      {
+        "scale": 2,
+        "w": 1702,
+        "h": 630,
+        "file": "png/facebook/facebook-cover-1702x630@2x.png",
+        "bytes": 70692
+      }
+    ]
+  },
+  {
+    "group": "Facebook",
+    "platform": "Facebook",
+    "id": "facebook-link",
+    "label": "Shared link image",
+    "kind": "post",
+    "w": 1200,
+    "h": 630,
+    "scales": [
+      1,
+      2
+    ],
+    "light": true,
+    "purpose": "Link-share image (1.91:1). Facebook takes this from the page's og:image when a link is posted.",
+    "safe": {
+      "x": 72,
+      "y": 48,
+      "w": 1056,
+      "h": 534
+    },
+    "source": "reported",
+    "note": "At least 1200 x 630 for the large link preview.",
+    "svg": "svg/facebook/facebook-link-1200x630.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 1200,
+        "h": 630,
+        "file": "png/facebook/facebook-link-1200x630.png",
+        "bytes": 68943
+      },
+      {
+        "scale": 2,
+        "w": 2400,
+        "h": 1260,
+        "file": "png/facebook/facebook-link-2400x1260@2x.png",
+        "bytes": 147079
+      }
+    ]
+  },
+  {
+    "group": "Facebook",
+    "platform": "Facebook",
+    "id": "facebook-post",
+    "label": "Feed post (4:5)",
+    "kind": "post",
+    "w": 1080,
+    "h": 1350,
+    "scales": [
+      1,
+      2
+    ],
+    "light": true,
+    "purpose": "Portrait feed post.",
+    "safe": {
+      "x": 80,
+      "y": 80,
+      "w": 920,
+      "h": 1190
+    },
+    "source": "reported",
+    "note": "1080 x 1350 (4:5).",
+    "svg": "svg/facebook/facebook-post-1080x1350.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 1080,
+        "h": 1350,
+        "file": "png/facebook/facebook-post-1080x1350.png",
+        "bytes": 97531
+      },
+      {
+        "scale": 2,
+        "w": 2160,
+        "h": 2700,
+        "file": "png/facebook/facebook-post-2160x2700@2x.png",
+        "bytes": 208550
+      }
+    ]
+  },
+  {
+    "group": "Facebook",
+    "platform": "Facebook",
+    "id": "facebook-story",
+    "label": "Story (9:16)",
+    "kind": "story",
+    "w": 1080,
+    "h": 1920,
+    "scales": [
+      1,
+      2
+    ],
+    "purpose": "Facebook Story or Reel cover. The top and bottom are covered by the app's own controls.",
+    "safe": {
+      "x": 64,
+      "y": 250,
+      "w": 952,
+      "h": 1330
+    },
+    "keepout": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 1080,
+        "h": 250,
+        "label": "Profile and progress bar"
+      },
+      {
+        "x": 0,
+        "y": 1580,
+        "w": 1080,
+        "h": 340,
+        "label": "Reply bar"
+      }
+    ],
+    "source": "reported",
+    "note": "1080 x 1920. Keep text out of the top 250 and bottom 340 px.",
+    "svg": "svg/facebook/facebook-story-1080x1920.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 1080,
+        "h": 1920,
+        "file": "png/facebook/facebook-story-1080x1920.png",
+        "bytes": 106807
+      },
+      {
+        "scale": 2,
+        "w": 2160,
+        "h": 3840,
+        "file": "png/facebook/facebook-story-2160x3840@2x.png",
+        "bytes": 229889
+      }
+    ]
+  },
+  {
+    "group": "Instagram",
+    "platform": "Instagram",
+    "id": "instagram-profile",
+    "label": "Profile picture",
+    "kind": "avatar",
+    "w": 320,
+    "h": 320,
+    "scales": [
+      1,
+      2,
+      3
+    ],
+    "purpose": "Profile picture. Always shown as a circle.",
+    "safe": {
+      "circle": 0.84
+    },
+    "source": "reported",
+    "note": "Stored at 320 x 320 and displayed at about 110 px.",
+    "svg": "svg/instagram/instagram-profile-320x320.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 320,
+        "h": 320,
+        "file": "png/instagram/instagram-profile-320x320.png",
+        "bytes": 4542
+      },
+      {
+        "scale": 2,
+        "w": 640,
+        "h": 640,
+        "file": "png/instagram/instagram-profile-640x640@2x.png",
+        "bytes": 9714
+      },
+      {
+        "scale": 3,
+        "w": 960,
+        "h": 960,
+        "file": "png/instagram/instagram-profile-960x960@3x.png",
+        "bytes": 15582
+      }
+    ]
+  },
+  {
+    "group": "Instagram",
+    "platform": "Instagram",
+    "id": "instagram-post",
+    "label": "Feed post (4:5)",
+    "kind": "post",
+    "w": 1080,
+    "h": 1350,
+    "scales": [
+      1,
+      2
+    ],
+    "purpose": "Portrait feed post. The profile grid now shows posts at 3:4, so a 4:5 post loses about 3% from each side there.",
+    "safe": {
+      "x": 94,
+      "y": 80,
+      "w": 892,
+      "h": 1190
+    },
+    "source": "reported",
+    "note": "1080 x 1350 (4:5). Instagram downsizes anything wider than 1080, so 2x is for archive and print.",
+    "svg": "svg/instagram/instagram-post-1080x1350.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 1080,
+        "h": 1350,
+        "file": "png/instagram/instagram-post-1080x1350.png",
+        "bytes": 96241
+      },
+      {
+        "scale": 2,
+        "w": 2160,
+        "h": 2700,
+        "file": "png/instagram/instagram-post-2160x2700@2x.png",
+        "bytes": 205595
+      }
+    ]
+  },
+  {
+    "group": "Instagram",
+    "platform": "Instagram",
+    "id": "instagram-story",
+    "label": "Story / Reel cover (9:16)",
+    "kind": "story",
+    "w": 1080,
+    "h": 1920,
+    "scales": [
+      1,
+      2
+    ],
+    "purpose": "Story, Reel or Reel cover.",
+    "safe": {
+      "x": 64,
+      "y": 250,
+      "w": 952,
+      "h": 1330
+    },
+    "keepout": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 1080,
+        "h": 250,
+        "label": "Profile and progress bar"
+      },
+      {
+        "x": 0,
+        "y": 1580,
+        "w": 1080,
+        "h": 340,
+        "label": "Caption and reply bar"
+      }
+    ],
+    "source": "reported",
+    "note": "1080 x 1920. Sources give different margins; 250 px top and 340 px bottom is the conservative reading.",
+    "svg": "svg/instagram/instagram-story-1080x1920.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 1080,
+        "h": 1920,
+        "file": "png/instagram/instagram-story-1080x1920.png",
+        "bytes": 106807
+      },
+      {
+        "scale": 2,
+        "w": 2160,
+        "h": 3840,
+        "file": "png/instagram/instagram-story-2160x3840@2x.png",
+        "bytes": 229889
+      }
+    ]
+  },
+  {
+    "group": "X",
+    "platform": "X",
+    "id": "x-profile",
+    "label": "Profile photo",
+    "kind": "avatar",
+    "w": 400,
+    "h": 400,
+    "scales": [
+      1,
+      2,
+      3
+    ],
+    "purpose": "Profile photo. Always shown as a circle.",
+    "safe": {
+      "circle": 0.84
+    },
+    "source": "reported",
+    "note": "400 x 400, up to 2 MB.",
+    "svg": "svg/x/x-profile-400x400.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 400,
+        "h": 400,
+        "file": "png/x/x-profile-400x400.png",
+        "bytes": 5738
+      },
+      {
+        "scale": 2,
+        "w": 800,
+        "h": 800,
+        "file": "png/x/x-profile-800x800@2x.png",
+        "bytes": 12432
+      },
+      {
+        "scale": 3,
+        "w": 1200,
+        "h": 1200,
+        "file": "png/x/x-profile-1200x1200@3x.png",
+        "bytes": 21209
+      }
+    ]
+  },
+  {
+    "group": "X",
+    "platform": "X",
+    "id": "x-header",
+    "label": "Header image",
+    "kind": "cover",
+    "w": 1500,
+    "h": 500,
+    "scales": [
+      1,
+      2
+    ],
+    "purpose": "Profile header (3:1). The profile photo overlaps the lower left and some displays trim about 60 px top and bottom.",
+    "safe": {
+      "x": 250,
+      "y": 70,
+      "w": 1000,
+      "h": 360
+    },
+    "keepout": [
+      {
+        "x": 0,
+        "y": 335,
+        "w": 390,
+        "h": 165,
+        "label": "Profile photo overlaps"
+      }
+    ],
+    "source": "reported",
+    "note": "1500 x 500.",
+    "svg": "svg/x/x-header-1500x500.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 1500,
+        "h": 500,
+        "file": "png/x/x-header-1500x500.png",
+        "bytes": 60459
+      },
+      {
+        "scale": 2,
+        "w": 3000,
+        "h": 1000,
+        "file": "png/x/x-header-3000x1000@2x.png",
+        "bytes": 127701
+      }
+    ]
+  },
+  {
+    "group": "X",
+    "platform": "X",
+    "id": "x-post",
+    "label": "Post image (16:9)",
+    "kind": "post",
+    "w": 1600,
+    "h": 900,
+    "scales": [
+      1,
+      2
+    ],
+    "purpose": "Single-image post, shown in full.",
+    "safe": {
+      "x": 96,
+      "y": 60,
+      "w": 1408,
+      "h": 780
+    },
+    "source": "reported",
+    "note": "1600 x 900 (16:9). Any single photo between 2:1 and 3:4 is shown uncropped.",
+    "svg": "svg/x/x-post-1600x900.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 1600,
+        "h": 900,
+        "file": "png/x/x-post-1600x900.png",
+        "bytes": 97171
+      },
+      {
+        "scale": 2,
+        "w": 3200,
+        "h": 1800,
+        "file": "png/x/x-post-3200x1800@2x.png",
+        "bytes": 209701
+      }
+    ]
+  },
+  {
+    "group": "YouTube",
+    "platform": "YouTube",
+    "id": "youtube-profile",
+    "label": "Channel icon",
+    "kind": "avatar",
+    "w": 800,
+    "h": 800,
+    "scales": [
+      1,
+      2
+    ],
+    "purpose": "Channel icon. Always shown as a circle.",
+    "safe": {
+      "circle": 0.84
+    },
+    "source": "reported",
+    "note": "800 x 800 is the figure guides use; YouTube displays it at about 98 px.",
+    "svg": "svg/youtube/youtube-profile-800x800.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 800,
+        "h": 800,
+        "file": "png/youtube/youtube-profile-800x800.png",
+        "bytes": 12468
+      },
+      {
+        "scale": 2,
+        "w": 1600,
+        "h": 1600,
+        "file": "png/youtube/youtube-profile-1600x1600@2x.png",
+        "bytes": 30400
+      }
+    ]
+  },
+  {
+    "group": "YouTube",
+    "platform": "YouTube",
+    "id": "youtube-banner",
+    "label": "Channel banner",
+    "kind": "cover",
+    "w": 2048,
+    "h": 1152,
+    "scales": [
+      1,
+      2
+    ],
+    "purpose": "Channel banner (16:9). Phones show only the centre; desktop shows a wide strip; TVs show everything.",
+    "safe": {
+      "x": 407,
+      "y": 407,
+      "w": 1235,
+      "h": 338
+    },
+    "source": "reported",
+    "note": "2048 x 1152 minimum. Text and logos must sit inside the central 1235 x 338. Up to 6 MB.",
+    "svg": "svg/youtube/youtube-banner-2048x1152.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 2048,
+        "h": 1152,
+        "file": "png/youtube/youtube-banner-2048x1152.png",
+        "bytes": 81521
+      },
+      {
+        "scale": 2,
+        "w": 4096,
+        "h": 2304,
+        "file": "png/youtube/youtube-banner-4096x2304@2x.png",
+        "bytes": 182811
+      }
+    ]
+  },
+  {
+    "group": "YouTube",
+    "platform": "YouTube",
+    "id": "youtube-thumbnail",
+    "label": "Video thumbnail",
+    "kind": "post",
+    "w": 1280,
+    "h": 720,
+    "scales": [
+      1,
+      2,
+      3
+    ],
+    "dark": true,
+    "purpose": "Video thumbnail. The duration badge covers the bottom right.",
+    "safe": {
+      "x": 64,
+      "y": 40,
+      "w": 1152,
+      "h": 640
+    },
+    "keepout": [
+      {
+        "x": 1040,
+        "y": 640,
+        "w": 240,
+        "h": 80,
+        "label": "Duration badge"
+      }
+    ],
+    "source": "official",
+    "note": "YouTube recommends 3840 x 2160 (that is the 3x file); 1280 x 720 is the long-standing minimum. JPG or PNG.",
+    "svg": "svg/youtube/youtube-thumbnail-1280x720.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 1280,
+        "h": 720,
+        "file": "png/youtube/youtube-thumbnail-1280x720.png",
+        "bytes": 78527
+      },
+      {
+        "scale": 2,
+        "w": 2560,
+        "h": 1440,
+        "file": "png/youtube/youtube-thumbnail-2560x1440@2x.png",
+        "bytes": 166837
+      },
+      {
+        "scale": 3,
+        "w": 3840,
+        "h": 2160,
+        "file": "png/youtube/youtube-thumbnail-3840x2160@3x.png",
+        "bytes": 261331
+      }
+    ]
+  },
+  {
+    "group": "Google Business Profile",
+    "platform": "Google Business Profile",
+    "id": "google-logo",
+    "label": "Logo",
+    "kind": "avatar",
+    "w": 720,
+    "h": 720,
+    "scales": [
+      1,
+      2
+    ],
+    "purpose": "Business logo. Shown as a circle on Search and Maps.",
+    "safe": {
+      "circle": 0.84
+    },
+    "source": "official",
+    "note": "720 x 720 recommended, 250 x 250 minimum, JPG or PNG, 10 KB to 5 MB.",
+    "svg": "svg/google/google-logo-720x720.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 720,
+        "h": 720,
+        "file": "png/google/google-logo-720x720.png",
+        "bytes": 11080
+      },
+      {
+        "scale": 2,
+        "w": 1440,
+        "h": 1440,
+        "file": "png/google/google-logo-1440x1440@2x.png",
+        "bytes": 26577
+      }
+    ]
+  },
+  {
+    "group": "Google Business Profile",
+    "platform": "Google Business Profile",
+    "id": "google-cover",
+    "label": "Cover photo",
+    "kind": "cover",
+    "w": 1080,
+    "h": 608,
+    "scales": [
+      1,
+      2
+    ],
+    "light": true,
+    "purpose": "Cover photo (16:9), shown at the top of the profile and cropped differently on Search, Maps and phones.",
+    "safe": {
+      "x": 108,
+      "y": 61,
+      "w": 864,
+      "h": 486
+    },
+    "source": "reported",
+    "note": "Google's help page gives no cover-photo size. 1080 x 608 is the common working size; keep content in the central 80%.",
+    "svg": "svg/google/google-cover-1080x608.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 1080,
+        "h": 608,
+        "file": "png/google/google-cover-1080x608.png",
+        "bytes": 54343
+      },
+      {
+        "scale": 2,
+        "w": 2160,
+        "h": 1216,
+        "file": "png/google/google-cover-2160x1216@2x.png",
+        "bytes": 114295
+      }
+    ]
+  },
+  {
+    "group": "Google Business Profile",
+    "platform": "Google Business Profile",
+    "id": "google-post",
+    "label": "Update post (4:3)",
+    "kind": "post",
+    "w": 1200,
+    "h": 900,
+    "scales": [
+      1,
+      2
+    ],
+    "light": true,
+    "purpose": "Image for a Business Profile update post.",
+    "safe": {
+      "x": 72,
+      "y": 54,
+      "w": 1056,
+      "h": 792
+    },
+    "source": "reported",
+    "note": "1200 x 900 (4:3) is the commonly cited size; not stated on Google's help page.",
+    "svg": "svg/google/google-post-1200x900.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 1200,
+        "h": 900,
+        "file": "png/google/google-post-1200x900.png",
+        "bytes": 78174
+      },
+      {
+        "scale": 2,
+        "w": 2400,
+        "h": 1800,
+        "file": "png/google/google-post-2400x1800@2x.png",
+        "bytes": 167333
+      }
+    ]
+  },
+  {
+    "group": "Houzz",
+    "platform": "Houzz",
+    "id": "houzz-profile",
+    "label": "Profile photo",
+    "kind": "avatar",
+    "w": 1000,
+    "h": 1000,
+    "scales": [
+      1,
+      2
+    ],
+    "purpose": "Professional profile photo or logo. Treated as a circle crop to be safe.",
+    "safe": {
+      "circle": 0.84
+    },
+    "source": "unconfirmed",
+    "note": "Houzz publishes no pixel size for the profile photo. 1000 x 1000 is the square size Houzz recommends for photos.",
+    "svg": "svg/houzz/houzz-profile-1000x1000.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 1000,
+        "h": 1000,
+        "file": "png/houzz/houzz-profile-1000x1000.png",
+        "bytes": 16388
+      },
+      {
+        "scale": 2,
+        "w": 2000,
+        "h": 2000,
+        "file": "png/houzz/houzz-profile-2000x2000@2x.png",
+        "bytes": 41492
+      }
+    ]
+  },
+  {
+    "group": "Houzz",
+    "platform": "Houzz",
+    "id": "houzz-cover",
+    "label": "Profile cover photo",
+    "kind": "cover",
+    "w": 1200,
+    "h": 400,
+    "scales": [
+      1,
+      2
+    ],
+    "light": true,
+    "plain": true,
+    "purpose": "Large profile cover photo.",
+    "safe": {
+      "x": 300,
+      "y": 50,
+      "w": 600,
+      "h": 300
+    },
+    "source": "unconfirmed",
+    "note": "Houzz asks for a cover photo at least 1200 px wide and does not publish the aspect ratio; 3:1 with a centred safe zone is a cautious choice.",
+    "svg": "svg/houzz/houzz-cover-1200x400.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 1200,
+        "h": 400,
+        "file": "png/houzz/houzz-cover-1200x400.png",
+        "bytes": 30755
+      },
+      {
+        "scale": 2,
+        "w": 2400,
+        "h": 800,
+        "file": "png/houzz/houzz-cover-2400x800@2x.png",
+        "bytes": 68444
+      }
+    ]
+  },
+  {
+    "group": "Link preview (Open Graph)",
+    "platform": "Link preview (Open Graph)",
+    "id": "og-default",
+    "label": "Default link preview",
+    "kind": "post",
+    "w": 1200,
+    "h": 630,
+    "scales": [
+      1,
+      2
+    ],
+    "light": true,
+    "purpose": "Default Open Graph / Twitter card image (1.91:1) for braidandhall.uk. Not wired into the site yet, see README.",
+    "safe": {
+      "x": 90,
+      "y": 70,
+      "w": 1020,
+      "h": 490
+    },
+    "source": "reported",
+    "note": "1200 x 630. X trims about 15 px top and bottom, so nothing important sits in the outer 70 px.",
+    "svg": "svg/og/og-default-1200x630.svg",
+    "pngs": [
+      {
+        "scale": 1,
+        "w": 1200,
+        "h": 630,
+        "file": "png/og/og-default-1200x630.png",
+        "bytes": 65652
+      },
+      {
+        "scale": 2,
+        "w": 2400,
+        "h": 1260,
+        "file": "png/og/og-default-2400x1260@2x.png",
+        "bytes": 140319
+      }
+    ]
+  }
+]

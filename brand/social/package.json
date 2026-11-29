@@ -1,0 +1,14 @@
+{
+  "name": "braidandhall-social-assets",
+  "private": true,
+  "type": "module",
+  "description": "Generator for the Braid & Hall social media brand assets. Not part of the site build.",
+  "scripts": {
+    "build": "node generate.mjs"
+  },
+  "dependencies": {
+    "fontkit": "2.0.4",
+    "sharp": "0.35.6",
+    "wawoff2": "2.0.1"
+  }
+}
