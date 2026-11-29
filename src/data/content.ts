@@ -359,17 +359,14 @@ export const visualisation = {
 
 /** Homepage section, placed straight after the hero. */
 export const homeDetailing = {
-  eyebrow: 'Our approach to extensions and renovations',
   heading: 'Home Detailing by Braid & Hall',
-  definition: 'Home Detailing is how Braid & Hall delivers home extensions and renovations.',
-  body: 'We apply the same care to how your renovation is run as we do to how it’s finished.',
+  definition: 'Our approach to home extensions and renovations gives you a clear record from quote to handover.',
   points: [
     'See what’s included before you commit to the build.',
     'Approve changes with the cost and timing set out in writing.',
     'See the work behind each stage invoice before you pay.',
   ],
   cta: { label: 'See a sample project update', href: '/how-we-work/#example-weekly-update' },
-  more: { label: 'What Home Detailing looks like in practice', href: '/how-we-work/#home-detailing' },
 };
 
 /** What the homeowner sees or approves, by point in the project. Only expectations the team can deliver. */
@@ -421,15 +418,11 @@ export const changeTitle = 'First-fix wiring for four additional socket points';
 export const workedExample = {
   eyebrow: 'Worked example',
   heading: 'One project, followed from quote to stage payment.',
-  lead: 'Four records from one fictional project: the scope and quote extract, a weekly update, a written change approval and a stage payment record. Each one picks up where the last left off, so you can see how they fit together.',
   fictionalLabel: 'Fictional example',
-  fictionalNotice:
-    'The house, the homeowner, the dates and every figure below are invented to show how the records work. This is not a real Braid & Hall project, quote or invoice, and the figures are not prices.',
-  vatBasis:
-    'All amounts in this example are shown excluding VAT. On a real quote or invoice, VAT is shown separately where it applies.',
+  fictionalNotice: 'The project, dates and figures are illustrative.',
+  vatBasis: 'All amounts are shown excluding VAT.',
   project: 'The illustrative rear kitchen extension to a stone-built house',
   briefHref: '/projects/#rear-kitchen-extension',
-  localTag: 'Fictional example, not a real project',
 
   timeline: [
     {
@@ -440,12 +433,12 @@ export const workedExample = {
     {
       when: 'Weeks 4 to 6',
       what: 'Extension walls built. The opening in the stone rear wall is formed and the steel beam installed.',
-      record: 'Weekly update, week 6 (record 2). The homeowner asks for four additional socket points. Change 01 is awaiting a decision.',
+      record: 'Week 6 update. Change 01 is awaiting a decision.',
     },
     {
       when: 'Weeks 7 to 8',
       what: 'Roof structure and covering, rooflight and glazed sliding doors. The extension is weathertight.',
-      record: 'Change 01 is approved in week 7, before the first-fix wiring for the extra points starts (record 3).',
+      record: 'Change 01 is approved in week 7, before first fix.',
     },
     {
       when: 'Weeks 9 to 10',
@@ -459,15 +452,14 @@ export const workedExample = {
     },
     {
       when: 'After Milestone 2',
-      what: 'Second fix and testing (Milestone 3): the sockets and switches are fitted, connected and tested. The four extra points are included once their second-fix change has been agreed separately.',
-      record: 'Not part of the Milestone 2 payment record. Charged at Milestone 3.',
+      what: 'Fittings, connection and testing at Milestone 3. The four additional points require a separate written agreement.',
+      record: '',
     },
   ],
 
   scope: {
     heading: 'Scope and quote extract',
-    intro:
-      'Every line is one of three kinds. Agreed scope is fixed and priced. A provisional allowance is a placeholder sum until you choose. Excluded work is not in the price at all.',
+    intro: 'Agreed work is priced, allowances are provisional and exclusions sit outside the quote. The amounts appear in the records below.',
     rows: [
       {
         area: 'Structural opening',
@@ -505,13 +497,11 @@ export const workedExample = {
         kind: 'excluded',
       },
     ],
-    note: 'This extract leaves out the prices on purpose. The only figures in this example are in records 2 to 4.',
   },
 
   weekly: {
     heading: 'Weekly update: week 6',
     phase: 'Structure stage',
-    from: 'From your named contact at Braid & Hall. A real update carries their name.',
     progress: [
       'Steel beam and padstones installed in the new opening in the stone rear wall. Temporary supports removed after the engineer’s inspection.',
       'Extension walls built up to roof level.',
@@ -520,21 +510,20 @@ export const workedExample = {
       'Roof structure and rooflight upstand (week 7).',
       'Roof covering, rooflight and glazed sliding doors (week 8).',
     ],
-    decision:
-      'Approve or decline Change 01, first-fix wiring for four additional socket points (two on the kitchen island, two on the garden wall), by Friday so that it can be included at first fix.',
+    decision: `Approve or decline Change 01, ${changeTitle.toLowerCase()}, before first fix starts in week 9.`,
     coversShort:
-      'First fix only: the cabling and back boxes. Fittings, connection and testing are second fix, agreed separately.',
+      'First fix only covers cabling and back boxes. Fittings, connection and testing are agreed separately for second fix.',
     covers:
-      'First fix only: the cabling and back boxes for the four points. Final socket fittings, connection and testing are second fix. They are not in this amount and will be priced and agreed with you separately before they are instructed.',
+      'Cabling and back boxes, two on the kitchen island and two on the garden wall. We price and agree final fittings, connection and testing separately before second fix.',
     programme: 'On programme. The Milestone 2 record is due at the end of week 10.',
-    slot: 'Dated photographs would go here: the beam and padstones in place, and the walls at roof level. A real update attaches them.',
+    slot: 'Dated photos of the beam, padstones and walls at roof level.',
   },
 
   change: {
     heading: 'Written change approval: Change 01',
     ref: 'Change 01',
     status: 'Approved',
-    slot: 'Illustrative. A real record carries the homeowner’s signed or emailed approval, and its date, here, with the electrical layout marking the four agreed locations.',
+    slot: 'Dated written approval and the electrical layout marking all four locations.',
     rows: [
       { term: 'Reference', text: `Change 01: ${changeTitle.toLowerCase()}.` },
       { term: 'Requested', text: 'Week 6, by the homeowner.' },
@@ -544,11 +533,11 @@ export const workedExample = {
       },
       {
         term: 'Scope: included',
-        text: 'Supply and install the cabling and back boxes for four additional socket points at the agreed locations, marked on the electrical layout issued with this approval. Nothing else changes.',
+        text: 'Supply and install cabling and back boxes for four additional socket points at the locations marked on the agreed layout.',
       },
       {
         term: 'Scope: not included',
-        text: 'Final socket fittings, connection and testing. They are scheduled for second fix, after Milestone 2, and are excluded from this change.',
+        text: 'Final socket fittings, connection and testing are part of second fix.',
       },
       { term: 'Price effect', text: `+${gbp(480)}, excluding VAT, for the first-fix wiring only.` },
       {
@@ -565,7 +554,7 @@ export const workedExample = {
       },
       {
         term: 'Approval',
-        text: 'Approved by the homeowner in week 7 (recorded in this fictional example). The work was not started before this approval.',
+        text: 'Approved by the homeowner in week 7, before work started.',
       },
     ],
   },
@@ -600,18 +589,14 @@ export const workedExample = {
         item: `Change 01: ${changeTitle.toLowerCase()}, approved in week 7.`,
         when: 'Weeks 9 to 10',
         evidence:
-          'Dated photographs of the cabling and back boxes at all four agreed locations, taken before they were covered and checked against the locations in the written approval (record 3). Illustrative only: a real record attaches the photographs.',
+          'Illustrative record of dated photographs of the cabling and back boxes at all four agreed locations, taken before covering and checked against the written approval.',
       },
     ],
     notIncludedHeading: 'Not in this milestone',
-    notIncluded: [
-      'Second fix: final socket and switch fittings, connection and testing, including the four Change 01 points. Scheduled for Milestone 3 and not charged here. The second-fix work for the four points is agreed separately, in writing, before it is instructed.',
-    ],
-    slot: 'The evidence items above are illustrative. In a real record they are attached or linked, not described. Genuine photographs and sign-offs appear only on real projects.',
+    notIncluded:
+      'Second fix (fittings, connection and testing) is not charged here. For the four additional points, it is agreed separately in writing and charged once, at Milestone 3.',
     amountsHeading: 'Amount due',
-    pendingNote: 'Changes not yet approved are not included. In this example there are none.',
-    chargeNote:
-      'Change 01 is charged in this milestone only, because its first-fix work is complete and evidenced here. Its second-fix work is charged once, at Milestone 3, under its own agreed amount, so nothing is invoiced twice.',
+    chargeNote: 'The approved first-fix change is charged once, when the work is complete and evidenced.',
     checkNote: 'Where the detail is explained',
   },
 };
