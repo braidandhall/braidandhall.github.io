@@ -8,7 +8,7 @@ Owners: **Lex** (site owner) or **Build** (whoever maintains this repository).
 - Deployment: GitHub Actions to Pages, from `main` only.
 - Domain: `braidandhall.uk` is verified in GitHub and set as the Pages custom domain. DNS (A, AAAA, `www` CNAME, verification TXT) is in place and correct on both nameservers and public resolvers.
 - HTTPS: live. Let's Encrypt certificate for `braidandhall.uk` and `www.braidandhall.uk`, issued 29 November 2026, expires 27 February 2027 (GitHub renews it automatically). **Enforce HTTPS** is on. `node scripts/check-live.mjs https://braidandhall.uk` passes 53/53. The first issuance stalled for about 45 minutes; clearing and re-adding the custom domain in Pages settings restarted it and it was issued within a minute.
-- Enquiry form: live. `FORMSPREE_ENDPOINT` is set as a repository variable. The form has a subject selector (project enquiry, privacy request, partnership or referral, general question, something else).
+- Enquiry form: live. Lex confirmed that a manual test from the site arrived in the configured Formspree recipient inbox. `FORMSPREE_ENDPOINT` is set as a repository variable. The form has a subject selector (project enquiry, privacy request, partnership or referral, general question, something else).
 - Privacy policy: confirmed by Lex. Office address: 48 West George Street, 2nd Floor, Glasgow, G2 1BP, Scotland.
 - Coverage wording: just "Scotland", decided by Lex on 29 November 2026 (it had said "all of Scotland" since commit `ae689e3`, which replaced Edinburgh and the Lothians). No region, criteria or distance is stated anywhere. See "Coverage decision" below.
 - Every page is `noindex`. Indexing stays off until Lex explicitly asks for it.
@@ -18,8 +18,8 @@ Owners: **Lex** (site owner) or **Build** (whoever maintains this repository).
 | # | Owner | Action | Status |
 | :-- | :-- | :-- | :-- |
 | 1 | Build | Enforce HTTPS and run the live checks. | **Done.** |
-| 2 | Lex | In Formspree, link and verify the recipient inbox and select it as the form's target email. Confirm the form is activated. | Not verified from here. |
-| 3 | Lex | **Spam folder.** The 29 November test ("TEST - website launch check", a dummy `example.com` address) was accepted by Formspree (HTTP 200, `ok: true`) but filed in Formspree's **Spam** tab, so no email was sent. In Formspree: open the form's Submissions, Spam tab, mark the test as **Not spam**, then send a realistic test yourself from a real browser or phone using your own details. If a realistic submission still lands in Spam, note exactly what you entered and check the form's spam-protection settings. Then optionally set "Restrict to domain" to `braidandhall.uk`. | Form works. **Real-world delivery not yet confirmed.** |
+| 2 | Lex | Verify delivery from the live enquiry form to the configured recipient inbox. | **Done.** Lex received a manual test. |
+| 3 | Lex | Follow up on the earlier dummy test that Formspree filed as spam. | **Closed.** The subsequent manual test reached the inbox. |
 | 4 | Lex | **Company registration number.** Set `companyNumber` in `src/data/site.ts`. Until then a visible "[to be added]" placeholder appears in the footer and the privacy policy, and the build warns. | Placeholder in place. |
 | 5 | Lex | **Izabela Westfal's photo.** Published on her card (4:5 WebP, all metadata stripped). The source file's Content Credentials record it as generated with ChatGPT (`gpt-image`) on 2026-11-28. Lex was told this and decided on 2026-11-29 to keep it published (see `docs/IMAGE-SOURCES.md`). | **Decided: keep.** Izabela's own approval for website use remains Lex's to hold. |
 | 6 | Lex | Review wording drafted from the brief: the five stage descriptions, change-record and milestone-evidence steps, FAQ answers, budget definitions, form budget bands (`src/data/enquiry-options.ts`), the design-stage wording on Project Examples and Services (what the design service includes, and that its fee is agreed in writing first), and the privacy policy's lawful-basis, retention and international-transfer paragraphs (drafted on Lex's confirmation; worth a quick check against Formspree's own terms). | Awaiting review. |
@@ -52,9 +52,8 @@ What a homeowner can now see, page by page:
   excluded work visibly different, (2) week 6 update with Change 01 awaiting approval, (3) the written Change 01
   approval, (4) the Milestone 2 stage payment record. The money reconciles: £12,000 agreed milestone + £480 approved
   change = £12,480 example amount due, all excluding VAT, with the change carried into one invoice only. (The scope of
-  Change 01 was corrected in the follow-up below.) Every record has a
-  local "Fictional example, not a real project" tag and labelled evidence slots where dated photographs and genuine sign-offs
-  would go. The figures are computed from one data object, so they cannot drift apart.
+  Change 01 was corrected in the follow-up below.) Every record has a "Fictional example" label, with evidence described
+  where it applies. The figures are computed from one data object, so they cannot drift apart.
 - **Project Examples.** The rear kitchen extension brief gained "A detail worth getting right": where new glazing meets
   the original stone, with the design decision, why, the intended finish, an original drawing (`JunctionDetail.astro`)
   and three named checks against a (fictional) detail D-04. The same check appears in the stage payment record. The brief
