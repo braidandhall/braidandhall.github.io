@@ -410,12 +410,12 @@ for (const file of htmlFiles) {
     }
     const records = doc.querySelectorAll('.doc');
     if (records.length !== 4) fail(where, `expected four labelled records in the worked example (scope, weekly update, change approval, stage payment), found ${records.length}`);
-    if (records.some((r) => !/not a real project/i.test(r.querySelector('.tag')?.text ?? ''))) fail(where, 'a record in the worked example is not labelled as not a real project');
+    if (records.some((r) => !/fictional example/i.test(r.querySelector('.doc-head .tag')?.text ?? ''))) fail(where, 'a record in the worked example is missing its fictional example label');
     if (doc.querySelectorAll('.practice, #home-detailing dl > div').length < 5) fail(where, 'What Home Detailing looks like in practice needs its five rows');
 
     const exampleRoot = doc.querySelector('#examples');
     const exampleText = (exampleRoot?.text ?? '').replace(/\s+/g, ' ');
-    if (!exampleRoot?.querySelector('.notice .tag') || !/fictional example/i.test(exampleRoot.querySelector('.notice .tag').text)) fail(where, 'the worked example needs one prominent "Fictional example" label');
+    if (!/fictional example/i.test(exampleRoot?.querySelector('.example-notice strong')?.text ?? '')) fail(where, 'the worked example needs one prominent "Fictional example" label');
     if (!/excluding VAT/i.test(exampleText)) fail(where, 'the worked example must state its VAT basis (all amounts excluding VAT)');
     if (/\bincluding VAT\b|\binc\.? VAT\b/i.test(exampleText)) fail(where, 'the worked example mixes VAT bases; every amount must be excluding VAT');
     for (const kind of ['scope', 'allowance', 'excluded']) {
