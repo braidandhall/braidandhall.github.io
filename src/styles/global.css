@@ -878,6 +878,43 @@ main:focus {
   }
 }
 
+/* ---- Video ---- */
+.video-wrap {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.video-figure {
+  display: grid;
+  gap: 1rem;
+}
+.video-frame {
+  background: var(--ink);
+  border: 1px solid var(--rule-strong);
+  line-height: 0;
+}
+.video-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--ink);
+}
+.video-frame video:focus-visible {
+  outline-offset: 3px;
+}
+.video-frame p {
+  padding: 1.5rem;
+  line-height: 1.5;
+  color: var(--pearl);
+}
+.video-frame a {
+  color: inherit;
+}
+.video-figure figcaption {
+  display: grid;
+  gap: 0.6rem;
+  max-width: var(--measure);
+}
+
 /* ---- Final CTA band ---- */
 .cta-band {
   text-align: left;

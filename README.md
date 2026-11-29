@@ -39,11 +39,12 @@ is set and `check-dist` fails the build if `localhost` ever appears in the outpu
 | Enquiry form option lists | `src/data/enquiry-options.ts` |
 | Page layout and wording specific to one page | `src/pages/*.astro` |
 | Colours, type, spacing | `src/styles/global.css` (design tokens at the top) |
+| The walkthrough video on Projects | `public/video/illustrative-interior-walkthrough.mp4`, embedded in `src/pages/projects.astro`. Made by `video-source/` (see its README). |
 | Office address and company registration number (footer and privacy) | `src/data/site.ts` (`office`, `companyNumber`) |
 | Privacy policy text | `src/pages/privacy.astro` |
 | Hero image | `hero` constant at the top of `src/pages/index.astro` |
 
-Images live in `public/images/`. Record the source and permission of every image in
+Images live in `public/images/` and the one video in `public/video/`. Record the source and permission of every image in
 [`docs/IMAGE-SOURCES.md`](docs/IMAGE-SOURCES.md) when you add or replace one. Fonts are self-hosted in `public/fonts/`
 with their licences.
 

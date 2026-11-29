@@ -13,6 +13,7 @@
  *  - Lex's and Izabela's portraits are the only portraits, and the published derivatives carry no metadata
  *  - no credentials, private source assets or confidential working material in the output
  *  - the enquiry form is either a valid Formspree endpoint or an honest unavailable state
+ *  - the only video is the approved illustrative walkthrough, self-hosted, with controls, no autoplay and a text description
  */
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { join, relative, extname, dirname, resolve } from 'node:path';
@@ -112,6 +113,23 @@ for (const n of names) {
   if (/\.(webp|avif|jpe?g|gif|png)$/i.test(n) && !ALLOWED_RASTER.has(n)) {
     fail(n, 'photograph is not on the approved list (ALLOWED_RASTER in scripts/check-dist.mjs); only Braid & Hall\'s own work or the leadership portrait may be published');
   }
+}
+
+// Video: the only file allowed is the original illustrative walkthrough (see docs/IMAGE-SOURCES.md). No footage of
+// buildings Braid & Hall did not build, no third-party players. Add a file here only with its source recorded.
+const ALLOWED_VIDEO = new Set(['video/illustrative-interior-walkthrough.mp4']);
+for (const n of names) {
+  if (/\.(mp4|webm|mov|m4v|ogv|avi|mkv)$/i.test(n) && !ALLOWED_VIDEO.has(n)) {
+    fail(n, 'video is not on the approved list (ALLOWED_VIDEO in scripts/check-dist.mjs)');
+  }
+}
+for (const n of ALLOWED_VIDEO) {
+  if (!names.has(n)) continue;
+  const f = join(dist, n);
+  const buf = readFileSync(f);
+  if (buf.toString('ascii', 4, 8) !== 'ftyp') fail(n, 'not a valid MP4 file');
+  if (/c2pa|jumb|caBX/i.test(buf.toString('latin1'))) fail(n, 'contains embedded provenance (Content Credentials) metadata');
+  if (statSync(f).size > 14 * 1024 * 1024) warn(n, `video is ${(statSync(f).size / 1048576).toFixed(1)} MB (budget 14 MB)`);
 }
 
 // Portrait derivatives: valid WebP, no EXIF / XMP / ICC chunks, no embedded Content Credentials.
@@ -232,6 +250,22 @@ for (const file of htmlFiles) {
   }
   for (const img of doc.querySelectorAll('img[loading="lazy"]')) if (img.closest?.('.hero-media')) fail(where, 'hero image must not be lazy-loaded');
 
+  // --- video: self-hosted, user-controlled, described in text
+  for (const el of doc.querySelectorAll('iframe,embed,object')) fail(where, `<${el.tagName.toLowerCase()}> embeds an external player or document; host media on this site instead`);
+  for (const v of doc.querySelectorAll('video')) {
+    if (!v.hasAttribute('controls')) fail(where, '<video> has no visible controls');
+    if (v.hasAttribute('autoplay')) fail(where, '<video> must not autoplay');
+    if (!v.getAttribute('width') || !v.getAttribute('height')) fail(where, '<video> lacks width/height (layout stability)');
+    if (!(v.getAttribute('aria-describedby') ?? '').trim()) fail(where, '<video> needs a text description (aria-describedby)');
+    const srcs = [v.getAttribute('src'), ...v.querySelectorAll('source').map((s) => s.getAttribute('src'))].filter(Boolean);
+    if (!srcs.length) fail(where, '<video> has no source');
+    for (const s of srcs) {
+      if (/^https?:/i.test(s)) fail(where, `<video> loads from a third party: ${s}`);
+      else if (!ALLOWED_VIDEO.has(s.replace(/^\//, ''))) fail(where, `<video src="${s}"> is not an approved video`);
+      else if (!names.has(s.replace(/^\//, ''))) fail(where, `<video src="${s}"> not found in output`);
+    }
+  }
+
   // --- mixed content / external scripts
   for (const el of doc.querySelectorAll('[src],[href],[action]')) {
     for (const attr of ['src', 'href', 'action']) {
@@ -325,6 +359,7 @@ for (const file of htmlFiles) {
   if (route === '/projects/') {
     const briefs = doc.querySelectorAll('.brief');
     if (!briefs.length || briefs.some((b) => !/illustrative brief/i.test(b.querySelector('.tag')?.text ?? ''))) fail(where, 'every project example must be tagged "Illustrative brief" while none is a real completed project');
+    if (doc.querySelector('video') && !/not a Braid & Hall project/i.test(visible)) fail(where, 'the illustrative video must be labelled as not a Braid & Hall project');
     if (!/Project Examples/.test(visible)) warn(where, 'page is not labelled "Project Examples" (only valid once approved case studies exist)');
   }
   if (route === '/how-we-work/') {
