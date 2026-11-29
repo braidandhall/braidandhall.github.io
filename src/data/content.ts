@@ -6,7 +6,7 @@
 
 export const heroCopy = {
   heading: 'Home extensions and renovations, carefully managed.',
-  lead: 'Kitchen extensions and structural renovations in Scotland. Start with an idea or bring your architect’s plans. You’ll have a named point of contact, a clear scope and regular updates through to handover.',
+  lead: 'Kitchen extensions and structural renovations in Scotland, with optional bespoke detailing for the features you want to shape.',
 };
 
 /* ------------------------------------------------------------------ Services */
@@ -360,13 +360,32 @@ export const visualisation = {
 /** Homepage section, placed straight after the hero. */
 export const homeDetailing = {
   heading: 'Home Detailing by Braid & Hall',
-  definition: 'Our approach to home extensions and renovations gives you a clear record from quote to handover.',
-  points: [
-    'See what’s included before you commit to the build.',
-    'Approve changes with the cost and timing set out in writing.',
-    'See the work behind each stage invoice before you pay.',
-  ],
+  core: 'Managed Build',
+  promise: 'Clear scope, written change approvals and proof of work before each payment.',
   cta: { label: 'See a sample project update', href: '/how-we-work/#example-weekly-update' },
+};
+
+export const bespokeDetailing = {
+  heading: 'Bespoke Home Detailing',
+  lead: 'Choose the features you want us to develop, from fitted joinery to the point where new glazing meets original stone. We agree the finish with you before work starts and show you how it was achieved.',
+  href: '/services/#bespoke-home-detailing',
+  exampleHref: '/projects/#glazing-stone-detail',
+  steps: [
+    {
+      title: 'Choose the features',
+      text: 'Tell us which details matter to you. We agree what we’ll develop, who approves it and what you’ll see along the way.',
+    },
+    {
+      title: 'Agree the finish',
+      text: 'Where included, review drawings, material samples or a full-size mock-up before work on the feature starts.',
+    },
+    {
+      title: 'Review the result',
+      text: 'See the agreed checks, including photos before work is covered where relevant. Review the finished feature against what you approved.',
+    },
+  ],
+  fee: 'We agree a fixed fee for the defined detailing work before it starts. Additional specialist materials and installation are shown separately in the build quote.',
+  example: 'For this junction, a bespoke scope could include reviewing the visible gap and seal with your architect, approving a sample of the finish and photographing the flashing before it’s covered. The finished junction is then checked against the agreed detail.',
 };
 
 /** What the homeowner sees or approves, by point in the project. Only expectations the team can deliver. */
@@ -511,8 +530,6 @@ export const workedExample = {
       'Roof covering, rooflight and glazed sliding doors (week 8).',
     ],
     decision: `Approve or decline Change 01, ${changeTitle.toLowerCase()}, before first fix starts in week 9.`,
-    coversShort:
-      'First fix only covers cabling and back boxes. Fittings, connection and testing are agreed separately for second fix.',
     covers:
       'Cabling and back boxes, two on the kitchen island and two on the garden wall. We price and agree final fittings, connection and testing separately before second fix.',
     programme: 'On programme. The Milestone 2 record is due at the end of week 10.',

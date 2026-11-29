@@ -350,16 +350,18 @@ for (const file of htmlFiles) {
       if (hero !== 0 || hdAt !== 1) fail(where, 'the Home Detailing section must come immediately after the hero');
       if (routesAt !== -1 && hdAt > routesAt) fail(where, 'the Home Detailing section must come before the two service routes');
       if (hd.querySelector('h2')?.text.trim() !== 'Home Detailing by Braid & Hall') fail(where, 'Home Detailing section heading must be "Home Detailing by Braid & Hall"');
-      if (!/home extensions and renovations/i.test(hd.text.replace(/\s+/g, ' '))) fail(where, 'Home Detailing must be paired with "home extensions and renovations" in its first sentences');
       const cta = hd.querySelectorAll('a').find((a) => a.text.trim() === 'See a sample project update');
       if (!cta) fail(where, 'Home Detailing section has no "See a sample project update" link');
       else if (!/^\/how-we-work\/#example-/.test(cta.getAttribute('href') ?? '')) fail(where, 'the sample update link must deep-link to the worked example on How We Work');
       if (cta?.classList.contains('btn--primary')) fail(where, 'the sample update link must not compete with the primary enquiry action');
-      if (!hd.querySelector('.preview .tag') || !/illustrative example/i.test(hd.querySelector('.preview .tag').text)) fail(where, 'the Home Detailing preview must be labelled "Illustrative example"');
-      const hdText = hd.text.replace(/\s+/g, ' ');
-      if (!/£480/.test(hdText) || !/Change 01/.test(hdText)) fail(where, 'the homepage preview must draw on the worked example (Change 01, £480)');
-      if (!hdText.toLowerCase().includes(CHANGE_TITLE)) fail(where, `the homepage preview must name Change 01 as "${CHANGE_TITLE}"`);
-      if (!/second fix/i.test(hdText) || !/first fix only/i.test(hdText)) fail(where, 'the homepage preview must say the £480 covers first fix only and that second fix is separate');
+      const offers = hd.querySelectorAll('h3').map((h) => h.text.trim());
+      if (!offers.includes('Managed Build') || !offers.includes('Bespoke Home Detailing')) fail(where, 'the homepage must name both Home Detailing offers');
+      if (!hd.querySelector('a[href="/services/#bespoke-home-detailing"]')) fail(where, 'the homepage must link to the optional detailing scope');
+      const junction = hd.querySelector('figure');
+      if (!junction?.querySelector('svg[role="img"] title') || !/illustrative drawing/i.test(junction?.querySelector('figcaption')?.text ?? '')) {
+        fail(where, 'the homepage must show the labelled, accessible illustrative junction drawing');
+      }
+      if (!junction?.querySelector('a[href="/projects/#glazing-stone-detail"]')) fail(where, 'the drawing must link to the checks for the illustrated junction');
     }
   }
   if (route === '/' || route === '/about/') {
@@ -388,6 +390,13 @@ for (const file of htmlFiles) {
     if (/\[to be added\]/i.test(visible)) warn(where, 'company registration number is still a placeholder ("[to be added]")');
   }
   if (route === '/about/' && !doc.querySelector('#leadership-team')) fail(where, '#leadership-team anchor missing');
+  if (route === '/services/') {
+    const detailing = doc.querySelector('#bespoke-home-detailing');
+    for (const id of ['design-and-build', 'build-from-your-plans']) {
+      if (!detailing?.querySelector(`a[href="#${id}"]`)) fail(where, `the optional bespoke detailing service must be available on the ${id} route`);
+    }
+    if (!/fixed fee for the defined detailing work/i.test(detailing?.text ?? '')) fail(where, 'the bespoke detailing section must explain how the additional work is priced');
+  }
   if (route === '/projects/') {
     const briefs = doc.querySelectorAll('.brief');
     if (!briefs.length || briefs.some((b) => !/illustrative brief/i.test(b.querySelector('.tag')?.text ?? ''))) fail(where, 'every project example must be tagged "Illustrative brief" while none is a real completed project');

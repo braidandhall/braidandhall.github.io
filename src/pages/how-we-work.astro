@@ -9,6 +9,8 @@ import {
   budgetNote,
   faqs,
   practiceRows,
+  homeDetailing,
+  bespokeDetailing,
   workedExample as ex,
   exampleFigures,
   changeTitle,
@@ -33,7 +35,7 @@ const exampleRecords = [
     <p class="eyebrow">How We Work</p>
     <h1>Five stages, each one visible to you.</h1>
     <p class="lead">
-      Home Detailing shows you what’s agreed, what’s happening on site and what needs your approval.
+      {homeDetailing.promise} That’s part of every Managed Build.
     </p>
     <p class="page-links">
       <a href="#home-detailing">Home Detailing</a>
@@ -66,9 +68,8 @@ const exampleRecords = [
         }
       </dl>
       <p style="margin-top:2rem">
-        <a class="text-link" href="/projects/#glazing-stone-detail">
-          See one finished junction and what it is checked against
-        </a>
+        <a class="text-link" href={bespokeDetailing.href}>{bespokeDetailing.heading}</a> is available for selected
+        features you want to develop in more depth.
       </p>
     </div>
   </section>
