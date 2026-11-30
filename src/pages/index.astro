@@ -16,10 +16,10 @@ import {
 } from '../data/content';
 
 const hero = {
-  src: '/images/hero-interior-cutaway.webp',
-  width: 1080,
-  height: 1080,
-  alt: 'Architectural cutaway model of a kitchen and dining extension, with bronze glazing, dark oak joinery and a stone island.',
+  poster: '/media/home-detailing-cutaway.webp',
+  video: '/media/home-detailing-cutaway.mp4',
+  size: 544,
+  alt: 'Architectural cutaway model of a kitchen extension, showing the junction where bronze glazing meets original stone.',
 };
 
 ---
@@ -43,16 +43,27 @@ const hero = {
         </div>
       </div>
     </div>
-    <figure class="hero-media" data-hero-cutaway>
+    <figure class="hero-media" data-hero-cutaway aria-label="Architectural cutaway. A line drawing becomes a finished kitchen extension, then the bronze trim opens to show the flashing where the glazing meets stone.">
       <img
-        src={hero.src}
-        width={hero.width}
-        height={hero.height}
+        src={hero.poster}
+        width={hero.size}
+        height={hero.size}
         alt={hero.alt}
         fetchpriority="high"
         decoding="async"
       />
-      <button class="hero-motion-toggle" type="button" aria-label="Pause rotation" hidden>
+      <video
+        data-src={hero.video}
+        width={hero.size}
+        height={hero.size}
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-hidden="true"
+        hidden
+      ></video>
+      <button class="hero-motion-toggle" type="button" aria-label="Pause animation" hidden>
         <span aria-hidden="true"></span>
       </button>
     </figure>
@@ -200,20 +211,66 @@ const hero = {
 
 <script>
   const cutaway = document.querySelector<HTMLElement>('[data-hero-cutaway]');
+  const poster = cutaway?.querySelector('img');
+  const animation = cutaway?.querySelector('video');
   const toggle = cutaway?.querySelector<HTMLButtonElement>('.hero-motion-toggle');
 
-  if (cutaway && toggle) {
+  if (cutaway && poster && animation && toggle) {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let userPaused = false;
+
+    const showPoster = () => {
+      animation.hidden = true;
+      poster.hidden = false;
+      toggle.hidden = true;
+    };
+
+    const updateToggle = (paused: boolean) => {
+      cutaway.toggleAttribute('data-motion-paused', paused);
+      toggle.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+    };
+
+    const playAnimation = async () => {
+      if (reducedMotion.matches || userPaused) return;
+      if (!animation.hasAttribute('src')) animation.src = animation.dataset.src ?? '';
+      try {
+        await animation.play();
+      } catch {
+        showPoster();
+        return;
+      }
+      if (reducedMotion.matches) return;
+      animation.hidden = false;
+      poster.hidden = true;
+      toggle.hidden = false;
+      updateToggle(userPaused);
+    };
+
     const syncPreference = () => {
-      cutaway.toggleAttribute('data-motion-active', !reducedMotion.matches);
-      toggle.hidden = reducedMotion.matches;
+      if (reducedMotion.matches) {
+        animation.pause();
+        showPoster();
+      } else if (userPaused) {
+        animation.hidden = false;
+        poster.hidden = true;
+        toggle.hidden = false;
+        updateToggle(true);
+      } else {
+        void playAnimation();
+      }
     };
 
     toggle.addEventListener('click', () => {
-      const paused = cutaway.toggleAttribute('data-motion-paused');
-      toggle.setAttribute('aria-label', paused ? 'Play rotation' : 'Pause rotation');
+      userPaused = !userPaused;
+      if (userPaused) {
+        animation.pause();
+        updateToggle(true);
+      } else {
+        void playAnimation();
+      }
     });
 
+    animation.addEventListener('error', showPoster);
     reducedMotion.addEventListener('change', syncPreference);
     syncPreference();
   }
