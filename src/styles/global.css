@@ -520,30 +520,18 @@ main:focus {
   margin: 0;
   overflow: hidden;
   container-type: size;
-  background: #efe4d9;
+  background: #e4ddd5;
   min-height: 15rem;
   aspect-ratio: 4 / 3;
-  perspective: 64rem;
 }
-.hero-media img {
-  width: min(100%, 114cqh);
+.hero-media img,
+.hero-media video {
+  width: min(100%, 109cqh);
   height: auto;
-  transform-origin: 50% 58%;
   mask-image:
-    linear-gradient(to right, transparent, #000 2%, #000 98%, transparent),
-    linear-gradient(to bottom, transparent, #000 16%, #000 87%, transparent);
+    linear-gradient(to right, transparent, #000 3%, #000 97%, transparent),
+    linear-gradient(to bottom, transparent, #000 10%, #000 86%, transparent);
   mask-composite: intersect;
-}
-.hero-media[data-motion-active] img {
-  animation: hero-cutaway-turn 5s ease-in-out infinite;
-}
-.hero-media[data-motion-paused] img {
-  animation-play-state: paused;
-}
-@keyframes hero-cutaway-turn {
-  0%, 100% { transform: rotateY(0deg); }
-  25% { transform: rotateY(7deg); }
-  75% { transform: rotateY(-7deg); }
 }
 .hero-motion-toggle {
   position: absolute;

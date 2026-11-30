@@ -109,6 +109,7 @@ for (const route of REQUIRED_ROUTES) {
 // involvement and homeowner permission. Record each approved file in docs/IMAGE-SOURCES.md.
 const ALLOWED_RASTER = new Set([
   'images/hero-interior-cutaway.webp',
+  'media/home-detailing-cutaway.webp',
   'images/lex-sobrinho-400.webp',
   'images/lex-sobrinho-720.webp',
   'images/izabela-westfal-400.webp',
@@ -120,9 +121,9 @@ for (const n of names) {
   }
 }
 
-// Video: the only file allowed is the original illustrative walkthrough (see docs/IMAGE-SOURCES.md). No footage of
-// buildings Braid & Hall did not build, no third-party players. Add a file here only with its source recorded.
-const ALLOWED_VIDEO = new Set(['video/illustrative-interior-walkthrough.mp4']);
+// Video: only original computer-generated clips recorded in docs/IMAGE-SOURCES.md.
+const HERO_VIDEO = 'media/home-detailing-cutaway.mp4';
+const ALLOWED_VIDEO = new Set(['video/illustrative-interior-walkthrough.mp4', HERO_VIDEO]);
 for (const n of names) {
   if (/\.(mp4|webm|mov|m4v|ogv|avi|mkv)$/i.test(n) && !ALLOWED_VIDEO.has(n)) {
     fail(n, 'video is not on the approved list (ALLOWED_VIDEO in scripts/check-dist.mjs)');
@@ -258,11 +259,29 @@ for (const file of htmlFiles) {
   // --- video: self-hosted, user-controlled, described in text
   for (const el of doc.querySelectorAll('iframe,embed,object')) fail(where, `<${el.tagName.toLowerCase()}> embeds an external player or document; host media on this site instead`);
   for (const v of doc.querySelectorAll('video')) {
-    if (!v.hasAttribute('controls')) fail(where, '<video> has no visible controls');
-    if (v.hasAttribute('autoplay')) fail(where, '<video> must not autoplay');
+    const heroFigure = where === 'index.html' ? v.closest('figure[data-hero-cutaway]') : null;
+    if (heroFigure) {
+      const toggle = heroFigure.querySelector('button.hero-motion-toggle');
+      if (!toggle?.getAttribute('aria-label') || !toggle.hasAttribute('hidden')) {
+        fail(where, 'hero animation needs a labelled pause control that starts hidden');
+      }
+      if (!heroFigure.querySelector('img[alt]') || !heroFigure.getAttribute('aria-label')) {
+        fail(where, 'hero animation needs a still fallback and a text description');
+      }
+      if (!v.hasAttribute('muted') || !v.hasAttribute('playsinline') || !v.hasAttribute('loop') ||
+          !v.hasAttribute('hidden') || v.getAttribute('aria-hidden') !== 'true' || v.getAttribute('preload') !== 'none') {
+        fail(where, 'hero animation must start hidden, muted, inline and unloaded');
+      }
+      if (v.getAttribute('data-src') !== `/${HERO_VIDEO}` || v.hasAttribute('src') || v.querySelector('source')) {
+        fail(where, 'hero animation must use its approved source only after the motion preference check');
+      }
+    } else {
+      if (!v.hasAttribute('controls')) fail(where, '<video> has no visible controls');
+      if (!(v.getAttribute('aria-describedby') ?? '').trim()) fail(where, '<video> needs a text description (aria-describedby)');
+    }
+    if (v.hasAttribute('autoplay')) fail(where, '<video> must not use the autoplay attribute');
     if (!v.getAttribute('width') || !v.getAttribute('height')) fail(where, '<video> lacks width/height (layout stability)');
-    if (!(v.getAttribute('aria-describedby') ?? '').trim()) fail(where, '<video> needs a text description (aria-describedby)');
-    const srcs = [v.getAttribute('src'), ...v.querySelectorAll('source').map((s) => s.getAttribute('src'))].filter(Boolean);
+    const srcs = [v.getAttribute(heroFigure ? 'data-src' : 'src'), ...v.querySelectorAll('source').map((s) => s.getAttribute('src'))].filter(Boolean);
     if (!srcs.length) fail(where, '<video> has no source');
     for (const s of srcs) {
       if (/^https?:/i.test(s)) fail(where, `<video> loads from a third party: ${s}`);
