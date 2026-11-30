@@ -56,7 +56,7 @@ const routeOf = (file) => {
 /* --------------------------------------------------------- expected content */
 const BRAND = 'Braid & Hall';
 const CHANGE_TITLE = 'first-fix wiring for four additional socket points';
-const BRAND_LINE = 'Home Extensions & Renovations. Carefully Managed.';
+const BRAND_LINE = 'Home Renovations & Bespoke Detailing';
 const CTA = 'Discuss your project';
 const OFFICE = '48 West George Street, 2nd Floor, Glasgow, G2 1BP, Scotland';
 const LEADERS = [
@@ -219,6 +219,8 @@ for (const file of htmlFiles) {
   // --- landmarks, skip link, headings
   if (doc.querySelectorAll('main').length !== 1) fail(where, 'expected exactly one <main>');
   if (!doc.querySelector('header.site-header') || !doc.querySelector('footer.site-footer')) fail(where, 'missing shared header or footer');
+  if (doc.querySelector('header .wordmark-descriptor')?.text.trim() !== BRAND_LINE) fail(where, `header must contain the exact brand line "${BRAND_LINE}"`);
+  if (doc.querySelector('footer .footer-brand p')?.text.trim() !== BRAND_LINE) fail(where, `footer must contain the exact brand line "${BRAND_LINE}"`);
   const skip = doc.querySelector('a.skip-link');
   if (!skip || skip.getAttribute('href') !== '#main' || !doc.querySelector('main#main')) fail(where, 'skip link or main#main target missing');
   const nav = doc.querySelectorAll('nav');
@@ -354,7 +356,9 @@ for (const file of htmlFiles) {
 
   // --- per-route content
   if (route === '/') {
-    if (!visible.includes(BRAND_LINE)) fail(where, `homepage must contain the exact brand line "${BRAND_LINE}"`);
+    const homepageTitle = `${BRAND} | ${BRAND_LINE}`;
+    if (title !== homepageTitle) fail(where, `homepage title must be "${homepageTitle}"`);
+    if (head.querySelector('meta[property="og:title"]')?.getAttribute('content') !== homepageTitle) fail(where, `homepage sharing title must be "${homepageTitle}"`);
     if (!/Home extensions and renovations, carefully managed\./.test(doc.querySelector('h1')?.text ?? '')) fail(where, 'homepage h1 differs from the approved hero heading');
     if (!doc.querySelector('a[href="/about/#leadership-team"]')) fail(where, 'homepage must link to the Leadership Team');
 

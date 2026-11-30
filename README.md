@@ -1,6 +1,6 @@
 # Braid & Hall website
 
-Static brochure site for [braidandhall.uk](https://braidandhall.uk): Home Extensions & Renovations. Carefully Managed.
+Static brochure site for [braidandhall.uk](https://braidandhall.uk) using the brand line **Home Renovations & Bespoke Detailing**.
 Built with [Astro](https://astro.build) (static output), deployed to GitHub Pages by GitHub Actions.
 
 > **Indexing is OFF.** Every HTML page carries `<meta name="robots" content="noindex">`, emitted by the shared layout and

@@ -435,6 +435,15 @@ main:focus {
   display: block;
   padding-bottom: 1rem;
 }
+@media (width < 68rem) {
+  .js .header-inner > .wordmark {
+    flex: 1;
+    min-width: 0;
+  }
+  .wordmark-descriptor {
+    text-wrap: balance;
+  }
+}
 @media (min-width: 68rem) {
   .menu-toggle,
   .js .menu-toggle {
