@@ -108,7 +108,15 @@ const hero = {
             <article class="ruled">
               <h3>{route.title}</h3>
               <p class="mini-label" style="margin-top:.25rem">{route.kicker}</p>
-              <p>{route.summary}</p>
+              {route.id === 'design-and-build' ? (
+                <p>
+                  <strong>Laying a solid cornerstone</strong> starts with a brief shaped around how you want to
+                  live in your home. We coordinate the architect and structural engineer and take the design
+                  through approvals to a detailed scope and quote.
+                </p>
+              ) : (
+                <p>{route.summary}</p>
+              )}
               <p style="margin-top:1.25rem">
                 <a class="text-link" href={`/services/#${route.id}`}>
                   About {route.title}
@@ -183,7 +191,8 @@ const hero = {
       <div class="stack measure" style="--stack:1rem">
         <h2 id="budget-heading">A budget you can read line by line.</h2>
         <p class="lead">
-          See the agreed work, allowances, professional fees and contingency separately in your quote.
+          <strong>A square deal starts with a clear quote.</strong> We list the agreed work, allowances,
+          professional fees and contingency separately.
         </p>
         <p>
           <a class="text-link" href="/how-we-work/#budget">How budgets are built</a>
