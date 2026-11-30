@@ -109,7 +109,7 @@ for (const route of REQUIRED_ROUTES) {
 // involvement and homeowner permission. Record each approved file in docs/IMAGE-SOURCES.md.
 const ALLOWED_RASTER = new Set([
   'images/hero-interior-cutaway.webp',
-  'media/home-detailing-cutaway-hd.webp',
+  'media/home-detailing-cutaway-1280.webp',
   'images/lex-sobrinho-400.webp',
   'images/lex-sobrinho-720.webp',
   'images/izabela-westfal-400.webp',
@@ -122,7 +122,7 @@ for (const n of names) {
 }
 
 // Video: only original computer-generated clips recorded in docs/IMAGE-SOURCES.md.
-const HERO_VIDEO = 'media/home-detailing-cutaway-hd.mp4';
+const HERO_VIDEO = 'media/home-detailing-cutaway-1280.mp4';
 const ALLOWED_VIDEO = new Set(['video/illustrative-interior-walkthrough.mp4', HERO_VIDEO]);
 for (const n of names) {
   if (/\.(mp4|webm|mov|m4v|ogv|avi|mkv)$/i.test(n) && !ALLOWED_VIDEO.has(n)) {
