@@ -2,9 +2,7 @@
 export const site = {
   name: 'Braid & Hall',
   origin: 'https://braidandhall.uk',
-  brandLine: 'Home Extensions & Renovations. Carefully Managed.',
-  /** Shorter descriptor used in the masthead. */
-  descriptor: 'Home Extensions & Renovations',
+  brandLine: 'Home Renovations & Bespoke Detailing',
   coverage: 'Scotland',
   primaryCta: { label: 'Discuss your project', href: '/contact/' },
   lastUpdated: '29 November 2026',
