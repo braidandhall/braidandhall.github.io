@@ -15,16 +15,11 @@ import {
   bespokeDetailing,
 } from '../data/content';
 
-/**
- * Hero image slot. Today it is an original illustration, labelled as such.
- * To use a photograph of Braid & Hall's own completed work (with the homeowner's permission): add the
- * optimised file to public/images/, add it to ALLOWED_RASTER in scripts/check-dist.mjs, update src/width/height/alt.
- */
 const hero = {
-  src: '/images/hero-illustrative-extension.svg',
-  width: 1200,
-  height: 1100,
-  alt: 'Illustrative drawing of a contemporary glazed kitchen extension joined to the back of a traditional stone house.',
+  src: '/images/hero-interior-cutaway.webp',
+  width: 1080,
+  height: 1080,
+  alt: 'Architectural cutaway model of a kitchen and dining extension, with bronze glazing, dark oak joinery and a stone island.',
 };
 
 ---
@@ -48,7 +43,7 @@ const hero = {
         </div>
       </div>
     </div>
-    <figure class="hero-media">
+    <figure class="hero-media" data-hero-cutaway>
       <img
         src={hero.src}
         width={hero.width}
@@ -57,6 +52,9 @@ const hero = {
         fetchpriority="high"
         decoding="async"
       />
+      <button class="hero-motion-toggle" type="button" aria-label="Pause rotation" hidden>
+        <span aria-hidden="true"></span>
+      </button>
     </figure>
   </section>
 
@@ -199,3 +197,24 @@ const hero = {
 
   <CtaBand />
 </Base>
+
+<script>
+  const cutaway = document.querySelector<HTMLElement>('[data-hero-cutaway]');
+  const toggle = cutaway?.querySelector<HTMLButtonElement>('.hero-motion-toggle');
+
+  if (cutaway && toggle) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncPreference = () => {
+      cutaway.toggleAttribute('data-motion-active', !reducedMotion.matches);
+      toggle.hidden = reducedMotion.matches;
+    };
+
+    toggle.addEventListener('click', () => {
+      const paused = cutaway.toggleAttribute('data-motion-paused');
+      toggle.setAttribute('aria-label', paused ? 'Play rotation' : 'Pause rotation');
+    });
+
+    reducedMotion.addEventListener('change', syncPreference);
+    syncPreference();
+  }
+</script>
