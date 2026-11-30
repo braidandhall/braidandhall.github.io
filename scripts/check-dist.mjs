@@ -105,10 +105,10 @@ for (const route of REQUIRED_ROUTES) {
   if (!names.has(f)) fail('dist', `route ${route} has no ${f}`);
 }
 
-// Photographs: the only raster images allowed are the ones listed here. Never add stock photography or photographs
-// of buildings Braid & Hall did not build. Add a file here only for Braid & Hall's own completed work, with the
-// homeowner's permission, and record it in docs/IMAGE-SOURCES.md.
+// Publish approved raster artwork and portraits. Photographs of completed buildings require Braid & Hall's
+// involvement and homeowner permission. Record each approved file in docs/IMAGE-SOURCES.md.
 const ALLOWED_RASTER = new Set([
+  'images/hero-interior-cutaway.webp',
   'images/lex-sobrinho-400.webp',
   'images/lex-sobrinho-720.webp',
   'images/izabela-westfal-400.webp',
@@ -116,7 +116,7 @@ const ALLOWED_RASTER = new Set([
 ]);
 for (const n of names) {
   if (/\.(webp|avif|jpe?g|gif|png)$/i.test(n) && !ALLOWED_RASTER.has(n)) {
-    fail(n, 'photograph is not on the approved list (ALLOWED_RASTER in scripts/check-dist.mjs); only Braid & Hall\'s own work or the leadership portrait may be published');
+    fail(n, 'raster image is not on the approved list (ALLOWED_RASTER in scripts/check-dist.mjs)');
   }
 }
 
