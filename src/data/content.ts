@@ -147,8 +147,9 @@ export const processSteps = [
     id: 'build-and-weekly-reporting',
     title: 'Build and weekly reporting',
     short: 'Work starts on site with named responsibility and weekly updates.',
+    happensLead: 'On the level, every week.',
     happens:
-      'Work starts on site with named site responsibility. Each week you receive an update on progress, what is next, any decisions needed from you and any changes.',
+      'You’ll know who’s responsible on site. Your weekly update sets out what’s been done, what’s next, what’s changed and which decisions we need from you.',
     youSee: 'The weekly update. Milestone invoices come with supporting evidence.',
     youApprove: 'Any change to cost or schedule, recorded and approved before it goes ahead.',
   },
@@ -162,6 +163,7 @@ export const processSteps = [
     youSee:
       'A walk-through of the finished work, a snagging list with agreed follow-up, and the relevant project documents. For a finished junction, surface or installation, you can see what it was checked against.',
     youApprove: 'That the work is complete against the agreed scope.',
+    closingLine: 'By the plumb, square, and level.',
   },
 ];
 
