@@ -4,7 +4,8 @@ Keep this record up to date whenever an image is added, replaced or removed.
 
 | Asset | Where used | Source | Permission / licence | Notes |
 | :-- | :-- | :-- | :-- | :-- |
-| `public/images/hero-illustrative-extension.svg` | Homepage hero | Original vector drawing created for this site. No third-party imagery. | Created for Braid & Hall. No licence restrictions. | No caption overlay. The alt text describes it as an illustrative drawing and every example on the Projects page is tagged "Illustrative brief". Replace with a photograph of Braid & Hall's own work, with the homeowner's permission, when available. |
+| `src/assets/hero-interior-cutaway.webp.base64` | Homepage hero | Original AI-generated architectural cutaway model created for Braid & Hall on 30 November 2026. | Approved by Lex for the homepage. | Astro builds an optimised WebP at `/images/hero-interior-cutaway.webp`. The shallow perspective turn can be paused and uses a still view for reduced motion. |
+| `public/images/hero-illustrative-extension.svg` | Previous homepage hero | Original vector drawing created for this site. | Created for Braid & Hall. | Earlier artwork kept at its existing URL. |
 | `src/components/PlanExtension.astro` | Project Examples, homepage thumbnail | Original plan drawing created for this site. | Created for Braid & Hall. | Tagged "Illustrative brief" on the Projects page. |
 | `src/components/PlanRemodel.astro` | Project Examples, homepage thumbnail | Original plan drawing created for this site. | Created for Braid & Hall. | As above. |
 | `public/images/lex-sobrinho-400.webp`, `lex-sobrinho-720.webp` | Leadership Team card for Lex Sobrinho | Portrait supplied by Lex Sobrinho for his own card. | Supplied by the subject for this use. | Cropped 4:5 around the face and re-encoded to WebP. All metadata removed, including an embedded Content Credentials (C2PA) manifest present in the original. The original is not in the repository. |

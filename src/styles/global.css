@@ -514,17 +514,63 @@ main:focus {
   margin-bottom: 2rem;
 }
 .hero-media {
+  display: grid;
+  place-items: center;
   position: relative;
   margin: 0;
-  background: var(--limestone);
+  overflow: hidden;
+  container-type: size;
+  background: #efe4d9;
   min-height: 15rem;
   aspect-ratio: 4 / 3;
+  perspective: 64rem;
 }
 .hero-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 16% 50%;
+  width: min(100%, 114cqh);
+  height: auto;
+  transform-origin: 50% 58%;
+  mask-image:
+    linear-gradient(to right, transparent, #000 2%, #000 98%, transparent),
+    linear-gradient(to bottom, transparent, #000 16%, #000 87%, transparent);
+  mask-composite: intersect;
+}
+.hero-media[data-motion-active] img {
+  animation: hero-cutaway-turn 5s ease-in-out infinite;
+}
+.hero-media[data-motion-paused] img {
+  animation-play-state: paused;
+}
+@keyframes hero-cutaway-turn {
+  0%, 100% { transform: rotateY(0deg); }
+  25% { transform: rotateY(7deg); }
+  75% { transform: rotateY(-7deg); }
+}
+.hero-motion-toggle {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+  background: var(--pearl);
+  color: var(--ink);
+  cursor: pointer;
+}
+.hero-motion-toggle span {
+  width: 0.65rem;
+  height: 0.78rem;
+  border-inline: 2px solid currentColor;
+}
+[data-motion-paused] .hero-motion-toggle span {
+  width: 0;
+  height: 0;
+  margin-left: 0.16rem;
+  border: 0.4rem solid transparent;
+  border-right: 0;
+  border-left: 0.65rem solid currentColor;
 }
 @media (min-width: 62rem) {
   .hero {
