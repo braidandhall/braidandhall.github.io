@@ -68,4 +68,10 @@ export const leadership: Person[] = [
       'Focuses on site delivery, workmanship and handover. Named site responsibility is assigned on each job.',
     initials: 'ZS',
   },
+  {
+    name: 'Marcin Weglicki',
+    title: 'Director of Growth & Partnerships',
+    remit: 'Develops referral relationships and partnerships.',
+    initials: 'MW',
+  },
 ];
