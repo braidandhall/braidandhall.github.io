@@ -61,4 +61,11 @@ export const leadership: Person[] = [
     remit: 'Shapes the project concept, materials, finishes and visual presentation.',
     initials: 'PS',
   },
+  {
+    name: 'Zoltan Szalai',
+    title: 'Construction Director',
+    remit:
+      'Focuses on site delivery, workmanship and handover. Named site responsibility is assigned on each job.',
+    initials: 'ZS',
+  },
 ];

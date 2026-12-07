@@ -131,7 +131,7 @@ the 123 Reg control panel under **Domain > DNS**. Leave any mail records and unr
 
 `npm run check` walks the real `dist/` output and fails on: missing or conflicting noindex; a crawl-blocking robots.txt or
 any sitemap; wrong canonical URLs, titles, descriptions, heading order, landmarks or skip link; images without alt text or
-dimensions; broken links or anchors; mixed content and any third-party host; brand misspellings, the brand line, all four
+dimensions; broken links or anchors; mixed content and any third-party host; brand misspellings, the brand line, all five
 leadership names and titles; extra portraits or portrait metadata; credentials or private source files; confidential or
 unapproved-claim terms; a malformed enquiry form; the Home Detailing section not sitting straight after the homepage hero,
 the name "Home Detailing" written any other way, or visualisation wording that implies every design is shown before
