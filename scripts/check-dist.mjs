@@ -9,7 +9,7 @@
  *  - robots.txt is crawlable, no sitemap is advertised or shipped
  *  - canonical URLs, titles, descriptions, headings, landmarks, skip link, image dimensions and alt text
  *  - internal links and in-page anchors resolve; no mixed content; no third-party hosts
- *  - brand spelling, the exact brand line, all six leadership names and titles
+ *  - brand spelling, the exact brand line, all four leadership names and titles
  *  - Lex's and Izabela's portraits are the only portraits, and the published derivatives carry no metadata
  *  - no credentials, private source assets or confidential working material in the output
  *  - the enquiry form is either a valid Formspree endpoint or an honest unavailable state
@@ -64,8 +64,6 @@ const LEADERS = [
   ['Izabela Westfal', 'Technical Director, Structural Engineering'],
   ['Thiago Wondrak', 'Operations Director'],
   ['Peter Szalai', 'Creative Director'],
-  ['Zoltan Szalai', 'Construction Director'],
-  ['Marcin Weglicki', 'Director of Growth & Partnerships'],
 ];
 const REQUIRED_ROUTES = ['/', '/services/', '/projects/', '/how-we-work/', '/about/', '/contact/', '/privacy/'];
 
@@ -395,7 +393,7 @@ for (const file of htmlFiles) {
     const cards = doc.querySelectorAll('.person');
     const order = cards.map((c) => c.querySelector('h3,h4')?.text.trim());
     if (JSON.stringify(order) !== JSON.stringify(LEADERS.map((l) => l[0]))) fail(where, `leadership order is ${order.join(', ')}; expected ${LEADERS.map((l) => l[0]).join(', ')}`);
-    if (cards.length !== 6) fail(where, `expected 6 leadership cards, found ${cards.length}`);
+    if (cards.length !== LEADERS.length) fail(where, `expected ${LEADERS.length} leadership cards, found ${cards.length}`);
     const real = cards.filter((c) => c.querySelector('img'));
     if (real.length > 2) fail(where, `only Lex's and Izabela's approved portraits may be published; found ${real.length}`);
     for (const c of real) if (!/lex-sobrinho|izabela-westfal/.test(c.querySelector('img').getAttribute('src'))) fail(where, 'a portrait other than the approved ones is published');
