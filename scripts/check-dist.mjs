@@ -9,7 +9,7 @@
  *  - robots.txt is crawlable, no sitemap is advertised or shipped
  *  - canonical URLs, titles, descriptions, headings, landmarks, skip link, image dimensions and alt text
  *  - internal links and in-page anchors resolve; no mixed content; no third-party hosts
- *  - brand spelling, the exact brand line, all five leadership names and titles
+ *  - brand spelling, the exact brand line, all six leadership names and titles
  *  - Lex's and Izabela's portraits are the only portraits, and the published derivatives carry no metadata
  *  - no credentials, private source assets or confidential working material in the output
  *  - the enquiry form is either a valid Formspree endpoint or an honest unavailable state
@@ -65,6 +65,7 @@ const LEADERS = [
   ['Thiago Wondrak', 'Operations Director'],
   ['Peter Szalai', 'Creative Director'],
   ['Zoltan Szalai', 'Construction Director'],
+  ['Marcin Weglicki', 'Director of Growth & Partnerships'],
 ];
 const REQUIRED_ROUTES = ['/', '/services/', '/projects/', '/how-we-work/', '/about/', '/contact/', '/privacy/'];
 
