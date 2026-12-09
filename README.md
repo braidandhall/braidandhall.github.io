@@ -61,21 +61,31 @@ photographs exist, the site uses original drawings, and every example on the Pro
    permissioned photograph of a Braid & Hall project.
 3. Add the new file name to `ALLOWED_RASTER` in `scripts/check-dist.mjs` (the build fails on any other photograph) and
    record its source and the homeowner's permission in `docs/IMAGE-SOURCES.md`.
-4. Never commit original/source files. `.gitignore` excludes `/Lex-Sobrinho.png`, `/Izabela Westfal.png` and `/source-assets/`.
+4. Never commit original/source files. `.gitignore` excludes `/Lex-Sobrinho.png`, `/Izabela Westfal.png`, `/Thiago Wondrak.png` and `/source-assets/`.
 
 ### Leadership portraits
 
-Only portraits approved for the website are published: Lex Sobrinho's and Izabela Westfal's. Every other card uses a
-decorative placeholder tile. `check-dist` fails the build if any other portrait is published or if a portrait derivative
-contains EXIF, XMP, ICC or embedded Content Credentials (C2PA) metadata. Both original supplied files carried a C2PA
-manifest, which is why the published derivatives are re-encoded from the cropped pixels only:
+Only portraits approved for the website are published: Lex Sobrinho's, Izabela Westfal's and Thiago Wondrak's. Every
+other card uses a decorative placeholder tile. `check-dist` fails the build if any other portrait is published or if a
+portrait derivative contains EXIF, XMP, ICC or embedded Content Credentials (C2PA) metadata, so the published files are
+re-encoded from pixels only (`cwebp -q 82 -m 6 -metadata none`).
 
-```bash
-cwebp -crop 293 0 864 1080 -resize 720 900 -q 80 -m 6 -metadata none Lex-Sobrinho.png -o public/images/lex-sobrinho-720.webp
-cwebp -crop 293 0 864 1080 -resize 400 500 -q 80 -m 6 -metadata none Lex-Sobrinho.png -o public/images/lex-sobrinho-400.webp
-cwebp -crop 0 0 1122 1402 -resize 720 900 -q 80 -m 6 -metadata none "Izabela Westfal.png" -o public/images/izabela-westfal-720.webp
-cwebp -crop 0 0 1122 1402 -resize 400 500 -q 80 -m 6 -metadata none "Izabela Westfal.png" -o public/images/izabela-westfal-400.webp
-```
+The three portraits are one set, rebuilt on 2026-12-09: each person is cut out from their supplied photo and placed on
+the same studio backdrop with the same framing, so they read as a single photoshoot. A new director's portrait should
+follow the same recipe to match:
+
+- **Cut-out.** Remove the background without touching the face or body. Only the soft edge band is un-mixed from the old
+  backdrop, so fine hair stays. Do not recolour, retouch or rotate the person.
+- **Framing.** 4:5. The distance between the pupils is 18.5% of the frame width, and the midpoint of the eyes sits 50%
+  across and 37% down. Nothing is resampled above its source resolution.
+- **Backdrop.** A warm stone radial gradient, `#e2dacd` at the centre to `#cbc1b2` at the edges. It is centred 50% across
+  and 40% down, and falls off over 62% of the width and 78% of the height, with about 1.4 levels of fine grain so the
+  soft gradient never bands.
+- **Output.** Opaque WebP at 400 x 500 and 720 x 900, no metadata, under 150 KB each.
+
+The cut-out and compositing were done with a one-off script (Apple's Vision subject mask plus a colour-line matte) that
+is not kept in the repository, and source photos are never committed. `docs/IMAGE-SOURCES.md` records where each portrait
+came from and what was done to it.
 
 ## Enquiry form (Formspree)
 
