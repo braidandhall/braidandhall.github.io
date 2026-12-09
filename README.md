@@ -61,21 +61,25 @@ photographs exist, the site uses original drawings, and every example on the Pro
    permissioned photograph of a Braid & Hall project.
 3. Add the new file name to `ALLOWED_RASTER` in `scripts/check-dist.mjs` (the build fails on any other photograph) and
    record its source and the homeowner's permission in `docs/IMAGE-SOURCES.md`.
-4. Never commit original/source files. `.gitignore` excludes `/Lex-Sobrinho.png`, `/Izabela Westfal.png` and `/source-assets/`.
+4. Never commit original/source files. `.gitignore` excludes `/Lex-Sobrinho.png`, `/Izabela Westfal.png`, `/Thiago Wondrak.png` and `/source-assets/`.
 
 ### Leadership portraits
 
-Only portraits approved for the website are published: Lex Sobrinho's and Izabela Westfal's. Every other card uses a
-decorative placeholder tile. `check-dist` fails the build if any other portrait is published or if a portrait derivative
-contains EXIF, XMP, ICC or embedded Content Credentials (C2PA) metadata. Both original supplied files carried a C2PA
-manifest, which is why the published derivatives are re-encoded from the cropped pixels only:
+Only portraits approved for the website are published: Lex Sobrinho's, Izabela Westfal's and Thiago Wondrak's. Every
+other card uses a decorative placeholder tile. `check-dist` fails the build if any other portrait is published or if a
+portrait derivative contains EXIF, XMP, ICC or embedded Content Credentials (C2PA) metadata. Lex's and Izabela's original
+supplied files carried a C2PA manifest, which is why the published derivatives are re-encoded from the cropped pixels only:
 
 ```bash
 cwebp -crop 293 0 864 1080 -resize 720 900 -q 80 -m 6 -metadata none Lex-Sobrinho.png -o public/images/lex-sobrinho-720.webp
 cwebp -crop 293 0 864 1080 -resize 400 500 -q 80 -m 6 -metadata none Lex-Sobrinho.png -o public/images/lex-sobrinho-400.webp
 cwebp -crop 0 0 1122 1402 -resize 720 900 -q 80 -m 6 -metadata none "Izabela Westfal.png" -o public/images/izabela-westfal-720.webp
 cwebp -crop 0 0 1122 1402 -resize 400 500 -q 80 -m 6 -metadata none "Izabela Westfal.png" -o public/images/izabela-westfal-400.webp
+cwebp -resize 720 900 -q 80 -m 6 -metadata none "Thiago Wondrak.png" -o public/images/thiago-wondrak-720.webp
+cwebp -resize 400 500 -q 80 -m 6 -metadata none "Thiago Wondrak.png" -o public/images/thiago-wondrak-400.webp
 ```
+
+Thiago's file (752 x 940) was already 4:5 and carried no metadata, so it is only resized.
 
 ## Enquiry form (Formspree)
 
