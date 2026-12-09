@@ -5,6 +5,8 @@ export const site = {
   brandLine: 'Home Renovations & Bespoke Detailing',
   coverage: 'Scotland',
   primaryCta: { label: 'Discuss your project', href: '/contact/' },
+  /** Existing clients' login. Lives on its own subdomain, outside this static site. */
+  portalLink: { label: 'Client portal login', href: 'https://portal.braidandhall.uk/' },
   lastUpdated: '29 November 2026',
 } as const;
 

@@ -77,7 +77,8 @@ const UNAPPROVED_CLAIMS = [
 ];
 // Design-stage wording: visualisations come with the agreed design service, not with every enquiry or before any commitment.
 const OVERCLAIMED_VISUALS = ['see it before you commit', 'before any commitment starts', 'every design in drawings', 'leading ai-assisted'];
-const ALLOWED_HOSTS = new Set(['braidandhall.uk', 'formspree.io', 'ico.org.uk', 'www.w3.org']);
+const ALLOWED_HOSTS = new Set(['braidandhall.uk', 'portal.braidandhall.uk', 'formspree.io', 'ico.org.uk', 'www.w3.org']);
+const PORTAL_URL = 'https://portal.braidandhall.uk/';
 const SECRET_PATTERNS = [
   /gh[pousr]_[A-Za-z0-9]{20,}/, /github_pat_[A-Za-z0-9_]{20,}/, /AKIA[0-9A-Z]{16}/,
   /-----BEGIN [A-Z ]*PRIVATE KEY-----/, /xox[baprs]-[A-Za-z0-9-]{10,}/,
@@ -344,7 +345,10 @@ for (const file of htmlFiles) {
   // Main navigation labels must match pages that exist.
   const mainNav = doc.querySelector('nav[aria-label="Main"]');
   if (!mainNav) fail(where, 'main navigation missing');
-  else if (!mainNav.querySelector(`a[href="/contact/"].btn--primary`)) fail(where, 'primary CTA missing from the masthead');
+  else {
+    if (!mainNav.querySelector(`a[href="/contact/"].btn--primary`)) fail(where, 'primary CTA missing from the masthead');
+    if (!mainNav.querySelector(`a[href="${PORTAL_URL}"]`)) fail(where, `client portal login (${PORTAL_URL}) missing from the masthead`);
+  }
   const ctas = doc.querySelectorAll('a.btn--primary').filter((a) => /discuss|send|home/i.test(a.text));
   for (const a of ctas) if (/discuss/i.test(a.text) && a.text.trim() !== CTA) fail(where, `CTA wording is "${a.text.trim()}", expected "${CTA}"`);
   if (!is404 && !doc.querySelector('footer a[href="/privacy/"]')) fail(where, 'footer does not link to the privacy policy');
