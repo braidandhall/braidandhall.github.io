@@ -10,7 +10,7 @@
  *  - canonical URLs, titles, descriptions, headings, landmarks, skip link, image dimensions and alt text
  *  - internal links and in-page anchors resolve; no mixed content; no third-party hosts
  *  - brand spelling, the exact brand line, all six leadership names and titles
- *  - Lex's, Izabela's and Thiago's portraits are the only portraits, and the published derivatives carry no metadata
+ *  - Lex's and Izabela's portraits are the only portraits, and the published derivatives carry no metadata
  *  - no credentials, private source assets or confidential working material in the output
  *  - the enquiry form is either a valid Formspree endpoint or an honest unavailable state
  *  - the only video is the approved illustrative walkthrough, self-hosted, with controls, no autoplay and a text description
@@ -95,7 +95,7 @@ else {
 for (const n of names) {
   if (/(^|\/)sitemap[^/]*\.xml$/i.test(n)) fail(n, 'no sitemap may ship until indexing is approved');
   if (/\.(png|jpe?g|heic|psd|tiff?|env|md|map)$/i.test(n)) fail(n, 'unexpected source/private file type in the deploy output');
-  if (/(lex-sobrinho|izabela[ _-]?westfal|thiago[ _-]?wondrak)\.png/i.test(n)) fail(n, 'private source portrait must not be published');
+  if (/(lex-sobrinho|izabela[ _-]?westfal)\.png/i.test(n)) fail(n, 'private source portrait must not be published');
 }
 for (const need of ['fonts/baskervville-latin-400-normal.woff2', 'fonts/inter-latin-wght-normal.woff2', 'fonts/LICENSE-Baskervville-OFL.txt', 'fonts/LICENSE-Inter-OFL.txt', 'favicon.svg']) {
   if (!names.has(need)) fail('dist', `${need} is missing`);
@@ -114,8 +114,6 @@ const ALLOWED_RASTER = new Set([
   'images/lex-sobrinho-720.webp',
   'images/izabela-westfal-400.webp',
   'images/izabela-westfal-720.webp',
-  'images/thiago-wondrak-400.webp',
-  'images/thiago-wondrak-720.webp',
 ]);
 for (const n of names) {
   if (/\.(webp|avif|jpe?g|gif|png)$/i.test(n) && !ALLOWED_RASTER.has(n)) {
@@ -141,7 +139,7 @@ for (const n of ALLOWED_VIDEO) {
 }
 
 // Portrait derivatives: valid WebP, no EXIF / XMP / ICC chunks, no embedded Content Credentials.
-const portraits = files.filter((f) => /images\/(lex-sobrinho|izabela-westfal|thiago-wondrak)-\d+\.webp$/.test(rel(f)));
+const portraits = files.filter((f) => /images\/(lex-sobrinho|izabela-westfal)-\d+\.webp$/.test(rel(f)));
 if (!portraits.length) fail('images', 'portrait derivatives are missing');
 for (const f of portraits) {
   const buf = readFileSync(f);
@@ -399,8 +397,8 @@ for (const file of htmlFiles) {
     if (JSON.stringify(order) !== JSON.stringify(LEADERS.map((l) => l[0]))) fail(where, `leadership order is ${order.join(', ')}; expected ${LEADERS.map((l) => l[0]).join(', ')}`);
     if (cards.length !== LEADERS.length) fail(where, `expected ${LEADERS.length} leadership cards, found ${cards.length}`);
     const real = cards.filter((c) => c.querySelector('img'));
-    if (real.length > 3) fail(where, `only Lex's, Izabela's and Thiago's approved portraits may be published; found ${real.length}`);
-    for (const c of real) if (!/lex-sobrinho|izabela-westfal|thiago-wondrak/.test(c.querySelector('img').getAttribute('src'))) fail(where, 'a portrait other than the approved ones is published');
+    if (real.length > 2) fail(where, `only Lex's and Izabela's approved portraits may be published; found ${real.length}`);
+    for (const c of real) if (!/lex-sobrinho|izabela-westfal/.test(c.querySelector('img').getAttribute('src'))) fail(where, 'a portrait other than the approved ones is published');
     for (const c of cards.filter((c) => !c.querySelector('img'))) {
       const tile = c.querySelector('.portrait--placeholder');
       if (!tile || tile.getAttribute('aria-hidden') !== 'true') fail(where, 'placeholder tile missing or not decorative for assistive technology');
