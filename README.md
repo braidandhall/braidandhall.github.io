@@ -61,26 +61,34 @@ photographs exist, the site uses original drawings, and every example on the Pro
    permissioned photograph of a Braid & Hall project.
 3. Add the new file name to `ALLOWED_RASTER` in `scripts/check-dist.mjs` (the build fails on any other photograph) and
    record its source and the homeowner's permission in `docs/IMAGE-SOURCES.md`.
-4. Never commit original/source files. `.gitignore` excludes `/Lex-Sobrinho.png`, `/Izabela Westfal.png`, `/Thiago Wondrak.png` and `/source-assets/`.
+4. Never commit original/source files. `.gitignore` excludes `/Lex-Sobrinho.png`, `/Izabela Westfal.png`, `/Thiago Wondrak.png`, `/Marcin Weglicki.png`, `/Zoltan Szalai.png`, `/Peter Szalai.png` and `/source-assets/`.
 
 ### Leadership portraits
 
-Only portraits approved for the website are published: Lex Sobrinho's, Izabela Westfal's and Thiago Wondrak's. Every
-other card uses a decorative placeholder tile. `check-dist` fails the build if any other portrait is published or if a
+Only portraits approved for the website are published: all six directors' (Lex Sobrinho, Izabela Westfal, Thiago
+Wondrak, Peter Szalai, Zoltan Szalai and Marcin Weglicki). A card without one falls back to a decorative placeholder
+tile. `check-dist` fails the build if any other portrait is published or if a
 portrait derivative contains EXIF, XMP, ICC or embedded Content Credentials (C2PA) metadata, so the published files are
 re-encoded from pixels only (`cwebp -q 82 -m 6 -metadata none`).
 
-The three portraits are one set, rebuilt on 2026-12-09: each person is cut out from their supplied photo and placed on
-the same studio backdrop with the same framing, so they read as a single photoshoot. A new director's portrait should
-follow the same recipe to match:
+The portraits are one set: each person is cut out from their supplied photo and placed on the same studio backdrop with
+the same 4:5 frame and eye line, so they read as a single photoshoot. Lex, Izabela and Thiago were rebuilt on
+2026-12-09; Peter, Zoltan and Marcin were added on 2026-12-10 from transparent cut-outs (see the framing note below). A
+new director's portrait should follow the same recipe to match:
 
 - **Cut-out.** Remove the background without touching the face or body. Only the soft edge band is un-mixed from the old
   backdrop, so fine hair stays. Do not recolour, retouch or rotate the person.
 - **Framing.** 4:5. The distance between the pupils is 18.5% of the frame width, and the midpoint of the eyes sits 50%
-  across and 37% down. Nothing is resampled above its source resolution.
+  across and 37% down. Nothing is resampled above its source resolution. Where a supplied photo is cropped so tightly
+  that this frame would run past its edge (shoulders that stop at the source's side or bottom edge would show a hard cut
+  or a gap), frame the largest window that stays inside the source instead, and keep the eye line at 37%. Peter, Zoltan
+  and Marcin were framed this way, all at the same head size (pupil distance about 22% of the frame width), so their
+  heads read about 19% larger than Lex's, Izabela's and Thiago's. Horizontal centring is allowed to drift by a percent or
+  so for the same reason.
 - **Backdrop.** A warm stone radial gradient, `#e2dacd` at the centre to `#cbc1b2` at the edges. It is centred 50% across
-  and 40% down, and falls off over 62% of the width and 78% of the height, with about 1.4 levels of fine grain so the
-  soft gradient never bands.
+  and 40% down, and falls off over 62% of the width and 78% of the height (a smoothstep-like curve, measured from the
+  published portraits, which the three new ones match to within about half a grey level), with about 1.4 levels of fine
+  monochrome grain so the soft gradient never bands.
 - **Output.** Opaque WebP at 400 x 500 and 720 x 900, no metadata, under 150 KB each.
 
 The cut-out and compositing were done with a one-off script (Apple's Vision subject mask plus a colour-line matte) that

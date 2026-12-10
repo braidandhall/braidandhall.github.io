@@ -2,11 +2,11 @@
  * Leadership Team - single source for the homepage preview and the About page.
  *
  * Portraits: only portraits that the person (or Lex on their behalf) has approved for the website may be
- * published. Currently that is Lex Sobrinho, Izabela Westfal and Thiago Wondrak. Every other card uses the decorative
- * placeholder tile (initials only). The three portraits are one set: cut out, framed alike and placed on the same
- * studio backdrop (recipe in README.md, "Leadership portraits"). To add a portrait: follow that recipe at 4:5, re-encode
- * to WebP with ALL metadata stripped, add it to public/images/, add it to ALLOWED_RASTER in scripts/check-dist.mjs and
- * record it in docs/IMAGE-SOURCES.md.
+ * published. All six directors now have one. A card without a portrait falls back to the decorative placeholder tile
+ * (initials only). The portraits are one set: cut out, framed alike and placed on the same studio backdrop (recipe in
+ * README.md, "Leadership portraits"). To add or replace a portrait: follow that recipe at 4:5, re-encode to WebP with
+ * ALL metadata stripped, add it to public/images/, add it to ALLOWED_RASTER in scripts/check-dist.mjs and record it in
+ * docs/IMAGE-SOURCES.md.
  */
 export interface Person {
   name: string;
@@ -69,6 +69,13 @@ export const leadership: Person[] = [
     title: 'Creative Director',
     remit: 'Shapes the project concept, materials, finishes and visual presentation.',
     initials: 'PS',
+    portrait: {
+      src: '/images/peter-szalai-400.webp',
+      srcset: '/images/peter-szalai-400.webp 400w, /images/peter-szalai-720.webp 720w',
+      width: 400,
+      height: 500,
+      alt: 'Portrait of Peter Szalai',
+    },
   },
   {
     name: 'Zoltan Szalai',
@@ -76,11 +83,25 @@ export const leadership: Person[] = [
     remit:
       'Focuses on site delivery, workmanship and handover. Named site responsibility is assigned on each job.',
     initials: 'ZS',
+    portrait: {
+      src: '/images/zoltan-szalai-400.webp',
+      srcset: '/images/zoltan-szalai-400.webp 400w, /images/zoltan-szalai-720.webp 720w',
+      width: 400,
+      height: 500,
+      alt: 'Portrait of Zoltan Szalai',
+    },
   },
   {
     name: 'Marcin Weglicki',
     title: 'Director of Growth & Partnerships',
     remit: 'Develops referral relationships and partnerships.',
     initials: 'MW',
+    portrait: {
+      src: '/images/marcin-weglicki-400.webp',
+      srcset: '/images/marcin-weglicki-400.webp 400w, /images/marcin-weglicki-720.webp 720w',
+      width: 400,
+      height: 500,
+      alt: 'Portrait of Marcin Weglicki',
+    },
   },
 ];
