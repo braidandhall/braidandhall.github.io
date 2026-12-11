@@ -1370,6 +1370,57 @@ main:focus {
   overflow: hidden;
 }
 
+/* ---- Privacy notice (long-form text with tables) ---- */
+.policy section > * + * {
+  margin-top: 1em;
+}
+.policy section > h2 {
+  font-size: 1.6rem;
+}
+.policy section > h3 {
+  font-size: 1.25rem;
+  margin-top: 2rem;
+}
+.policy section > h2 + *,
+.policy section > h3 + * {
+  margin-top: 0.75rem;
+}
+.policy .table-scroll {
+  max-width: 62rem;
+  overflow-x: auto;
+}
+.policy table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+/* Three columns are too tight on a phone, so the table keeps a readable width and scrolls sideways. */
+.policy table.cols-3 {
+  min-width: 36rem;
+}
+.policy th,
+.policy td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.65rem 1rem 0.65rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.policy thead th {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.policy tbody th {
+  font-weight: 600;
+}
+.policy code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+
 /* ---- Subnav (About page) ---- */
 .page-links {
   display: flex;

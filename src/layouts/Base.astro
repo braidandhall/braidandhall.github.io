@@ -26,11 +26,14 @@ const currentPath = path ?? Astro.url.pathname;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <!--
-      Indexing is OFF for every page until Lex explicitly authorises it.
-      This tag is emitted by the shared layout, so no page can opt out.
-      scripts/check-dist.mjs fails the build if any built HTML file lacks it.
-    -->
+    {
+      /*
+       * Indexing is OFF for every page until Lex explicitly authorises it.
+       * This tag is emitted by the shared layout, so no page can opt out.
+       * scripts/check-dist.mjs fails the build if any built HTML file lacks it.
+       * (An Astro comment, so it stays in the source and is not sent to browsers.)
+       */
+    }
     <meta name="robots" content="noindex" />
     {canonical && <link rel="canonical" href={canonical} />}
     <meta name="referrer" content="strict-origin-when-cross-origin" />
