@@ -7,10 +7,11 @@ export const site = {
   primaryCta: { label: 'Discuss your project', href: '/contact/' },
   /** Existing clients' login. Lives on its own subdomain, outside this static site. */
   portalLink: { label: 'Client portal login', href: 'https://portal.braidandhall.uk/' },
-  lastUpdated: '29 November 2026',
+  /** Privacy notice "Last updated" date. Set it to the day the notice goes live. */
+  lastUpdated: '11 December 2026',
 } as const;
 
-/** Registered office. Shown in the footer and the privacy policy. */
+/** Office address. Shown in the footer. */
 export const office = {
   oneLine: '48 West George Street, 2nd Floor, Glasgow, G2 1BP, Scotland',
   lines: ['48 West George Street', '2nd Floor', 'Glasgow', 'G2 1BP', 'Scotland'],
@@ -18,7 +19,9 @@ export const office = {
 
 /**
  * Company registration number. Set this string once it is known; until then a visible
- * placeholder is shown in the footer and the privacy policy, and the build warns.
+ * placeholder is shown in the footer, and the build warns. The privacy notice has its own
+ * placeholders ([Company number], [Registered address], [ICO registration number]) in
+ * src/pages/privacy.astro, which are filled in by hand.
  */
 export const companyNumber: string | null = null;
 export const companyNumberText = companyNumber ?? '[to be added]';

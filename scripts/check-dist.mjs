@@ -419,10 +419,16 @@ for (const file of htmlFiles) {
   }
   if (route === '/privacy/') {
     if (/To be confirmed|Draft pending/i.test(visible)) fail(where, 'privacy page still contains draft or "to be confirmed" markers');
-    if (!visible.includes(OFFICE)) fail(where, 'privacy page must show the office address');
-    if (!/Company registration number:/.test(visible)) fail(where, 'privacy page must show the company registration number line');
     if (!doc.querySelector('a[href="/contact/?subject=privacy"]')) fail(where, 'privacy page must direct privacy requests to the webform');
-    if (/\[to be added\]/i.test(visible)) warn(where, 'company registration number is still a placeholder ("[to be added]")');
+    if (!doc.querySelector('a[href="mailto:privacy@braidandhall.uk"]')) fail(where, 'privacy page must link to privacy@braidandhall.uk');
+    if (/\b(Ltd|Limited)\b/.test(visible)) fail(where, 'the business is "Braid & Hall" only, never "Ltd" or "Limited" (the company is not registered yet)');
+    if (html.includes('<!--')) fail(where, 'privacy page source must not contain HTML comments');
+    for (const t of doc.querySelectorAll('table')) if (!t.querySelector('thead th')) fail(where, 'a table in the privacy notice has no header cells');
+    // The notice carries three bracketed placeholders until Lex supplies the values. They stay exactly as written
+    // (square brackets included) and are never filled from the office address or the footer's "[to be added]" text.
+    for (const p of ['[Company number]', '[Registered address]', '[ICO registration number]']) {
+      if (visible.includes(p)) warn(where, `privacy notice still shows the placeholder ${p} (Lex to supply)`);
+    }
   }
   if (route === '/about/' && !doc.querySelector('#leadership-team')) fail(where, '#leadership-team anchor missing');
   if (route === '/services/') {

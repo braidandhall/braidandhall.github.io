@@ -41,8 +41,9 @@ is set and `check-dist` fails the build if `localhost` ever appears in the outpu
 | Page layout and wording specific to one page | `src/pages/*.astro` |
 | Colours, type, spacing | `src/styles/global.css` (design tokens at the top) |
 | The walkthrough video on Projects | `public/video/illustrative-interior-walkthrough.mp4`, embedded in `src/pages/projects.astro`. Made by `video-source/` (see its README). |
-| Office address and company registration number (footer and privacy) | `src/data/site.ts` (`office`, `companyNumber`) |
-| Privacy policy text | `src/pages/privacy.astro` |
+| Office address and company registration number (footer) | `src/data/site.ts` (`office`, `companyNumber`) |
+| Privacy notice text. Its three bracketed placeholders (`[Company number]`, `[Registered address]`, `[ICO registration number]`) are filled in by hand in this file; the build warns while they remain. | `src/pages/privacy.astro` |
+| Privacy notice "Last updated" date (set it to the day a change goes live) | `src/data/site.ts` (`lastUpdated`) |
 | Hero image | `hero` constant at the top of `src/pages/index.astro` |
 
 Images live in `public/images/` and the one video in `public/video/`. Record the source and permission of every image in

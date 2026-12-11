@@ -1,121 +1,908 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, office, companyNumberText } from '../data/site';
+import { site } from '../data/site';
 ---
 
 <Base
-  title="Privacy"
+  title="Privacy notice"
   path="/privacy/"
-  description="How Braid & Hall uses the details you send through the website enquiry form, where they go and how to exercise your rights."
+  description="How Braid & Hall uses personal information when you contact us, use our website or client portal, and when we work on your home."
 >
   <div class="wrap page-head">
-    <p class="eyebrow">Privacy</p>
-    <h1>How we use your details.</h1>
-    <p class="lead">
-      This explains what happens to the information you send us through this website, and the choices you have.
-      Last updated {site.lastUpdated}.
-    </p>
+    <h1>Privacy notice</h1>
+    <p class="lead"><strong>Last updated: {site.lastUpdated}</strong></p>
   </div>
 
   <section class="section section--ruled" style="padding-top:clamp(2.5rem,5vw,4rem)">
     <div class="wrap">
-      <div class="prose stack" style="--stack:2.25rem">
-        <section aria-labelledby="who">
-          <h2 id="who" style="font-size:1.6rem;margin-bottom:.75rem">Who we are</h2>
+      <div class="prose policy stack" style="--stack:2.25rem">
+        <div>
           <p>
-            This website is run by Braid &amp; Hall, a residential construction firm serving {site.coverage}. We
-            decide how and why the details you send us are used.
+            This notice explains how Braid &amp; Hall uses personal information when you contact us, use our website
+            (braidandhall.uk) or our client portal (portal.braidandhall.uk), and when we work on your home. Our client
+            portal is still being tested and isn't used for clients yet.
           </p>
-          <address style="font-style:normal;margin-top:1rem">
-            <strong>Braid &amp; Hall</strong><br />
-            {office.oneLine}<br />
-            Company registration number: {companyNumberText}
-          </address>
-        </section>
-
-        <section aria-labelledby="what">
-          <h2 id="what" style="font-size:1.6rem;margin-bottom:.75rem">What we collect</h2>
-          <p>When you send a message through the form, we receive:</p>
-          <ul class="tick-list" style="margin-top:.75rem">
+          <p>
+            In short: we aim to collect only what we need to run your project. We don't use tracking, analytics or
+            advertising cookies, and we don't use your details for marketing, advertising or profiling.
+          </p>
+        </div>
+        <section>
+          <h2 id="who-we-are">Who we are</h2>
+          <p>
+            Braid &amp; Hall is registered in Scotland under company number [Company number]. Our registered address
+            is [Registered address]. We're registered with the Information Commissioner's Office (ICO) under number
+            [ICO registration number]. We decide how your information is used, which makes us the "controller".
+          </p>
+          <p>
+            To ask about your information or use your rights:
+          </p>
+          <ul class="tick-list">
             <li>
-              the subject you choose, your name, your email address and your message;
+              email <a href="mailto:privacy@braidandhall.uk">privacy@braidandhall.uk</a>;
             </li>
             <li>
-              for a project enquiry, the project postcode or area and project type, plus anything optional you
-              choose to add: a phone number, design stage, budget range or preferred timing.
+              use the <a href="/contact/?subject=privacy">enquiry form</a> on our website and choose "Privacy
+              request"; or
+            </li>
+            <li>
+              write to us at the address above.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 id="what-we-collect">What we collect</h2>
+          <h3 id="on-our-website">On our website</h3>
+          <p>
+            When you send us an enquiry, we receive what you type into the form: the subject, your name, email address
+            and message. For a project enquiry we also ask for the project's postcode or area and the type of project,
+            and you can choose to add a phone number, design stage, budget range and timing.
+          </p>
+          <p>
+            When you visit the website, GitHub, which hosts it, processes technical details such as your IP address to
+            deliver pages and keep its service secure. The form goes straight from your browser to Formspree, so
+            Formspree also receives your IP address and browser details.
+          </p>
+          <p>
+            Please don't send your full home address, bank details or anything sensitive through the form. We'll ask
+            for what we need later.
+          </p>
+          <h3 id="when-we-quote-for-and-carry-out-your-project">When we quote for and carry out your project</h3>
+          <p>
+            To quote for and do the work, we need your home's address and usually a phone number. We keep these in our
+            email and in our business documents, such as quotes and contracts, which we hold in Google Workspace. The
+            portal doesn't hold them, apart from the billing address on each invoice.
+          </p>
+          <h3 id="in-the-client-portal">In the client portal</h3>
+          <p>
+            The portal is by invitation only. It's for our clients, the people they ask us to add (for example a
+            partner or someone else in the household), the professionals working on the project, and our own team.
+          </p>
+          <div class="table-scroll" role="region" aria-labelledby="in-the-client-portal" tabindex="0">
+            <table class="cols-2">
+              <thead>
+                <tr>
+                  <th scope="col">What</th>
+                  <th scope="col">Examples</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    Your account
+                  </th>
+                  <td>
+                    Your name, email address, your role on the project, and whether you can approve work or pay
+                    invoices.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Signing in
+                  </th>
+                  <td>
+                    Your email address and password, held by Amazon Cognito, our sign-in service. Your password passes
+                    through our server to Amazon Cognito, which checks it. We never store it ourselves.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    What you do in the portal
+                  </th>
+                  <td>
+                    Approvals and decisions (with your name, the time and any comment you add), confirming you've
+                    received a handover pack, messages you send and which ones you've read, and when your signed-in
+                    sessions started and were last used.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Your project
+                  </th>
+                  <td>
+                    The project's name and reference, progress reports, inspections (for example before work is
+                    covered up), snag lists (including where each snag is), the programme, allowances, handover packs,
+                    and the documents, drawings and photos our team or the professionals add. Photos show your home,
+                    and may include the location the camera recorded. Our team also keeps notes about the project,
+                    which only our team can see.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Invoices and payments
+                  </th>
+                  <td>
+                    The name, email address and billing address of the person who pays, kept on each invoice as they
+                    were when it was issued, and whether it has been paid. We also record any refund, credit note,
+                    dispute, or payment made to us outside Stripe, with who recorded it and why. You enter card or
+                    bank details on Stripe's page, never in the portal.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Emails
+                  </th>
+                  <td>
+                    A record of each email the portal sends you (the address, when, and whether it arrived), your
+                    email choices, and any address that bounced or reported our email as spam, so we stop sending to
+                    it. The invitations and codes that Amazon Cognito sends for us aren't recorded in the portal.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Security
+                  </th>
+                  <td>
+                    Your IP address: when you sign in or reset your password (for Amazon's security checks, which also
+                    note the rough location it points to), and when you add, open or download a file (with the file's
+                    name when you open or download it). Our server logs of requests to the portal may also record it.
+                    We also keep a record of who did what in the portal and when.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Apart from the billing address on invoices, the portal has no field for your home address or phone number.
+            Project names appear in emails and on invoices sent through Stripe, so we try to name projects without
+            your address. If your project's name includes it, tell us and we'll change it for future emails and
+            invoices. Please leave your address out of messages unless it's needed.
+          </p>
+          <p>
+            If you work for Braid &amp; Hall, the portal shows clients your name and any contact details you give as
+            their aftercare contact, and records what you do. When you make a change through our AWS accounts, we also
+            record your AWS sign-in name and IP address in our audit and security logs.
+          </p>
+          <h3 id="where-it-comes-from">Where it comes from</h3>
+          <p>
+            Most of it comes from you. The rest comes from the client who asked us to add you, from our team and the
+            professionals working on your project, from Stripe (whether an invoice has been paid, and any refund or
+            dispute), and from Amazon (sign-in security checks, and notices that an email bounced).
+          </p>
+          <h3 id="do-you-have-to-give-us-your-information">Do you have to give us your information?</h3>
+          <p>
+            No, but there are some details we can't work without. To reply to an enquiry we need your name, email
+            address and message, and for a project enquiry the postcode or area and the type of project. To use the
+            portal you need an account in your name with your email address, because you sign in with it. The person
+            who pays must give their name, email address and billing address so we can issue invoices, which the law
+            requires us to keep. Without these, we can't reply to you, give you access to the portal or invoice you.
+          </p>
+        </section>
+
+        <section>
+          <h2 id="why-we-use-it-and-our-lawful-basis">Why we use it, and our lawful basis</h2>
+          <p>
+            The law requires a lawful basis for each use. These are ours.
+          </p>
+          <div class="table-scroll" role="region" aria-labelledby="why-we-use-it-and-our-lawful-basis" tabindex="0">
+            <table class="cols-2">
+              <thead>
+                <tr>
+                  <th scope="col">What we do</th>
+                  <th scope="col">Lawful basis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    Reply to your website enquiry and discuss a possible project
+                  </th>
+                  <td>
+                    Steps you've asked us to take before a contract, and our legitimate interest in answering
+                    enquiries
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Deliver our website and keep it secure
+                  </th>
+                  <td>
+                    Legitimate interests: running a website that works and isn't abused
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Quote for and carry out your project, including giving the people working on it what they need,
+                    and run the portal: your account, sign-in, approvals, messages, documents, reports, inspections
+                    and handover
+                  </th>
+                  <td>
+                    Contract
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Send essential emails, such as a request for your approval or your invitation to the portal
+                  </th>
+                  <td>
+                    Contract
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Issue invoices, take payment, and deal with refunds, credit notes and disputes
+                  </th>
+                  <td>
+                    Contract
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Keep invoices and accounting records
+                  </th>
+                  <td>
+                    Legal obligation (tax law)
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Send project update emails, such as a new progress report, or a handover pack that's ready
+                  </th>
+                  <td>
+                    Legitimate interests: keeping you informed about your own project. You can turn these off.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Keep a record of the emails the portal sends, and stop emailing addresses that bounced or reported
+                    our email as spam
+                  </th>
+                  <td>
+                    Legitimate interests: knowing what we told you and when, and not sending email that can't be
+                    delivered or isn't wanted
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Keep the portal secure and recoverable: sign-in checks, security logs, backups, malware scanning
+                    of files, and preventing fraud
+                  </th>
+                  <td>
+                    Legitimate interests: protecting you, your project and our systems
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Keep a record of who approved what and when
+                  </th>
+                  <td>
+                    Legitimate interests: a reliable record of what was agreed, in case of a question or dispute
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Keep project records after the work is finished
+                  </th>
+                  <td>
+                    Legitimate interests: answering questions about the work, and dealing with any claim about it
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Get advice from our accountant, insurer or solicitor
+                  </th>
+                  <td>
+                    Legitimate interests: running our business properly and protecting our legal position
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Deal with privacy requests
+                  </th>
+                  <td>
+                    Legal obligation
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            If you use the portal but aren't the person we have the contract with, for example someone else in the
+            household or a professional on the project, we rely on our legitimate interest in running the project with
+            the people our client has involved. For our own team, we rely on our legitimate interests in running the
+            portal, keeping it secure and having a reliable record of who did what.
+          </p>
+          <p>
+            We don't rely on your consent for anything at the moment. If we ever ask for it, you can withdraw it at
+            any time.
+          </p>
+        </section>
+
+        <section>
+          <h2 id="who-can-see-it">Who can see it</h2>
+          <p>
+            <strong>Inside the portal.</strong> People on your project see your name next to things you do, such as an
+            approval or a message. Apart from you, only our administrators and the Braid &amp; Hall staff who lead any
+            of our projects can see your email address. Each person sees only what their role allows.
+          </p>
+          <p>
+            <strong>People working on your project.</strong> We give the tradespeople and other professionals working
+            on your project what they need to do the work, such as your name, your home's address and, where needed,
+            your phone number.
+          </p>
+          <p>
+            <strong>Our service providers.</strong> Amazon Web Services, Formspree and Google act only on our
+            instructions, for the purposes below. Stripe and GitHub also use some information for their own purposes,
+            such as preventing fraud, meeting financial regulations and keeping their services secure, and their own
+            privacy notices cover that. Our professional advisers receive only what they need to advise or insure us.
+          </p>
+          <div class="table-scroll" role="region" aria-labelledby="who-can-see-it" tabindex="0">
+            <table class="cols-3">
+              <thead>
+                <tr>
+                  <th scope="col">Provider</th>
+                  <th scope="col">What for</th>
+                  <th scope="col">What they get</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    Amazon Web Services (AWS)
+                  </th>
+                  <td>
+                    Hosting the portal: database, file storage, malware scanning, sign-in (Amazon Cognito), sending
+                    email (Amazon SES), logs, and delivering pages to your browser (Amazon CloudFront)
+                  </td>
+                  <td>
+                    Everything held in the portal
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Stripe
+                  </th>
+                  <td>
+                    Invoices and payments
+                  </td>
+                  <td>
+                    The payer's name and email address, the project's name, each invoice's number, milestone, lines,
+                    tax and amounts, reference numbers that link them to the portal, and any card or bank details you
+                    enter on Stripe's page
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Formspree
+                  </th>
+                  <td>
+                    Our website's enquiry form
+                  </td>
+                  <td>
+                    What you send in the form, and technical details such as your IP address
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Google (reCAPTCHA)
+                  </th>
+                  <td>
+                    Checking for spam when the enquiry form is sent with JavaScript switched off, on Formspree's page
+                  </td>
+                  <td>
+                    Technical details such as your IP address and browser details
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    GitHub
+                  </th>
+                  <td>
+                    Hosting our website
+                  </td>
+                  <td>
+                    Technical details such as your IP address when a page loads
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Google (Google Workspace)
+                  </th>
+                  <td>
+                    Our email, and our business documents such as quotes and contracts
+                  </td>
+                  <td>
+                    Enquiries, emails you send us or we send you, and the details in our documents, such as your
+                    address and phone number
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Our professional advisers, such as an accountant, insurer or solicitor, where we need them
+                  </th>
+                  <td>
+                    Keeping our accounts, insuring our business, and legal advice or claims
+                  </td>
+                  <td>
+                    Only what they need, such as invoices, or a project's records if there's a claim
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            We may also share information when the law requires it, for example with HMRC, the police, a court or a
+            regulator, or when we need to for a legal claim or dispute about the work.
+          </p>
+          <p>
+            When you choose to pay an invoice, you go to Stripe's own page, and Stripe's privacy notice also applies
+            to what you enter there. If Stripe emails you a receipt when you pay, it comes from Stripe.
+          </p>
+        </section>
+
+        <section>
+          <h2 id="where-its-processed">Where it's processed</h2>
+          <p>
+            The portal's information is stored and processed in the UK, in Amazon's London region.
+          </p>
+          <p>
+            Some processing happens outside the UK:
+          </p>
+          <ul class="tick-list">
+            <li>
+              Amazon delivers the portal through its network, which may route you through locations in Europe, North
+              America (including Mexico) or Israel, for example if you use the portal from abroad.
+            </li>
+            <li>
+              Amazon Cognito sends invitation and password-reset emails through Amazon's own email service, which may
+              be outside the UK.
+            </li>
+            <li>
+              Stripe, Formspree, GitHub and Google may process information outside the UK, including in the United
+              States.
             </li>
           </ul>
           <p>
-            Please do not include sensitive personal information, bank details or your full home address. We will ask
-            for what we need later.
+            Where information goes to a country the UK recognises as protecting personal data adequately, such as
+            those in the European Economic Area, Canada or Israel, we rely on that. Elsewhere, including the United
+            States and Mexico, these safeguards apply:
+          </p>
+          <ul class="tick-list">
+            <li>
+              <strong>Amazon Web Services:</strong> our contract with Amazon uses the EU standard contractual clauses
+              with the UK Addendum issued by the ICO.
+            </li>
+            <li>
+              <strong>Stripe and Google:</strong> both are certified under the UK Extension to the EU-US Data Privacy
+              Framework, and their terms rely on it, with standard contractual clauses as a fallback.
+            </li>
+            <li>
+              <strong>GitHub:</strong> it's certified under the UK Extension to the EU-US Data Privacy Framework, and
+              relies on it for information from the UK.
+            </li>
+            <li>
+              <strong>Formspree:</strong> it isn't certified under the Data Privacy Framework, so we rely on
+              UK-approved contract terms with Formspree: the EU standard contractual clauses with the UK Addendum, or
+              the UK International Data Transfer Agreement.
+            </li>
+          </ul>
+          <p>
+            You can ask us for details or a copy of these safeguards, using the contact details under "Who we are".
           </p>
         </section>
 
-        <section aria-labelledby="why">
-          <h2 id="why" style="font-size:1.6rem;margin-bottom:.75rem">Why we use it, and our lawful basis</h2>
+        <section>
+          <h2 id="how-long-we-keep-it">How long we keep it</h2>
           <p>
-            We use your details to read and respond to your message, to discuss your project with you and to arrange
-            a first conversation. We do not use them for marketing lists, advertising or profiling.
+            We keep information only for as long as we need it, as set out below.
+          </p>
+          <div class="table-scroll" role="region" aria-labelledby="how-long-we-keep-it" tabindex="0">
+            <table class="cols-2">
+              <thead>
+                <tr>
+                  <th scope="col">Information</th>
+                  <th scope="col">How long</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    Enquiries that don't become a project, in Formspree and in our email
+                  </th>
+                  <td>
+                    12 months after our last reply, then deleted from both
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Quotes that don't go ahead, with the address and phone number you gave us for them
+                  </th>
+                  <td>
+                    12 months after our last contact about the quote, then deleted
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Enquiries that become a project
+                  </th>
+                  <td>
+                    Kept with the project's records
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Quotes, contracts and emails about your project, including your address and phone number
+                  </th>
+                  <td>
+                    15 years after the project is completed
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Your portal account (name, email address, role and invitations)
+                  </th>
+                  <td>
+                    While your account is open: while you have access to a project and, for a client, for as long as
+                    we keep the project's files, so you can still see your handover pack, unless you ask us to close
+                    it sooner. When your account closes, we end your signed-in sessions at once. Your name, email
+                    address and role stay with the project's records for as long as we keep them, so they still show
+                    who did what.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Your sign-in at Amazon Cognito: your email address and password
+                  </th>
+                  <td>
+                    While your portal account is open. We delete it when your account closes.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Project records: approvals and decisions, messages, reports, inspections, snag lists, documents
+                    and photos, handover packs, and our team's notes
+                  </th>
+                  <td>
+                    15 years after the project is completed, so we can answer questions about the work and deal with
+                    any claim about it
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    The record of who did what in the portal, including each sign-in and sign-out
+                  </th>
+                  <td>
+                    As long as the information it's about: for example, the record of an approval is kept as long as
+                    the approval, and a record of signing in as long as your account's details
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Invoices and payment records, including the payer's name, email address and billing address, any
+                    refund, credit note or dispute, and our records of them at Stripe
+                  </th>
+                  <td>
+                    6 years after the end of the financial year they belong to
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    When each signed-in session started and was last used
+                  </th>
+                  <td>
+                    About 30 days after the session ends: we delete them the next time anyone signs in after that
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Records of each email the portal sends you
+                  </th>
+                  <td>
+                    We remove the address 18 months after the email was sent. The rest of the record, saying who it
+                    was for, when it was sent and whether it arrived, is kept as long as the project's records.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Addresses that bounced or reported our email as spam, including an old address of yours if we've
+                    corrected it
+                  </th>
+                  <td>
+                    While your portal account is open. Amazon's email service also keeps its own list of these
+                    addresses for us, and we remove yours from it at the same time.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Your email choices
+                  </th>
+                  <td>
+                    While your portal account is open
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Amazon's delivery notices about our emails
+                  </th>
+                  <td>
+                    Up to about a week
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Amazon Cognito's sign-in security checks
+                  </th>
+                  <td>
+                    Up to 2 years, Amazon's period for its sign-in service, or less if your sign-in is deleted sooner.
+                    We use them only to keep sign-in secure.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Portal and server logs, which may include IP addresses
+                  </th>
+                  <td>
+                    1 year
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Logs of files being viewed or added, including IP addresses and file names
+                  </th>
+                  <td>
+                    400 days, then deleted within a further 30 days (up to about 14 months)
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Security logs of our AWS accounts
+                  </th>
+                  <td>
+                    400 days, then deleted within a further 30 days (up to about 14 months)
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Backups of the portal database
+                  </th>
+                  <td>
+                    35 days, so anything deleted stays in backups for up to 35 days
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Technical logs of visits to our website
+                  </th>
+                  <td>
+                    Kept by GitHub under its own privacy statement
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Payment information Stripe keeps for its own purposes
+                  </th>
+                  <td>
+                    Kept by Stripe under its own privacy notice
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2 id="emails-from-the-portal">Emails from the portal</h2>
+          <p>
+            <strong>Essential emails</strong> are needed to run your project and the portal, so you can't turn them
+            off while you have access. They include your invitation and password-reset codes (sent by Amazon Cognito
+            for us), and requests for your approval.
           </p>
           <p>
-            Our lawful basis is that you have asked us to take steps towards a project before any contract is made,
-            and that we have a legitimate interest in responding to enquiries and running our business. For privacy
-            requests and general questions, our legitimate interest is in dealing with your message properly.
+            <strong>Project updates</strong> are optional: for example, an email when a new progress report is
+            published, or when a handover pack is ready. They're on unless you turn them off. To turn them off, sign
+            in and go to <strong>Email preferences</strong>, or ask us and we'll do it within one month.
+          </p>
+          <p>
+            Our emails say just enough to send you to the portal: your name, your project's name and reference, what's
+            waiting for you, such as a revision or report number and its dates, and, in some emails such as a handover
+            email, the type of work, for example "Managed Build". They never include prices, comments, what a report
+            says or attachments: the details stay behind sign-in. Our emails have no tracking pixels or tracked links,
+            and we don't record whether you open them or click anything. We don't send marketing emails.
           </p>
         </section>
 
-        <section aria-labelledby="where">
-          <h2 id="where" style="font-size:1.6rem;margin-bottom:.75rem">Where your details go</h2>
+        <section>
+          <h2 id="cookies">Cookies</h2>
           <p>
-            The form is provided by Formspree, a third-party form service. When you send the form, your details go to
-            Formspree, which stores the submission and emails it to Braid &amp; Hall. Formspree acts as a service
-            provider for us. If you send the form with JavaScript switched off, your browser will show a confirmation
-            page hosted by Formspree, which has its own privacy policy.
+            <strong>Our website</strong> sets no cookies of its own, and uses no analytics or advertising. If you send
+            the enquiry form with JavaScript switched off, your browser shows a confirmation page on Formspree's
+            website, which has its own privacy policy and may set its own cookies. That page may also show a Google
+            reCAPTCHA check, which can set Google's cookies.
           </p>
           <p>
-            Formspree&rsquo;s servers may be outside the UK, for example in the United States. Where details are
-            transferred outside the UK, we rely on the safeguards that UK data protection law requires. You can ask us
-            for more information using the contact route below.
+            <strong>The portal</strong> uses only these cookies. They're strictly necessary to sign you in, so we
+            don't ask for consent. Scripts on the page can't read them, and they're only ever sent to the portal over
+            a secure connection.
+          </p>
+          <div class="table-scroll" role="region" aria-labelledby="cookies" tabindex="0">
+            <table class="cols-3">
+              <thead>
+                <tr>
+                  <th scope="col">Cookie</th>
+                  <th scope="col">What it does</th>
+                  <th scope="col">How long</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    <code>__Host-bnh-session</code>
+                  </th>
+                  <td>
+                    Keeps you signed in
+                  </td>
+                  <td>
+                    Up to 12 hours. It ends after 2 hours without use, and when you sign out.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <code>__Host-bnh-challenge</code>
+                  </th>
+                  <td>
+                    Links the "choose a password" step to your browser
+                  </td>
+                  <td>
+                    3 minutes
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <code>__Host-bnh-signin</code>
+                  </th>
+                  <td>
+                    Used only by an older way of signing in, which we're removing
+                  </td>
+                  <td>
+                    10 minutes
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The portal doesn't use your browser's other storage, has no analytics, and loads no scripts or fonts from
+            anyone else.
           </p>
           <p>
-            This website is hosted on GitHub Pages. Like most web hosts, GitHub may process technical information
-            such as your IP address when a page is loaded.
+            Two other sites can set their own cookies: Stripe's, when you pay an invoice or open Stripe's PDF of it,
+            and Amazon's sign-in service (amazoncognito.com), which your browser visits briefly when you sign out.
           </p>
         </section>
 
-        <section aria-labelledby="cookies">
-          <h2 id="cookies" style="font-size:1.6rem;margin-bottom:.75rem">Cookies and tracking</h2>
+        <section>
+          <h2 id="your-rights">Your rights</h2>
           <p>
-            This website does not use analytics, advertising pixels or tracking cookies, and does not set cookies of
-            its own. Fonts are served from this website, not from a third party.
+            You have the right to:
+          </p>
+          <ul class="tick-list">
+            <li>
+              get a copy of your information;
+            </li>
+            <li>
+              have it corrected if it's wrong;
+            </li>
+            <li>
+              have it deleted;
+            </li>
+            <li>
+              have its use restricted;
+            </li>
+            <li>
+              receive the information you gave us in a common electronic format, or have it sent to someone else;
+            </li>
+            <li>
+              withdraw consent, if we ever rely on it.
+            </li>
+          </ul>
+          <p>
+            <strong>Your right to object.</strong> Where we rely on legitimate interests (see "Why we use it"), you
+            can object at any time, on grounds relating to your situation. We'll then stop, unless we have compelling
+            legitimate grounds that override your interests, rights and freedoms, or we need the information for a
+            legal claim. You can turn project update emails off yourself under <strong>Email preferences</strong> in
+            the portal, or ask us to.
+          </p>
+          <p>
+            To use any of these rights, contact us as described under "Who we are". It's free. We'll reply within one
+            month. If a request is complex, or you make several, we may take up to two more months, and we'll tell you
+            why within the first month. We may need to check who you are first.
+          </p>
+          <p>
+            Some rights have limits. Records of what was agreed, approved and paid, such as approvals, messages,
+            invoices and the record of who did what, aren't changed once made: if something in them is wrong, we'll
+            add a correction, or for an invoice, issue a credit note. We may need to keep them, even if you ask us to
+            delete them, to meet the law or for a legal claim, and we must keep invoices for as long as tax law
+            requires. If we can't do what you ask, we'll explain why.
+          </p>
+          <p>
+            <strong>Changing your email address.</strong> Your email address is also how you sign in, so if it's wrong
+            or changes, contact us. We'll confirm the new address with you using contact details we already have, such
+            as by phone, and never by email alone. Then we correct it and reset your sign-in: your old sign-in is
+            deleted, and we send you a new invitation at the new address so you can choose a new password. We keep a
+            record that the address was corrected, but that record doesn't include either address. Your old address
+            stays in records made before the change, for the periods under "How long we keep it": the emails,
+            invitations and invoices we sent to it, our correspondence with you, our list of addresses that bounced if
+            it's on it, and Stripe's record of you if we've invoiced you.
           </p>
         </section>
 
-        <section aria-labelledby="keep">
-          <h2 id="keep" style="font-size:1.6rem;margin-bottom:.75rem">How long we keep it</h2>
+        <section>
+          <h2 id="complaints">Complaints</h2>
           <p>
-            We keep your details only for as long as we need them to deal with your message. If an enquiry does not
-            lead to a project, we delete it once it is no longer needed to respond to you. If it does lead to a
-            project, we keep the relevant records for as long as our contract with you and the law require.
+            If you're unhappy with how we've used your information, please tell us first so we can try to put it
+            right. You can complain to us using the contact details under "Who we are". We'll acknowledge your
+            complaint within 30 days and tell you the outcome without undue delay. You can also complain to the
+            Information Commissioner's Office at
+            <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a> or on 0303 123 1113.
           </p>
         </section>
 
-        <section aria-labelledby="rights">
-          <h2 id="rights" style="font-size:1.6rem;margin-bottom:.75rem">Your rights</h2>
+        <section>
+          <h2 id="automated-decisions">Automated decisions</h2>
           <p>
-            Under UK data protection law you can ask us for a copy of your information, ask us to correct or erase
-            it, ask us to restrict how we use it, and object to our use of it. You can also complain to the
-            Information Commissioner&rsquo;s Office at
-            <a href="https://ico.org.uk/">ico.org.uk</a>.
+            We don't make decisions about you by automated means. Amazon Cognito checks sign-ins automatically for
+            security: it refuses passwords known to have leaked elsewhere, and notes unusual sign-in attempts. It
+            doesn't make any other decision about you.
           </p>
         </section>
 
-        <section aria-labelledby="contact-privacy">
-          <h2 id="contact-privacy" style="font-size:1.6rem;margin-bottom:.75rem">Contacting us about your data</h2>
+        <section>
+          <h2 id="children">Children</h2>
           <p>
-            To make a privacy request or ask a question about your data, use the
-            <a href="/contact/?subject=privacy">enquiry form</a> and choose &ldquo;Privacy request&rdquo; as the
-            subject. You can also write to us at our office address above.
+            Our website and portal are for adults. We don't set out to collect information about children, but photos
+            and messages about your home may sometimes show or mention people who live there, including children. If
+            you're worried about something, tell us.
+          </p>
+        </section>
+
+        <section>
+          <h2 id="keeping-it-safe">Keeping it safe</h2>
+          <ul class="tick-list">
+            <li>
+              Information is encrypted between your browser and the portal, and when it's stored.
+            </li>
+            <li>
+              The portal is by invitation only, and our server checks what each person may see or do on every request.
+            </li>
+            <li>
+              Your sign-in cookie can't be read by scripts, and sessions end after a period without use.
+            </li>
+            <li>
+              Every file added to the portal is checked for malware.
+            </li>
+            <li>
+              We keep a record of who did what in the portal and when.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 id="changes-to-this-notice">Changes to this notice</h2>
+          <p>
+            We'll update this notice when the way we use information changes, and change the date at the top. If we
+            make a significant change, we'll also email the people who use the portal. The previous version, dated 29
+            November 2026, covered our website only.
           </p>
         </section>
       </div>
