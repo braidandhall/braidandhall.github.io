@@ -424,10 +424,14 @@ for (const file of htmlFiles) {
     if (/\b(Ltd|Limited)\b/.test(visible)) fail(where, 'the business is "Braid & Hall" only, never "Ltd" or "Limited" (the company is not registered yet)');
     if (html.includes('<!--')) fail(where, 'privacy page source must not contain HTML comments');
     for (const t of doc.querySelectorAll('table')) if (!t.querySelector('thead th')) fail(where, 'a table in the privacy notice has no header cells');
-    // The notice carries three bracketed placeholders until Lex supplies the values. They stay exactly as written
-    // (square brackets included) and are never filled from the office address or the footer's "[to be added]" text.
+    // Until Lex supplies the real values, the notice shows either the three bracketed placeholders (exactly as
+    // written, square brackets included) or the staging dummies XXXX and YYYY. Neither is ever filled from the
+    // office address or the footer's "[to be added]" text. Both only warn here, so they are hard to miss before go-live.
     for (const p of ['[Company number]', '[Registered address]', '[ICO registration number]']) {
       if (visible.includes(p)) warn(where, `privacy notice still shows the placeholder ${p} (Lex to supply)`);
+    }
+    for (const dummy of ['XXXX', 'YYYY']) {
+      if (visible.includes(dummy)) warn(where, `privacy notice still shows the staging dummy value ${dummy}; replace it with the real value before this goes live`);
     }
   }
   if (route === '/about/' && !doc.querySelector('#leadership-team')) fail(where, '#leadership-team anchor missing');

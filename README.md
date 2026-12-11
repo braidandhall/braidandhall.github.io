@@ -42,7 +42,7 @@ is set and `check-dist` fails the build if `localhost` ever appears in the outpu
 | Colours, type, spacing | `src/styles/global.css` (design tokens at the top) |
 | The walkthrough video on Projects | `public/video/illustrative-interior-walkthrough.mp4`, embedded in `src/pages/projects.astro`. Made by `video-source/` (see its README). |
 | Office address and company registration number (footer) | `src/data/site.ts` (`office`, `companyNumber`) |
-| Privacy notice text. Its three bracketed placeholders (`[Company number]`, `[Registered address]`, `[ICO registration number]`) are filled in by hand in this file; the build warns while they remain. | `src/pages/privacy.astro` |
+| Privacy notice text. Its company number, registered address and ICO registration number (currently the staging dummies `XXXX` and `YYYY` under "Who we are") are filled in by hand in this file; the build warns while the dummies remain. | `src/pages/privacy.astro` |
 | Privacy notice "Last updated" date (set it to the day a change goes live) | `src/data/site.ts` (`lastUpdated`) |
 | Hero image | `hero` constant at the top of `src/pages/index.astro` |
 
