@@ -148,6 +148,8 @@ if (names.has(SITEMAP)) {
 const ALLOWED_RASTER = new Set([
   'images/hero-interior-cutaway.webp',
   'media/home-detailing-cutaway-1280.webp',
+  'images/home-detailing-cutaway-640.webp', // the hero still at half size, for phones (srcset)
+  'images/illustrative-interior-walkthrough-poster.webp', // the walkthrough video's own first frame
   'images/lex-sobrinho-400.webp',
   'images/lex-sobrinho-720.webp',
   'images/izabela-westfal-400.webp',
@@ -409,6 +411,10 @@ for (const file of htmlFiles) {
     if (!img.getAttribute('width') || !img.getAttribute('height')) fail(where, `<img src="${src}"> lacks width/height (layout stability)`);
     if (/^https?:/i.test(src)) fail(where, `<img> loads from a third party: ${src}`);
     if (!existsSync(join(dist, src.replace(/^\//, '')))) fail(where, `<img src="${src}"> not found in output`);
+    for (const cand of (img.getAttribute('srcset') ?? '').split(',').map((c) => c.trim().split(/\s+/)[0]).filter(Boolean)) {
+      if (/^https?:/i.test(cand)) fail(where, `<img srcset> loads from a third party: ${cand}`);
+      else if (!names.has(cand.replace(/^\//, ''))) fail(where, `<img srcset> candidate ${cand} not found in output`);
+    }
   }
   for (const img of doc.querySelectorAll('img[loading="lazy"]')) if (img.closest?.('.hero-media')) fail(where, 'hero image must not be lazy-loaded');
 
@@ -434,6 +440,11 @@ for (const file of htmlFiles) {
     } else {
       if (!v.hasAttribute('controls')) fail(where, '<video> has no visible controls');
       if (!(v.getAttribute('aria-describedby') ?? '').trim()) fail(where, '<video> needs a text description (aria-describedby)');
+      // The walkthrough is 8 MB: it must wait for the visitor to press play, and show its own first frame until then.
+      if (v.getAttribute('preload') !== 'none') fail(where, '<video> must use preload="none" so the file is fetched only when played');
+      const poster = v.getAttribute('poster');
+      if (!poster) fail(where, '<video> needs a poster image (preload="none" would otherwise show an empty box)');
+      else if (!names.has(poster.replace(/^\//, ''))) fail(where, `<video poster="${poster}"> not found in output`);
     }
     if (v.hasAttribute('autoplay')) fail(where, '<video> must not use the autoplay attribute');
     if (!v.getAttribute('width') || !v.getAttribute('height')) fail(where, '<video> lacks width/height (layout stability)');

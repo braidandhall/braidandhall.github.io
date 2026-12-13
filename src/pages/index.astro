@@ -17,6 +17,9 @@ import {
 
 const hero = {
   poster: '/media/home-detailing-cutaway-1280.webp',
+  // The same still at half size, for phones and small windows (about 11 KB instead of 63 KB). The picture is shown
+  // at 82% of the viewport width below 62rem and 45% above it, which is what `sizes` says.
+  posterSmall: '/images/home-detailing-cutaway-640.webp',
   video: '/media/home-detailing-cutaway-1280.mp4',
   size: 1280,
   alt: 'Architectural cutaway model of a kitchen extension, showing the junction where bronze glazing meets original stone.',
@@ -46,6 +49,8 @@ const hero = {
     <figure class="hero-media" data-hero-cutaway aria-label="Architectural cutaway. A line drawing becomes a finished kitchen extension, then the bronze trim opens to show the flashing where the glazing meets stone.">
       <img
         src={hero.poster}
+        srcset={`${hero.posterSmall} 640w, ${hero.poster} ${hero.size}w`}
+        sizes="(min-width: 62rem) 45vw, 82vw"
         width={hero.size}
         height={hero.size}
         alt={hero.alt}
@@ -281,6 +286,9 @@ const hero = {
 
     animation.addEventListener('error', showPoster);
     reducedMotion.addEventListener('change', syncPreference);
-    syncPreference();
+    // The still is already showing. Fetch the 2.4 MB animation only once the page has loaded, so it never competes with
+    // the still, the stylesheet or the fonts on a slow connection.
+    if (document.readyState === 'complete') syncPreference();
+    else window.addEventListener('load', syncPreference, { once: true });
   }
 </script>

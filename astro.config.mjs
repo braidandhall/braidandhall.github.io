@@ -5,7 +5,7 @@ export default defineConfig({
   site: 'https://braidandhall.uk',
   output: 'static',
   trailingSlash: 'always',
-  build: { format: 'directory' },
+  build: { format: 'directory', inlineStylesheets: 'always' },
   compressHTML: true,
   devToolbar: { enabled: false },
 });

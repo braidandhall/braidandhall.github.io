@@ -10,6 +10,9 @@ import { illustrativeBriefs, caseStudyFormat, creditNote, visualisation, bespoke
 // Self-hosted, no third-party player. Source and licence are recorded in docs/IMAGE-SOURCES.md.
 const walkthrough = {
   src: '/video/illustrative-interior-walkthrough.mp4',
+  // The video's own first frame (960 x 540), so nothing jumps when it starts. With preload="none" the 8 MB file is only
+  // fetched when someone presses play, instead of on every visit.
+  poster: '/images/illustrative-interior-walkthrough-poster.webp',
   width: 1920,
   height: 1080,
 };
@@ -149,7 +152,8 @@ const walkthrough = {
           <video
             controls
             playsinline
-            preload="metadata"
+            preload="none"
+            poster={walkthrough.poster}
             width={walkthrough.width}
             height={walkthrough.height}
             aria-describedby="walkthrough-desc"
