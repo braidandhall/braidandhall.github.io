@@ -12,6 +12,24 @@ export const site = {
 } as const;
 
 /**
+ * The five areas Lex named on 2026-12-13. They appear in exactly two places: the structured data (`areaServed`, built in
+ * src/lib/structured-data.ts) and one short visible line on About and Contact (`coverageLine`). Nothing else may name
+ * them: no hidden text, no keyword blocks, no meta keywords. `scripts/check-dist.mjs` enforces all of this against its own
+ * copy of the list, so changing the areas means changing both, deliberately.
+ */
+export const serviceAreas = [
+  { name: 'Edinburgh', type: 'City' },
+  { name: 'East Lothian', type: 'AdministrativeArea' },
+  { name: 'West Lothian', type: 'AdministrativeArea' },
+  { name: 'Glasgow', type: 'City' },
+  { name: 'Dundee', type: 'City' },
+] as const;
+
+/** Used for the structured data's business description. Keep it plain and factual. */
+export const businessDescription =
+  'Residential construction firm managing kitchen extensions, ground-floor structural remodelling and home renovations in Scotland, with optional Bespoke Home Detailing.';
+
+/**
  * The link-preview image and the touch icon, approved by Lex on 2026-12-13 from brand/social/. Both are copied into
  * public/ by `node brand/social/publish-to-site.mjs`; they are the only PNG files the build allows (see check-dist).
  */

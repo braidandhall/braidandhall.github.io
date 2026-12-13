@@ -68,6 +68,9 @@ const LEADERS = [
   ['Marcin Weglicki', 'Director of Growth & Partnerships'],
 ];
 const REQUIRED_ROUTES = ['/', '/services/', '/projects/', '/how-we-work/', '/about/', '/contact/', '/privacy/'];
+// Coverage (Lex, 2026-12-13): running copy says just "Scotland"; these five areas are named in exactly two places, the
+// structured data and one visible line on About and Contact. Kept here separately from src/data/site.ts on purpose.
+const AREAS = ['Edinburgh', 'East Lothian', 'West Lothian', 'Glasgow', 'Dundee'];
 // The only PNGs the build may publish (Lex approved both from brand/social/ on 2026-12-13): WhatsApp, LinkedIn and Facebook
 // do not reliably read SVG or WebP share images. Any other PNG or JPEG still fails. Value is the exact pixel size.
 const SHARE_PNGS = new Map([
@@ -77,6 +80,8 @@ const SHARE_PNGS = new Map([
 const SHARE_IMAGE = 'og-default-1200x630.png';
 const TOUCH_ICON = 'apple-touch-icon.png';
 const SITEMAP = 'sitemap.xml';
+// Structured data must never carry facts that are not real yet. Remove an entry only once the fact is real and published.
+const JSONLD_FORBIDDEN_KEYS = ['telephone', 'faxNumber', 'email', 'address', 'location', 'taxID', 'vatID', 'identifier', 'duns', 'leiCode', 'legalName', 'foundingDate', 'sameAs', 'aggregateRating', 'review', 'priceRange', 'award', 'hasCredential', 'memberOf'];
 
 // Material that must never be published until Lex approves it. Remove an entry only after approval.
 const CONFIDENTIAL = ['business plan', 'cost target', 'qualification range', 'provisional fee', 'shareholder', 'equity', 'lorem ipsum', 'todo', 'fixme'];
@@ -223,12 +228,78 @@ for (const f of files.filter((f) => /\.(html|css|js|svg|txt|json|xml)$/.test(f))
   for (const re of SECRET_PATTERNS) if (re.test(text)) fail(rel(f), `looks like a credential (${re})`);
   // Licence text files only mention URLs; they are never loaded, so only resource-bearing files are scanned.
   if (/\.(html|css|js|svg)$/.test(f)) {
-    for (const m of text.matchAll(/https?:\/\/([a-z0-9.-]+)/gi)) {
+    // The JSON-LD block names https://schema.org as its vocabulary. It is not loaded; the block is validated separately below.
+    const scanned = text.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+    for (const m of scanned.matchAll(/https?:\/\/([a-z0-9.-]+)/gi)) {
       const host = m[1].toLowerCase();
       if (!ALLOWED_HOSTS.has(host) && !host.endsWith('.braidandhall.uk')) fail(rel(f), `third-party or unexpected host referenced: ${host}`);
     }
   }
   if (/localhost|127\.0\.0\.1/.test(text)) fail(rel(f), 'references localhost (development mock leaked into the build?)');
+}
+
+/* ----------------------------------------------------------- structured data */
+const urlPaths = (u) => new URL(u).pathname;
+function walkJson(node, visit, key = '') {
+  visit(node, key);
+  if (Array.isArray(node)) node.forEach((n) => walkJson(n, visit, key));
+  else if (node && typeof node === 'object') for (const [k, v] of Object.entries(node)) walkJson(v, visit, k);
+}
+function checkJsonLd(where, route, raw, inHead) {
+  if (!inHead) fail(where, 'the JSON-LD block must sit in <head>');
+  let data;
+  try { data = JSON.parse(raw); } catch (e) { fail(where, `JSON-LD does not parse: ${e.message}`); return; }
+  if (data['@context'] !== 'https://schema.org') fail(where, 'JSON-LD @context must be https://schema.org');
+  const graph = data['@graph'];
+  if (!Array.isArray(graph)) { fail(where, 'JSON-LD needs an @graph array'); return; }
+  const ofType = (t) => graph.filter((n) => n['@type'] === t);
+
+  // Nothing unreal: no phone, address, company number and so on until they are real; no placeholder text in any value.
+  walkJson(data, (node, key) => {
+    if (JSONLD_FORBIDDEN_KEYS.includes(key)) fail(where, `JSON-LD must not carry "${key}" until it is real and approved`);
+    if (typeof node === 'string' && /\[to be added\]|XXXX|YYYY|\[Company number\]|\[Registered address\]|lorem/i.test(node)) fail(where, `JSON-LD value contains placeholder text: "${node}"`);
+    if (typeof node === 'string' && /^https?:\/\//i.test(node) && !(key === '@context' && node === 'https://schema.org')) {
+      let u;
+      try { u = new URL(node); } catch { fail(where, `JSON-LD has an invalid URL: ${node}`); return; }
+      if (u.origin !== ORIGIN) fail(where, `JSON-LD URL is not on ${ORIGIN}: ${node}`);
+      else if (['url', 'item'].includes(key) && !builtRoutes.includes(urlPaths(node))) fail(where, `JSON-LD ${key} ${node} is not a built page`);
+      else if (['logo', 'image'].includes(key) && !names.has(urlPaths(node).slice(1))) fail(where, `JSON-LD ${key} ${node} is not in the output`);
+    }
+  });
+
+  // The business.
+  const businesses = ofType('HomeAndConstructionBusiness');
+  if (businesses.length !== 1) fail(where, `expected one HomeAndConstructionBusiness in the JSON-LD, found ${businesses.length}`);
+  const b = businesses[0];
+  if (b) {
+    if (b.name !== BRAND) fail(where, `JSON-LD business name must be "${BRAND}"`);
+    if (b.url !== `${ORIGIN}/`) fail(where, `JSON-LD business url must be ${ORIGIN}/`);
+    for (const k of ['logo', 'image']) if (typeof b[k] !== 'string' || !b[k]) fail(where, `JSON-LD business has no ${k}`);
+    if (b.image !== `${ORIGIN}/${SHARE_IMAGE}`) fail(where, 'JSON-LD business image must be the share image');
+    if (b.logo !== `${ORIGIN}/${TOUCH_ICON}`) fail(where, 'JSON-LD business logo must be the touch icon (the approved logo mark)');
+    if (typeof b.description !== 'string' || b.description.length < 50 || b.description.length > 300) fail(where, 'JSON-LD business description is missing or not 50 to 300 characters');
+    const served = Array.isArray(b.areaServed) ? b.areaServed.map((a) => a?.name) : [];
+    if (JSON.stringify(served) !== JSON.stringify(AREAS)) fail(where, `JSON-LD areaServed must be exactly ${AREAS.join(', ')} in that order; found ${served.join(', ') || 'nothing'}`);
+    for (const a of b.areaServed ?? []) if (!['City', 'AdministrativeArea'].includes(a?.['@type'])) fail(where, `areaServed "${a?.name}" needs an @type of City or AdministrativeArea`);
+  }
+
+  // The website.
+  const sites = ofType('WebSite');
+  if (sites.length !== 1 || sites[0].name !== BRAND || sites[0].url !== `${ORIGIN}/`) fail(where, `JSON-LD needs one WebSite named "${BRAND}" at ${ORIGIN}/`);
+
+  // Breadcrumbs: inner pages only, Home then this page, ending on this page's own canonical URL.
+  const crumbs = ofType('BreadcrumbList');
+  if (route === '/') {
+    if (crumbs.length) fail(where, 'the home page must not have a BreadcrumbList');
+  } else if (crumbs.length !== 1) {
+    fail(where, `expected one BreadcrumbList, found ${crumbs.length}`);
+  } else {
+    const items = crumbs[0].itemListElement ?? [];
+    if (items.length !== 2 || items.some((it, i) => it['@type'] !== 'ListItem' || it.position !== i + 1 || !it.name)) fail(where, 'BreadcrumbList must be Home then this page, as ListItems numbered from 1, each with a name');
+    else if (items[0].item !== `${ORIGIN}/` || items[1].item !== ORIGIN + route) fail(where, `BreadcrumbList must run from ${ORIGIN}/ to ${ORIGIN + route}`);
+  }
+  const known = new Set(['HomeAndConstructionBusiness', 'WebSite', 'BreadcrumbList']);
+  for (const n of graph) if (!known.has(n['@type'])) fail(where, `unexpected JSON-LD type "${n['@type']}"`);
 }
 
 /* ------------------------------------------------------------- per-page checks */
@@ -278,6 +349,16 @@ for (const file of htmlFiles) {
   if ((metaContent('meta[property="og:image:alt"]') ?? '').trim().length < 20) fail(where, 'og:image:alt is missing or too short');
   if (metaContent('meta[name="twitter:card"]') !== 'summary_large_image') fail(where, 'twitter:card must be summary_large_image');
   if (head.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href') !== `/${TOUCH_ICON}`) fail(where, `apple-touch-icon link must point to /${TOUCH_ICON}`);
+
+  // --- structured data: one block on every page but the 404
+  const ldBlocks = doc.querySelectorAll('script[type="application/ld+json"]');
+  if (is404) {
+    if (ldBlocks.length) fail(where, 'the 404 page must not carry structured data');
+  } else if (ldBlocks.length !== 1) {
+    fail(where, `expected exactly one JSON-LD block, found ${ldBlocks.length}`);
+  } else {
+    checkJsonLd(where, route, ldBlocks[0].text, ldBlocks[0].parentNode?.tagName?.toLowerCase() === 'head');
+  }
 
   // --- landmarks, skip link, headings
   if (doc.querySelectorAll('main').length !== 1) fail(where, 'expected exactly one <main>');

@@ -45,6 +45,7 @@ for (const route of routes) {
     const head = html.slice(0, html.indexOf('</head>') + 7);
     record(`${route} returns 200`, final?.status === 200 && hops.length === 1, `${hops.map((h) => h.status).join(' > ')}`);
     record(`${route} has noindex in <head>`, /<meta name="robots" content="noindex">/.test(head));
+    record(`${route} has link-preview tags and one JSON-LD block`, head.includes('<meta property="og:image" content="https://braidandhall.uk/og-default-1200x630.png">') && head.includes('<meta name="twitter:card" content="summary_large_image">') && (head.match(/<script type="application\/ld\+json">/g) ?? []).length === 1);
     record(`${route} has no conflicting index directive`, !/<meta[^>]+name="(robots|googlebot)"[^>]+content="[^"]*\b(index|all)\b/i.test(head.replace(/noindex/gi, '')));
     const canonical = head.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
     record(`${route} canonical is on https://braidandhall.uk`, canonical === `https://braidandhall.uk${route}`, canonical ?? 'missing');
