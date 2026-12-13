@@ -11,6 +11,18 @@ export const site = {
   lastUpdated: '11 December 2026',
 } as const;
 
+/**
+ * The link-preview image and the touch icon, approved by Lex on 2026-12-13 from brand/social/. Both are copied into
+ * public/ by `node brand/social/publish-to-site.mjs`; they are the only PNG files the build allows (see check-dist).
+ */
+export const shareImage = {
+  path: '/og-default-1200x630.png',
+  width: 1200,
+  height: 630,
+  alt: 'Braid & Hall, Home Extensions & Renovations. Carefully Managed. An original line drawing of a stone house with a glazed extension.',
+} as const;
+export const touchIcon = { path: '/apple-touch-icon.png', size: 180 } as const;
+
 /** Office address. Shown in the footer. */
 export const office = {
   oneLine: '48 West George Street, 2nd Floor, Glasgow, G2 1BP, Scotland',

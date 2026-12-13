@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../data/site';
+import { site, shareImage, touchIcon } from '../data/site';
 
 interface Props {
   title: string;
@@ -17,6 +17,7 @@ const { title, description, path, fullTitle = false } = Astro.props;
 const pageTitle = fullTitle ? title : `${title} | ${site.name}`;
 const canonical = path ? new URL(path, site.origin).href : undefined;
 const currentPath = path ?? Astro.url.pathname;
+const shareImageUrl = new URL(shareImage.path, site.origin).href;
 ---
 
 <!doctype html>
@@ -44,7 +45,14 @@ const currentPath = path ?? Astro.url.pathname;
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={shareImageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String(shareImage.width)} />
+    <meta property="og:image:height" content={String(shareImage.height)} />
+    <meta property="og:image:alt" content={shareImage.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={touchIcon.path} />
     <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/baskervville-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>

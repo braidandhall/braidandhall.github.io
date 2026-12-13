@@ -68,6 +68,14 @@ const LEADERS = [
   ['Marcin Weglicki', 'Director of Growth & Partnerships'],
 ];
 const REQUIRED_ROUTES = ['/', '/services/', '/projects/', '/how-we-work/', '/about/', '/contact/', '/privacy/'];
+// The only PNGs the build may publish (Lex approved both from brand/social/ on 2026-12-13): WhatsApp, LinkedIn and Facebook
+// do not reliably read SVG or WebP share images. Any other PNG or JPEG still fails. Value is the exact pixel size.
+const SHARE_PNGS = new Map([
+  ['og-default-1200x630.png', [1200, 630]],
+  ['apple-touch-icon.png', [180, 180]],
+]);
+const SHARE_IMAGE = 'og-default-1200x630.png';
+const TOUCH_ICON = 'apple-touch-icon.png';
 
 // Material that must never be published until Lex approves it. Remove an entry only after approval.
 const CONFIDENTIAL = ['business plan', 'cost target', 'qualification range', 'provisional fee', 'shareholder', 'equity', 'lorem ipsum', 'todo', 'fixme'];
@@ -95,10 +103,10 @@ else {
 }
 for (const n of names) {
   if (/(^|\/)sitemap[^/]*\.xml$/i.test(n)) fail(n, 'no sitemap may ship until indexing is approved');
-  if (/\.(png|jpe?g|heic|psd|tiff?|env|md|map)$/i.test(n)) fail(n, 'unexpected source/private file type in the deploy output');
+  if (/\.(png|jpe?g|heic|psd|tiff?|env|md|map)$/i.test(n) && !SHARE_PNGS.has(n)) fail(n, 'unexpected source/private file type in the deploy output');
   if (/(lex-sobrinho|izabela[ _-]?westfal|thiago[ _-]?wondrak|marcin[ _-]?weglicki|zoltan[ _-]?szalai|peter[ _-]?szalai)\.png/i.test(n)) fail(n, 'private source portrait must not be published');
 }
-for (const need of ['fonts/baskervville-latin-400-normal.woff2', 'fonts/inter-latin-wght-normal.woff2', 'fonts/LICENSE-Baskervville-OFL.txt', 'fonts/LICENSE-Inter-OFL.txt', 'favicon.svg']) {
+for (const need of ['fonts/baskervville-latin-400-normal.woff2', 'fonts/inter-latin-wght-normal.woff2', 'fonts/LICENSE-Baskervville-OFL.txt', 'fonts/LICENSE-Inter-OFL.txt', 'favicon.svg', SHARE_IMAGE, TOUCH_ICON]) {
   if (!names.has(need)) fail('dist', `${need} is missing`);
 }
 for (const route of REQUIRED_ROUTES) {
@@ -125,9 +133,26 @@ const ALLOWED_RASTER = new Set([
   'images/marcin-weglicki-720.webp',
 ]);
 for (const n of names) {
-  if (/\.(webp|avif|jpe?g|gif|png)$/i.test(n) && !ALLOWED_RASTER.has(n)) {
+  if (/\.(webp|avif|jpe?g|gif|png)$/i.test(n) && !ALLOWED_RASTER.has(n) && !SHARE_PNGS.has(n)) {
     fail(n, 'raster image is not on the approved list (ALLOWED_RASTER in scripts/check-dist.mjs)');
   }
+}
+
+// The two share PNGs: real PNGs of the exact size the layout declares, carrying no metadata or Content Credentials.
+const PNG_OK_CHUNKS = new Set(['IHDR', 'PLTE', 'IDAT', 'IEND', 'pHYs', 'sRGB', 'gAMA', 'cHRM', 'tRNS']);
+for (const [n, [w, h]] of SHARE_PNGS) {
+  if (!names.has(n)) continue;
+  const buf = readFileSync(join(dist, n));
+  if (buf.length < 33 || buf.toString('latin1', 0, 8) !== '\x89PNG\r\n\x1a\n') { fail(n, 'not a valid PNG file'); continue; }
+  const dims = [buf.readUInt32BE(16), buf.readUInt32BE(20)];
+  if (dims[0] !== w || dims[1] !== h) fail(n, `is ${dims[0]} x ${dims[1]} px, expected ${w} x ${h}`);
+  const chunks = [];
+  for (let off = 8; off + 8 <= buf.length; off += 12 + buf.readUInt32BE(off)) chunks.push(buf.toString('ascii', off + 4, off + 8));
+  const extra = [...new Set(chunks.filter((c) => !PNG_OK_CHUNKS.has(c)))];
+  if (extra.length) fail(n, `contains metadata chunk(s): ${extra.join(', ')}`);
+  if (chunks.at(-1) !== 'IEND') fail(n, 'is truncated (no IEND chunk)');
+  if (/c2pa|jumb|caBX|Adobe|<x:xmpmeta/i.test(buf.toString('latin1'))) fail(n, 'contains embedded provenance/XMP metadata');
+  if (statSync(join(dist, n)).size > 150 * 1024) warn(n, `image is ${(statSync(join(dist, n)).size / 1024).toFixed(0)} KB (budget 150 KB)`);
 }
 
 // Video: only original computer-generated clips recorded in docs/IMAGE-SOURCES.md.
@@ -224,6 +249,15 @@ for (const file of htmlFiles) {
   if (is404) { if (canon) fail(where, '404 page must not declare a canonical URL'); }
   else if (canon !== ORIGIN + route) fail(where, `canonical is "${canon}", expected "${ORIGIN + route}"`);
   if (!head.querySelector('link[rel="icon"]')) fail(where, 'no favicon link');
+
+  // --- link previews and touch icon (every page, 404 included)
+  const metaContent = (sel) => head.querySelector(sel)?.getAttribute('content');
+  if (metaContent('meta[property="og:image"]') !== `${ORIGIN}/${SHARE_IMAGE}`) fail(where, `og:image must be ${ORIGIN}/${SHARE_IMAGE}`);
+  if (metaContent('meta[property="og:image:width"]') !== String(SHARE_PNGS.get(SHARE_IMAGE)[0]) || metaContent('meta[property="og:image:height"]') !== String(SHARE_PNGS.get(SHARE_IMAGE)[1])) fail(where, 'og:image:width and og:image:height must match the share image');
+  if (metaContent('meta[property="og:image:type"]') !== 'image/png') fail(where, 'og:image:type must be image/png');
+  if ((metaContent('meta[property="og:image:alt"]') ?? '').trim().length < 20) fail(where, 'og:image:alt is missing or too short');
+  if (metaContent('meta[name="twitter:card"]') !== 'summary_large_image') fail(where, 'twitter:card must be summary_large_image');
+  if (head.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href') !== `/${TOUCH_ICON}`) fail(where, `apple-touch-icon link must point to /${TOUCH_ICON}`);
 
   // --- landmarks, skip link, headings
   if (doc.querySelectorAll('main').length !== 1) fail(where, 'expected exactly one <main>');

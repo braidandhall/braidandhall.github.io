@@ -1,9 +1,14 @@
 # Braid & Hall: social media brand assets
 
-> **Proposal for Lex to approve.** There is no official Braid & Hall logo yet. The monogram, wordmark, stacked lockup and
-> every template in this folder are a design proposal built to sit with the website and its `favicon.svg`. Nothing here
-> has been published, uploaded or wired into the site. If Lex wants changes, edit the generator (see
+> **Approved by Lex on 2026-12-13.** Lex approved the logo (monogram, wordmark and stacked lockup) and the social images in
+> this folder for use now. Two files are on the website: the link-preview image and the touch icon (see
+> [Publishing to the site](#publishing-to-the-site)). Nothing else here has been wired into the site, and this folder
+> records no upload to any social platform. If Lex wants changes, edit the generator (see
 > [Regenerating](#regenerating-everything)) rather than the SVGs by hand.
+>
+> The header comment and `<desc>` text inside each SVG, and the wording on the two preview sheets, still say "proposal":
+> they were written before the approval and are rewritten the next time the set is regenerated. They do not change what
+> was approved.
 
 Platform sizes and safe zones were last checked on **2026-11-29**. Platforms change these now and then, so re-check
 before a big upload; the sizes live in one file, `lib/specs.mjs`.
@@ -21,13 +26,29 @@ before a big upload; the sizes live in one file, `lib/specs.mjs`.
 | `png/` | PNG exports of every SVG at 1x and 2x (3x for avatars and the YouTube thumbnail). Same folders as `svg/`. |
 | `contact-sheet.png`, `safe-zones.png` | The two preview sheets. |
 | `generate.mjs`, `lib/` | The generator. It makes everything above and the two tables below. |
+| `publish-to-site.mjs` | Copies the link-preview image into `public/` and draws the 180 px touch icon there. See [Publishing to the site](#publishing-to-the-site). |
 | `package.json`, `package-lock.json` | The generator's own dependencies. Separate from the site, so the site build never sees them. |
 | `manifest.json` | Machine-readable list of every file with its size and scale. |
 
 This folder is at the repository root and **not** under `public/` on purpose. `scripts/check-dist.mjs` fails the site
-build on any PNG or JPEG in the deploy output, and nothing here is meant to be served from braidandhall.uk.
+build on any PNG or JPEG in the deploy output. Only the two files named in
+[Publishing to the site](#publishing-to-the-site) are served from braidandhall.uk.
 
-## The proposal
+## Publishing to the site
+
+Lex approved two of these files for the website on 2026-12-13. `node brand/social/publish-to-site.mjs`, run from the
+repository root, puts them in `public/`:
+
+| Published as | Made from | Used for |
+| :-- | :-- | :-- |
+| `public/og-default-1200x630.png` | `png/og/og-default-1200x630.png`, copied unchanged | The link preview (`og:image`, `twitter:card` = `summary_large_image`) on every page, and the structured data's `image`. WhatsApp, LinkedIn and Facebook do not reliably read SVG or WebP share images, which is why this one is a PNG. |
+| `public/apple-touch-icon.png` | `svg/logo/logo-mark-pearl-on-ink-512x512.svg`, drawn at 180 x 180 | The iOS home-screen icon, and the structured data's `logo`. Pearl on ink so it matches `public/favicon.svg`. Full-bleed, because iOS rounds the corners itself and fills any transparency with black. |
+
+`scripts/check-dist.mjs` allows exactly these two PNGs and still fails the build on any other PNG or JPEG. It also checks
+their pixel size, that they carry no metadata, and that every page's tags point at them. The site header and favicon are
+unchanged. Re-run the script, and commit both files, after regenerating the set.
+
+## The design
 
 | Piece | Design | Why |
 | :-- | :-- | :-- |
@@ -123,7 +144,7 @@ are transparent.
 | Google Business Profile | Update post (4:3) | Image for a Business Profile update post. | 1200 x 900 | [google-post-1200x900.svg](svg/google/google-post-1200x900.svg) | [google-post-1200x900.png](png/google/google-post-1200x900.png) (1x)<br>[google-post-2400x1800@2x.png](png/google/google-post-2400x1800@2x.png) (2x) |
 | Houzz | Profile photo | Professional profile photo or logo. Treated as a circle crop to be safe. | 1000 x 1000 | [houzz-profile-1000x1000.svg](svg/houzz/houzz-profile-1000x1000.svg) | [houzz-profile-1000x1000.png](png/houzz/houzz-profile-1000x1000.png) (1x)<br>[houzz-profile-2000x2000@2x.png](png/houzz/houzz-profile-2000x2000@2x.png) (2x) |
 | Houzz | Profile cover photo | Large profile cover photo. | 1200 x 400 | [houzz-cover-1200x400.svg](svg/houzz/houzz-cover-1200x400.svg) | [houzz-cover-1200x400.png](png/houzz/houzz-cover-1200x400.png) (1x)<br>[houzz-cover-2400x800@2x.png](png/houzz/houzz-cover-2400x800@2x.png) (2x) |
-| Link preview (Open Graph) | Default link preview | Default Open Graph / Twitter card image (1.91:1) for braidandhall.uk. Not wired into the site yet, see README. | 1200 x 630 | [og-default-1200x630.svg](svg/og/og-default-1200x630.svg) | [og-default-1200x630.png](png/og/og-default-1200x630.png) (1x)<br>[og-default-2400x1260@2x.png](png/og/og-default-2400x1260@2x.png) (2x) |
+| Link preview (Open Graph) | Default link preview | Default Open Graph / Twitter card image (1.91:1) for braidandhall.uk. Used on the website: copied to public/ by publish-to-site.mjs. | 1200 x 630 | [og-default-1200x630.svg](svg/og/og-default-1200x630.svg) | [og-default-1200x630.png](png/og/og-default-1200x630.png) (1x)<br>[og-default-2400x1260@2x.png](png/og/og-default-2400x1260@2x.png) (2x) |
 <!-- files:end -->
 
 ## Safe zones
@@ -210,7 +231,7 @@ Identical output on every run: the same inputs produce the same files.
 
 ## Open items
 
-- Lex to approve (or change) the monogram, wordmark, stacked lockup, italic ampersand and line drawing. Until then these are proposals, not the brand.
+- Approved by Lex on 2026-12-13: the logo (monogram, wordmark, stacked lockup, italic ampersand) and the social images, including the line drawing.
 - The line drawing is illustrative. Swap in photographs of Braid & Hall's own completed work, with the homeowner's permission recorded in `docs/IMAGE-SOURCES.md`, when they exist.
-- The default link preview (`png/og/`) is not wired into the site, which has no `og:image` today. To use it, the site would need a WebP copy under `public/` and an `ALLOWED_RASTER` entry in `scripts/check-dist.mjs`, since the check rejects PNG and JPEG in the deploy output. Not done here.
+- The default link preview (`png/og/`) is on the site as a PNG, with the touch icon: see [Publishing to the site](#publishing-to-the-site). Nothing else from this folder is served.
 - No social handles, phone number or email address are on any asset, because none has been approved for publication.

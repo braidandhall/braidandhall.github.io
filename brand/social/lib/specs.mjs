@@ -178,7 +178,7 @@ export const PLATFORMS = [
     items: [
       {
         id: 'og-default', label: 'Default link preview', kind: 'post', w: 1200, h: 630, scales: [1, 2], light: true,
-        purpose: 'Default Open Graph / Twitter card image (1.91:1) for braidandhall.uk. Not wired into the site yet, see README.',
+        purpose: 'Default Open Graph / Twitter card image (1.91:1) for braidandhall.uk. Used on the website: copied to public/ by publish-to-site.mjs.',
         safe: R(90, 70, 1020, 490), source: 'reported',
         note: '1200 x 630. X trims about 15 px top and bottom, so nothing important sits in the outer 70 px.',
       },
