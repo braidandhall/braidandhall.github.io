@@ -45,6 +45,21 @@ export const companyNumberText = companyNumber ?? '[to be added]';
 export const hasApprovedCaseStudies = false;
 export const projectsLabel = hasApprovedCaseStudies ? 'Projects' : 'Project Examples';
 
+/**
+ * Every indexable page, in sitemap order, with the short name used in its breadcrumb. The sitemap
+ * (src/pages/sitemap.xml.ts) and the structured data both read this list, and the layout stops the build if a page
+ * passes a `path` that is not in it. The 404 page is deliberately absent: it never has a path.
+ */
+export const pages = [
+  { path: '/', name: 'Home' },
+  { path: '/services/', name: 'Services' },
+  { path: '/projects/', name: projectsLabel },
+  { path: '/how-we-work/', name: 'How We Work' },
+  { path: '/about/', name: 'About' },
+  { path: '/contact/', name: 'Contact' },
+  { path: '/privacy/', name: 'Privacy notice' },
+] as const;
+
 export interface NavItem {
   label: string;
   href: string;

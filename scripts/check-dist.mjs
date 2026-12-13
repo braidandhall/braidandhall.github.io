@@ -76,6 +76,7 @@ const SHARE_PNGS = new Map([
 ]);
 const SHARE_IMAGE = 'og-default-1200x630.png';
 const TOUCH_ICON = 'apple-touch-icon.png';
+const SITEMAP = 'sitemap.xml';
 
 // Material that must never be published until Lex approves it. Remove an entry only after approval.
 const CONFIDENTIAL = ['business plan', 'cost target', 'qualification range', 'provisional fee', 'shareholder', 'equity', 'lorem ipsum', 'todo', 'fixme'];
@@ -102,16 +103,35 @@ else {
   if (/^\s*sitemap:/im.test(robots)) fail('robots.txt', 'must not advertise a sitemap until indexing is approved');
 }
 for (const n of names) {
-  if (/(^|\/)sitemap[^/]*\.xml$/i.test(n)) fail(n, 'no sitemap may ship until indexing is approved');
+  if (/(^|\/)sitemap[^/]*\.xml$/i.test(n) && n !== SITEMAP) fail(n, `only ${SITEMAP} may ship; no other sitemap or sitemap index`);
   if (/\.(png|jpe?g|heic|psd|tiff?|env|md|map)$/i.test(n) && !SHARE_PNGS.has(n)) fail(n, 'unexpected source/private file type in the deploy output');
   if (/(lex-sobrinho|izabela[ _-]?westfal|thiago[ _-]?wondrak|marcin[ _-]?weglicki|zoltan[ _-]?szalai|peter[ _-]?szalai)\.png/i.test(n)) fail(n, 'private source portrait must not be published');
 }
-for (const need of ['fonts/baskervville-latin-400-normal.woff2', 'fonts/inter-latin-wght-normal.woff2', 'fonts/LICENSE-Baskervville-OFL.txt', 'fonts/LICENSE-Inter-OFL.txt', 'favicon.svg', SHARE_IMAGE, TOUCH_ICON]) {
+for (const need of ['fonts/baskervville-latin-400-normal.woff2', 'fonts/inter-latin-wght-normal.woff2', 'fonts/LICENSE-Baskervville-OFL.txt', 'fonts/LICENSE-Inter-OFL.txt', 'favicon.svg', SHARE_IMAGE, TOUCH_ICON, SITEMAP]) {
   if (!names.has(need)) fail('dist', `${need} is missing`);
 }
 for (const route of REQUIRED_ROUTES) {
   const f = route === '/' ? 'index.html' : `${route.slice(1)}index.html`;
   if (!names.has(f)) fail('dist', `route ${route} has no ${f}`);
+}
+
+// sitemap.xml lists every built page except 404, as absolute URLs with trailing slashes, and nothing else. It ships now but
+// is not advertised until indexing is approved (see the robots.txt rule above).
+const builtRoutes = htmlFiles.map(routeOf).filter(Boolean);
+if (names.has(SITEMAP)) {
+  const xml = readFileSync(join(dist, SITEMAP), 'utf8');
+  if (!xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')) fail(SITEMAP, 'must start with an XML declaration');
+  if (!/<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/.test(xml) || !/<\/urlset>\s*$/.test(xml)) fail(SITEMAP, 'must be a sitemaps.org <urlset> document');
+  const locs = [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
+  const urlCount = (xml.match(/<url>/g) ?? []).length;
+  if (urlCount !== locs.length || urlCount !== (xml.match(/<\/url>/g) ?? []).length) fail(SITEMAP, 'every <url> needs exactly one <loc>');
+  if (new Set(locs).size !== locs.length) fail(SITEMAP, 'lists a URL more than once');
+  for (const loc of locs) {
+    if (!loc.startsWith(`${ORIGIN}/`) || !loc.endsWith('/') || /[?#\s&<>]/.test(loc)) fail(SITEMAP, `"${loc}" must be an absolute ${ORIGIN}/ URL with a trailing slash and no query or fragment`);
+  }
+  const want = new Set(builtRoutes.map((r) => ORIGIN + r));
+  for (const w of want) if (!locs.includes(w)) fail(SITEMAP, `built page ${w} is missing from the sitemap (add it to \`pages\` in src/data/site.ts)`);
+  for (const l of locs) if (!want.has(l)) fail(SITEMAP, `lists ${l}, which is not a built page (the 404 page and anything not built must stay out)`);
 }
 
 // Publish approved raster artwork and portraits. Photographs of completed buildings require Braid & Hall's
