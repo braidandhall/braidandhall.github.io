@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
+import { coverageLine } from '../data/site';
 ---
 
 <Base
@@ -31,6 +32,7 @@ import EnquiryForm from '../components/EnquiryForm.astro';
         <p class="muted">
           You do not need to send drawings or your full address now. We will ask for those later.
         </p>
+        <p class="coverage-line">{coverageLine}</p>
         <p>
           Not sure what to expect? Read the <a href="/how-we-work/#faq">frequently asked questions</a>.
         </p>

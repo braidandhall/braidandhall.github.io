@@ -71,6 +71,8 @@ const REQUIRED_ROUTES = ['/', '/services/', '/projects/', '/how-we-work/', '/abo
 // Coverage (Lex, 2026-12-13): running copy says just "Scotland"; these five areas are named in exactly two places, the
 // structured data and one visible line on About and Contact. Kept here separately from src/data/site.ts on purpose.
 const AREAS = ['Edinburgh', 'East Lothian', 'West Lothian', 'Glasgow', 'Dundee'];
+const COVERAGE_LINE = 'We work across Edinburgh, East Lothian, West Lothian, Glasgow and Dundee.';
+const AREA_PAGES = ['/about/', '/contact/'];
 // The only PNGs the build may publish (Lex approved both from brand/social/ on 2026-12-13): WhatsApp, LinkedIn and Facebook
 // do not reliably read SVG or WebP share images. Any other PNG or JPEG still fails. Value is the exact pixel size.
 const SHARE_PNGS = new Map([
@@ -80,6 +82,8 @@ const SHARE_PNGS = new Map([
 const SHARE_IMAGE = 'og-default-1200x630.png';
 const TOUCH_ICON = 'apple-touch-icon.png';
 const SITEMAP = 'sitemap.xml';
+const MAX_TITLE = 65; // about 60 is the aim; this is the hard stop
+const MAX_DESCRIPTION = 160; // about 155 is the aim
 // Structured data must never carry facts that are not real yet. Remove an entry only once the fact is real and published.
 const JSONLD_FORBIDDEN_KEYS = ['telephone', 'faxNumber', 'email', 'address', 'location', 'taxID', 'vatID', 'identifier', 'duns', 'leiCode', 'legalName', 'foundingDate', 'sameAs', 'aggregateRating', 'review', 'priceRange', 'award', 'hasCredential', 'memberOf'];
 
@@ -304,6 +308,8 @@ function checkJsonLd(where, route, raw, inHead) {
 
 /* ------------------------------------------------------------- per-page checks */
 const pages = new Map(); // route -> { root, ids }
+const titlesSeen = new Map(); // title -> files, so no two pages share one
+const descriptionsSeen = new Map();
 for (const file of htmlFiles) {
   const where = rel(file);
   const html = readFileSync(file, 'utf8');
@@ -333,9 +339,13 @@ for (const file of htmlFiles) {
   const title = doc.querySelector('title')?.text.trim();
   if (!title) fail(where, 'missing <title>');
   else if (!title.includes(BRAND) && !is404) fail(where, `title does not mention ${BRAND}`);
+  else if (title.length > MAX_TITLE) fail(where, `title is ${title.length} characters (aim for about 60, never over ${MAX_TITLE}): "${title}"`);
   const desc = head.querySelector('meta[name="description"]')?.getAttribute('content');
   if (!desc || desc.length < 50) fail(where, 'meta description missing or too short');
-  else if (desc.length > 200) warn(where, `meta description is ${desc.length} characters`);
+  else if (desc.length > MAX_DESCRIPTION) fail(where, `meta description is ${desc.length} characters (aim for about 155, never over ${MAX_DESCRIPTION})`);
+  if (title) (titlesSeen.get(title) ?? titlesSeen.set(title, []).get(title)).push(where);
+  if (desc) (descriptionsSeen.get(desc) ?? descriptionsSeen.set(desc, []).get(desc)).push(where);
+  if (head.querySelector('meta[name="keywords"]')) fail(where, 'meta keywords is ignored by search engines and reads as stuffing; remove it');
   const canon = head.querySelector('link[rel="canonical"]')?.getAttribute('href');
   if (is404) { if (canon) fail(where, '404 page must not declare a canonical URL'); }
   else if (canon !== ORIGIN + route) fail(where, `canonical is "${canon}", expected "${ORIGIN + route}"`);
@@ -497,8 +507,33 @@ for (const file of htmlFiles) {
   if (!footerText.includes(OFFICE)) fail(where, `footer does not show the office address "${OFFICE}"`);
   if (!/Company registration number/.test(footerText)) fail(where, 'footer does not show the company registration number line');
   if (/\[to be added\]/i.test(footerText) && where === 'index.html') warn(where, 'company registration number is still a placeholder ("[to be added]") in the footer');
-  if (/Edinburgh|Lothian/i.test(visible)) fail(where, 'stale Edinburgh/Lothians coverage wording; coverage is just "Scotland"');
-  if (/\ball of Scotland\b|\bacross (?:all of )?Scotland\b|\bthroughout Scotland\b|\bnationwide\b/i.test(visible)) fail(where, 'coverage wording must stay just "Scotland" (no "all of", "across", "throughout" or "nationwide") until Lex approves region-level wording');
+  // Coverage: "Scotland" in running copy, never "all of", "across", "throughout" or "nationwide" Scotland. The five areas Lex named
+  // (2026-12-13) appear in the JSON-LD and in one plain visible line on About and Contact, and nowhere else: not in titles,
+  // descriptions, alt text, attributes, hidden elements or a keywords meta.
+  if (/\ball of Scotland\b|\bacross (?:all of )?Scotland\b|\bthroughout Scotland\b|\bnationwide\b/i.test(visible)) fail(where, 'coverage wording must stay "Scotland" plus the five named areas (no "all of", "across", "throughout" or "nationwide" Scotland)');
+  const coverageLines = doc.querySelectorAll('.coverage-line');
+  if (!AREA_PAGES.includes(route)) {
+    if (coverageLines.length) fail(where, 'the coverage line belongs only on About and Contact');
+  } else if (coverageLines.length !== 1) {
+    fail(where, `expected exactly one visible coverage line, found ${coverageLines.length}`);
+  } else {
+    const line = coverageLines[0];
+    if (line.text.replace(/\s+/g, ' ').trim() !== COVERAGE_LINE) fail(where, `the coverage line must read exactly "${COVERAGE_LINE}"`);
+    for (let n = line; n && n.tagName; n = n.parentNode) {
+      const style = (n.getAttribute?.('style') ?? '').replace(/\s+/g, '').toLowerCase();
+      if (n.hasAttribute?.('hidden') || n.getAttribute?.('aria-hidden') === 'true' || n.classList?.contains('visually-hidden') ||
+          /display:none|visibility:hidden|opacity:0|font-size:0|left:-|top:-|text-indent:-|clip/.test(style)) {
+        fail(where, 'the coverage line must be plainly visible: no hidden, aria-hidden, visually-hidden or off-screen styling');
+        break;
+      }
+    }
+  }
+  {
+    const rest = parse(html);
+    rest.querySelectorAll('script[type="application/ld+json"], .coverage-line').forEach((n) => n.remove());
+    const named = [...new Set(rest.toString().match(/Edinburgh|Lothian|Dundee/gi) ?? [])];
+    if (named.length) fail(where, `the named areas (${named.join(', ')}) appear outside the coverage line and the structured data; no hidden text, keyword blocks or extra mentions`);
+  }
   if (/socket outlets|extra sockets|double socket|supply and fit four/i.test(visible)) fail(where, 'stale Change 01 scope wording (supply and fit of socket outlets); Change 01 is first-fix wiring for four additional socket points only');
 
   // --- per-route content
@@ -691,6 +726,10 @@ for (const file of htmlFiles) {
   } else if (form) {
     fail(where, 'enquiry form found outside /contact/');
   }
+}
+
+for (const [what, seen] of [['title', titlesSeen], ['meta description', descriptionsSeen]]) {
+  for (const [text, where] of seen) if (where.length > 1) fail(where.join(' and '), `share the same ${what}: "${text.slice(0, 70)}"`);
 }
 
 /* --------------------------------------------------------------------- report */

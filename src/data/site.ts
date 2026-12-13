@@ -25,6 +25,9 @@ export const serviceAreas = [
   { name: 'Dundee', type: 'City' },
 ] as const;
 
+const areaNames = serviceAreas.map((a) => a.name);
+export const coverageLine = `We work across ${areaNames.slice(0, -1).join(', ')} and ${areaNames.at(-1)}.`;
+
 /** Used for the structured data's business description. Keep it plain and factual. */
 export const businessDescription =
   'Residential construction firm managing kitchen extensions, ground-floor structural remodelling and home renovations in Scotland, with optional Bespoke Home Detailing.';
