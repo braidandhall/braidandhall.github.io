@@ -2,13 +2,14 @@
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import LeadershipTeam from '../components/LeadershipTeam.astro';
-import { site } from '../data/site';
+import { site, coverageLine } from '../data/site';
 ---
 
 <Base
-  title="About"
+  title="About Braid & Hall: Renovation Builders in Scotland"
+  fullTitle
   path="/about/"
-  description="Braid & Hall is a residential construction firm managing kitchen extensions, structural remodelling and renovations in Scotland, with a named contact on every project."
+  description="A residential construction firm managing kitchen extensions, structural remodelling and renovations in Scotland, with a named contact on every project."
 >
   <div class="wrap page-head">
     <p class="eyebrow">About</p>
@@ -50,9 +51,9 @@ import { site } from '../data/site';
         <h2 id="area-heading">Where we work</h2>
       </div>
       <div class="prose">
+        <p class="coverage-line">{coverageLine}</p>
         <p>
-          We work in Scotland. If you are not sure whether your location suits a project of this kind, ask when
-          you get in touch.
+          If you are not sure whether your location suits a project of this kind, ask when you get in touch.
         </p>
       </div>
     </div>

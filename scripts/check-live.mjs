@@ -6,8 +6,9 @@
  *   node scripts/check-live.mjs https://braidandhall.github.io --no-redirect-checks
  *
  * Checks every public route (status, noindex in the live <head>, canonical), a bogus path
- * (must be a real HTTP 404 with the branded page and noindex), robots.txt, the absence of a
- * sitemap, and - for the apex - the http:// and www redirect chains (single hop, deep link kept).
+ * (must be a real HTTP 404 with the branded page and noindex), robots.txt, the sitemap (served, listing exactly the public
+ * routes, not advertised yet), the share image and touch icon, and - for the apex - the http:// and www redirect chains
+ * (single hop, deep link kept).
  */
 const base = (process.argv[2] ?? '').replace(/\/$/, '');
 const skipRedirects = process.argv.includes('--no-redirect-checks');
@@ -43,7 +44,9 @@ for (const route of routes) {
     const html = final ? await final.text() : '';
     const head = html.slice(0, html.indexOf('</head>') + 7);
     record(`${route} returns 200`, final?.status === 200 && hops.length === 1, `${hops.map((h) => h.status).join(' > ')}`);
+    // SWITCH-ON: when indexing is approved, invert this check (noindex only on the 404 page) and the 404 check below stays.
     record(`${route} has noindex in <head>`, /<meta name="robots" content="noindex">/.test(head));
+    record(`${route} has link-preview tags and one JSON-LD block`, head.includes('<meta property="og:image" content="https://braidandhall.uk/og-default-1200x630.png">') && head.includes('<meta name="twitter:card" content="summary_large_image">') && (head.match(/<script type="application\/ld\+json">/g) ?? []).length === 1);
     record(`${route} has no conflicting index directive`, !/<meta[^>]+name="(robots|googlebot)"[^>]+content="[^"]*\b(index|all)\b/i.test(head.replace(/noindex/gi, '')));
     const canonical = head.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
     record(`${route} canonical is on https://braidandhall.uk`, canonical === `https://braidandhall.uk${route}`, canonical ?? 'missing');
@@ -71,7 +74,17 @@ try {
   const txt = await robots.text();
   record('robots.txt is served and crawlable', robots.status === 200 && !/^\s*disallow:\s*\/\s*$/im.test(txt));
   record('robots.txt advertises no sitemap', !/^\s*sitemap:/im.test(txt));
-  for (const s of ['/sitemap.xml', '/sitemap-index.xml']) record(`${s} is not published`, (await get(base + s)).status === 404);
+  // SWITCH-ON: when indexing is approved, this becomes "robots.txt advertises the sitemap".
+  const sm = await get(`${base}/sitemap.xml`);
+  const smText = await sm.text();
+  const smLocs = [...smText.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]).sort();
+  record('sitemap.xml is served as XML', sm.status === 200 && /xml/.test(sm.headers.get('content-type') ?? ''), `${sm.status} ${sm.headers.get('content-type') ?? ''}`);
+  record('sitemap.xml lists exactly the public routes', JSON.stringify(smLocs) === JSON.stringify(routes.map((r) => `https://braidandhall.uk${r}`).sort()), `${smLocs.length} URLs`);
+  record('/sitemap-index.xml is not published', (await get(`${base}/sitemap-index.xml`)).status === 404);
+  for (const [file, type] of [['/og-default-1200x630.png', 'image/png'], ['/apple-touch-icon.png', 'image/png']]) {
+    const r = await get(base + file);
+    record(`${file} is served`, r.status === 200 && (r.headers.get('content-type') ?? '').startsWith(type), `${r.status} ${r.headers.get('content-type') ?? ''}`);
+  }
   const font = await get(`${base}/fonts/inter-latin-wght-normal.woff2`);
   record('self-hosted font is served', font.status === 200, font.headers.get('content-type') ?? '');
   for (const priv of ['/Lex-Sobrinho.png', '/.env', '/package.json', '/.git/config', '/docs/HANDOVER.md']) {

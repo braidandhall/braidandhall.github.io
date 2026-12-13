@@ -44,7 +44,12 @@ is set and `check-dist` fails the build if `localhost` ever appears in the outpu
 | Office address and company registration number (footer) | `src/data/site.ts` (`office`, `companyNumber`) |
 | Privacy notice text. Its company number, registered address and ICO registration number (currently the staging dummies `XXXX` and `YYYY` under "Who we are") are filled in by hand in this file; the build warns while the dummies remain. | `src/pages/privacy.astro` |
 | Privacy notice "Last updated" date (set it to the day a change goes live) | `src/data/site.ts` (`lastUpdated`) |
-| Hero image | `hero` constant at the top of `src/pages/index.astro` |
+| Hero image | `hero` constant at the top of `src/pages/index.astro` (a 1280 px still, plus a 640 px one for phones) |
+| The five named areas (Edinburgh, East Lothian, West Lothian, Glasgow, Dundee) and the one visible line that names them | `serviceAreas` and `coverageLine` in `src/data/site.ts`. The line appears on About and Contact only; the areas are also in the structured data. Nowhere else, and never as hidden text. `check-dist` keeps its own copy of the list. |
+| Which pages exist for the sitemap and breadcrumbs | `pages` in `src/data/site.ts`. A new page must be added there; the build stops if a page passes a `path` that is not in the list. |
+| Structured data (the JSON-LD block on every page except 404) | `src/lib/structured-data.ts`, written by `src/layouts/Base.astro`. The business description is `businessDescription` in `src/data/site.ts`. It carries no company number, address or telephone until those are real. |
+| Link-preview image and touch icon | `shareImage` and `touchIcon` in `src/data/site.ts`. The files come from `brand/social/` via `node brand/social/publish-to-site.mjs` (see its README). They are the only PNGs the build allows. |
+| The sitemap | `src/pages/sitemap.xml.ts`, built from `pages`. It is not advertised in `robots.txt` yet (see [Turning indexing on later](#turning-indexing-on-later)). |
 
 Images live in `public/images/` and the one video in `public/video/`. Record the source and permission of every image in
 [`docs/IMAGE-SOURCES.md`](docs/IMAGE-SOURCES.md) when you add or replace one. Fonts are self-hosted in `public/fonts/`
@@ -149,7 +154,7 @@ the 123 Reg control panel under **Domain > DNS**. Leave any mail records and unr
 ## Checks
 
 `npm run check` walks the real `dist/` output and fails on: missing or conflicting noindex; a crawl-blocking robots.txt or
-any sitemap; wrong canonical URLs, titles, descriptions, heading order, landmarks or skip link; images without alt text or
+a sitemap advertised in robots.txt, or a sitemap that misses a built page or lists anything else; wrong canonical URLs, titles or descriptions (too long, at about 60 and 155 characters, or duplicated), heading order, landmarks or skip link; missing link-preview tags, a PNG or JPEG other than the two approved ones, or structured data that does not parse, lacks the business fields or the five areas, or carries a telephone, address or placeholder; the five areas named anywhere except the structured data and the one visible line on About and Contact (hidden text, keyword blocks, a keywords meta); images without alt text or
 dimensions; broken links or anchors; mixed content and any third-party host; brand misspellings, the brand line, all six
 leadership names and titles; extra portraits or portrait metadata; credentials or private source files; confidential or
 unapproved-claim terms; a malformed enquiry form; the Home Detailing section not sitting straight after the homepage hero,
@@ -168,5 +173,8 @@ The first release is commit `099528d` (workflow run 46205013600); it has no earl
 
 ## Turning indexing on later
 
-Only on Lex's explicit written instruction: remove the robots meta tag from `src/layouts/Base.astro`, update the noindex
-checks in `scripts/check-dist.mjs` and `scripts/check-live.mjs`, add a sitemap, and re-verify. Until then, leave it alone.
+Only on Lex's explicit written instruction, and not before the company is registered at Companies House and the real
+company number, registered address and ICO number have replaced the placeholders. The steps are in
+[`docs/HANDOVER.md`](docs/HANDOVER.md#switching-indexing-on); `grep -rn SWITCH-ON src scripts public` finds each place to change. The
+sitemap, structured data, share image and touch icon are already built and checked, so switching on is a small change.
+Until then, leave it alone.

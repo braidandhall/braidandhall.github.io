@@ -11,6 +11,39 @@ export const site = {
   lastUpdated: '11 December 2026',
 } as const;
 
+/**
+ * The five areas Lex named on 2026-12-13. They appear in exactly two places: the structured data (`areaServed`, built in
+ * src/lib/structured-data.ts) and one short visible line on About and Contact (`coverageLine`). Nothing else may name
+ * them: no hidden text, no keyword blocks, no meta keywords. `scripts/check-dist.mjs` enforces all of this against its own
+ * copy of the list, so changing the areas means changing both, deliberately.
+ */
+export const serviceAreas = [
+  { name: 'Edinburgh', type: 'City' },
+  { name: 'East Lothian', type: 'AdministrativeArea' },
+  { name: 'West Lothian', type: 'AdministrativeArea' },
+  { name: 'Glasgow', type: 'City' },
+  { name: 'Dundee', type: 'City' },
+] as const;
+
+const areaNames = serviceAreas.map((a) => a.name);
+export const coverageLine = `We work across ${areaNames.slice(0, -1).join(', ')} and ${areaNames.at(-1)}.`;
+
+/** Used for the structured data's business description. Keep it plain and factual. */
+export const businessDescription =
+  'Residential construction firm managing kitchen extensions, ground-floor structural remodelling and home renovations in Scotland, with optional Bespoke Home Detailing.';
+
+/**
+ * The link-preview image and the touch icon, approved by Lex on 2026-12-13 from brand/social/. Both are copied into
+ * public/ by `node brand/social/publish-to-site.mjs`; they are the only PNG files the build allows (see check-dist).
+ */
+export const shareImage = {
+  path: '/og-default-1200x630.png',
+  width: 1200,
+  height: 630,
+  alt: 'Braid & Hall, Home Extensions & Renovations. Carefully Managed. An original line drawing of a stone house with a glazed extension.',
+} as const;
+export const touchIcon = { path: '/apple-touch-icon.png', size: 180 } as const;
+
 /** Office address. Shown in the footer. */
 export const office = {
   oneLine: '48 West George Street, 2nd Floor, Glasgow, G2 1BP, Scotland',
@@ -32,6 +65,21 @@ export const companyNumberText = companyNumber ?? '[to be added]';
  */
 export const hasApprovedCaseStudies = false;
 export const projectsLabel = hasApprovedCaseStudies ? 'Projects' : 'Project Examples';
+
+/**
+ * Every indexable page, in sitemap order, with the short name used in its breadcrumb. The sitemap
+ * (src/pages/sitemap.xml.ts) and the structured data both read this list, and the layout stops the build if a page
+ * passes a `path` that is not in it. The 404 page is deliberately absent: it never has a path.
+ */
+export const pages = [
+  { path: '/', name: 'Home' },
+  { path: '/services/', name: 'Services' },
+  { path: '/projects/', name: projectsLabel },
+  { path: '/how-we-work/', name: 'How We Work' },
+  { path: '/about/', name: 'About' },
+  { path: '/contact/', name: 'Contact' },
+  { path: '/privacy/', name: 'Privacy notice' },
+] as const;
 
 export interface NavItem {
   label: string;

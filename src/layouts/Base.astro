@@ -2,7 +2,8 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../data/site';
+import { site, shareImage, touchIcon } from '../data/site';
+import { structuredData, toScript } from '../lib/structured-data';
 
 interface Props {
   title: string;
@@ -17,6 +18,8 @@ const { title, description, path, fullTitle = false } = Astro.props;
 const pageTitle = fullTitle ? title : `${title} | ${site.name}`;
 const canonical = path ? new URL(path, site.origin).href : undefined;
 const currentPath = path ?? Astro.url.pathname;
+const jsonLd = structuredData(path);
+const shareImageUrl = new URL(shareImage.path, site.origin).href;
 ---
 
 <!doctype html>
@@ -31,6 +34,8 @@ const currentPath = path ?? Astro.url.pathname;
        * Indexing is OFF for every page until Lex explicitly authorises it.
        * This tag is emitted by the shared layout, so no page can opt out.
        * scripts/check-dist.mjs fails the build if any built HTML file lacks it.
+       * SWITCH-ON: switching indexing on later is a small, deliberate change; the steps are in docs/HANDOVER.md
+       * ("Switching indexing on"). grep for SWITCH-ON to find each place.
        * (An Astro comment, so it stays in the source and is not sent to browsers.)
        */
     }
@@ -44,12 +49,20 @@ const currentPath = path ?? Astro.url.pathname;
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={shareImageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String(shareImage.width)} />
+    <meta property="og:image:height" content={String(shareImage.height)} />
+    <meta property="og:image:alt" content={shareImage.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={touchIcon.path} />
     <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/baskervville-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
+    {jsonLd && <script type="application/ld+json" set:html={toScript(jsonLd)} />}
     <slot name="head" />
   </head>
   <body>
