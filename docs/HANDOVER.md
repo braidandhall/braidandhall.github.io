@@ -10,8 +10,8 @@ Owners: **Lex** (site owner) or **Build** (whoever maintains this repository).
 - HTTPS: live. Let's Encrypt certificate for `braidandhall.uk` and `www.braidandhall.uk`, issued 29 November 2026, expires 27 February 2027 (GitHub renews it automatically). **Enforce HTTPS** is on. `node scripts/check-live.mjs https://braidandhall.uk` passes 53/53. The first issuance stalled for about 45 minutes; clearing and re-adding the custom domain in Pages settings restarted it and it was issued within a minute.
 - Enquiry form: live. Lex confirmed that a manual test from the site arrived in the configured Formspree recipient inbox. `FORMSPREE_ENDPOINT` is set as a repository variable. The form has a subject selector (project enquiry, privacy request, partnership or referral, general question, something else).
 - Privacy policy: a new notice covering the website, the client portal and work in homes went live on 11 December 2026 (PR 26), on Lex's instruction, with staging dummy values (`XXXX`, `YYYY`) for the company number, registered address and ICO registration number (see action 8). The previous version, dated 29 November 2026, covered the website only. Office address: 48 West George Street, 2nd Floor, Glasgow, G2 1BP, Scotland.
-- Coverage wording: just "Scotland", decided by Lex on 29 November 2026 (it had said "all of Scotland" since commit `ae689e3`, which replaced Edinburgh and the Lothians). No region, criteria or distance is stated anywhere. See "Coverage decision" below.
-- Every page is `noindex`. Indexing stays off until Lex explicitly asks for it.
+- Coverage wording: "Scotland" in running copy (decided by Lex on 29 November 2026), plus five named areas, Edinburgh, East Lothian, West Lothian, Glasgow and Dundee, in exactly two places (decided by Lex on 13 December 2026): the structured data and one visible line on About and Contact. No distance or criteria is stated anywhere. See "Coverage decision" below and "Search groundwork".
+- Every page is `noindex`. Indexing stays off until Lex explicitly asks for it, and not before Companies House. The steps for switching it on are in "Switching indexing on" below.
 
 ## Actions
 
@@ -27,6 +27,116 @@ Owners: **Lex** (site owner) or **Build** (whoever maintains this repository).
 | 8 | Lex | **Privacy notice: replace the dummy values.** The new notice (website, client portal, work in homes) is live at https://braidandhall.uk/privacy/ in `src/pages/privacy.astro`. On Lex's instruction (11 December 2026) it went live showing `XXXX` (company number and ICO registration number) and `YYYY` (registered address) in "Who we are"; the build warns while they remain. Replace them there by hand with the real company number, registered address and ICO registration number, and set `lastUpdated` in `src/data/site.ts` to the date of the change. The footer's separate "[to be added]" company number (`companyNumber`) also needs setting. The notice says Braid & Hall is registered in Scotland and with the ICO, which is not true until it is. | Live with dummy values; waiting on Lex for the real ones. |
 | 9 | Lex | **Privacy notice: Stripe's emails.** Confirm whether Stripe emails payers receipts or reminders. The notice currently includes "If Stripe emails you a receipt when you pay, it comes from Stripe." Remove that sentence only if Stripe never emails payers. | Lex answered "yes or unsure" on 11 December 2026, so the sentence stays. Revisit if Stripe is confirmed never to email payers. |
 | 10 | Lex | **Privacy notice: Formspree's safeguard and its no-JavaScript page.** Formspree's confirmation page (shown when the form is sent with JavaScript off) shows a Google reCAPTCHA and also loads Google Tag Manager/Analytics, Google Ads (doubleclick), Cloudflare Insights, Amplitude and PostHog, which are Formspree's own choices. The notice covers it in one sentence plus a Google (reCAPTCHA) row in the providers table. Check that wording, and the Formspree transfer-safeguard paragraph, with whoever advises on data protection. | Waiting on Lex. |
+| 11 | Lex | **Switch indexing on, once the company is registered.** After actions 4 and 8 are done (real company number, registered address and ICO number in the footer and the privacy notice), tell Build to switch indexing on, then verify the site in Google Search Console and submit the sitemap. Steps: "Switching indexing on" below. | Not yet. Waiting on Companies House. |
+
+## Search groundwork (13 December 2026)
+
+Phase 1 of the SEO plan written on 13 December 2026, built while **every page stays `noindex`**.
+Nothing here asks a search engine to index anything; it makes switching on later a small change.
+
+What ships:
+
+- **Sitemap.** `/sitemap.xml`, built at deploy time by `src/pages/sitemap.xml.ts` from the `pages` list in `src/data/site.ts`:
+  the six content pages and `/privacy/` as absolute `https://braidandhall.uk/.../` URLs. No 404, and no `lastmod`, because the
+  build date is not the date a page's content changed. It is deliberately **not** advertised in `robots.txt`. `check-dist`
+  fails if a built page is missing from it, if it lists anything else, or if `robots.txt` mentions it.
+- **Structured data.** One JSON-LD block in the head of every page except 404 (`src/lib/structured-data.ts`): a
+  `HomeAndConstructionBusiness` (name, url, logo, image, description, `areaServed`), a `WebSite`, and a `BreadcrumbList` on inner
+  pages. It has **no** company number, registered address, telephone, legal name, social profiles, ratings or reviews, and
+  `check-dist` fails if any of those keys appear. Add them (and remove the key from `JSONLD_FORBIDDEN_KEYS`) only once they are real.
+- **Coverage.** The five areas Lex named are in `areaServed` and in one visible line on About and Contact, "We work across
+  Edinburgh, East Lothian, West Lothian, Glasgow and Dundee." Running copy still says "Scotland". There is no hidden text
+  and no keywords meta, and `check-dist` fails if any of the five names appears anywhere else, including titles, descriptions
+  and alt text.
+- **Link previews and touch icon.** `og:image` (1200 x 630 PNG), its width, height, type and alt text, `twitter:card` =
+  `summary_large_image`, and an `apple-touch-icon` (180 x 180 PNG of the logo mark), all from the logo and social images Lex
+  approved on 2026-12-13 (`brand/social/README.md`). They are the only PNGs the build allows; any other PNG or JPEG still fails.
+- **Titles and descriptions.** Services, How We Work, About and Project Examples now lead with what people search for. Their titles
+  are 47 to 56 characters and their descriptions 144 to 152 (home and contact are unchanged). Project Examples says "examples" in the title and "These are not real
+  projects" in the description, because `hasApprovedCaseStudies` is still `false`. `check-dist` fails over 65 and 160
+  characters, or on duplicates.
+
+Checked on 13 December 2026: `npm run verify` passes; 52 deliberately broken copies of the build (missing or extra sitemap
+entries, stray PNG or JPEG, wrong-size share image, removed noindex, broken or unreal JSON-LD, hidden or extra area names,
+keywords meta, long or duplicate titles, and so on) were each caught; every page is still `noindex`.
+
+Not checked, and not possible before this is live: Google's Rich Results Test and the Schema Markup Validator (they need a
+public URL; run both on the live pages after merging), a real WhatsApp, LinkedIn or Facebook link preview, and Search Console
+or Bing (not touched: those are Lex's steps).
+
+### Speed (mobile)
+
+PageSpeed Insights on the live site, mobile, 13 December 2026, before these changes: home scored 100 for performance
+(FCP 0.9 s, LCP 1.2 s, TBT 0 ms, CLS 0) and projects scored 100 (FCP 0.9 s, LCP 0.9 s, TBT 0 ms, CLS 0), so Core Web Vitals
+already passed. What it did flag: on projects, **a total size of 8,039 KiB**, because the 8 MB walkthrough video is fetched
+on load (`preload="metadata"`); on the home page, 50 KiB of savings from serving the 1280 px hero still at 589 px; and 120 ms
+from the stylesheet blocking the first paint on both. (SEO scored 69 and 66 because of `noindex`, which is intended.)
+
+What changed:
+
+- **Walkthrough video.** `preload="none"` plus a poster, the video's own first frame (960 x 540, 32 KB). The 8 MB file is only
+  fetched when someone presses play.
+- **Hero still.** A 640 px version (11 KB) is offered to phones and small windows through `srcset` and `sizes`; the 1280 px one
+  (63 KB) remains for large or high-density screens.
+- **Hero animation.** The 2.4 MB loop starts after the page's `load` event, so it never competes with the still, the
+  stylesheet or the fonts. The still is what shows first either way.
+- **Stylesheet.** Inlined into each page (`inlineStylesheets: 'always'` in `astro.config.mjs`), which removes the render-blocking
+  request. A page's gzipped HTML grows by about the size of the stylesheet it no longer fetches (home: 12.6 KB before as HTML
+  plus CSS, 12.8 KB after), so a first visit costs the same bytes with one request fewer. Revert that one line if it ever
+  matters.
+- **Unchanged on purpose:** the two preloaded fonts, `font-display: swap` and their size-matched fallbacks; the portraits
+  were already lazy-loaded with `srcset`.
+
+Lab numbers for before and after (Chrome 158 headless, mobile viewport, Lighthouse's slow 4G and 4x CPU throttling, cache
+off, median of five runs; same method both times, served locally with gzip):
+
+| Page | Measure | Before | After |
+| :-- | :-- | --: | --: |
+| Home | First contentful paint | 548 ms | 312 ms |
+| Home | Largest contentful paint (the hero still) | 1,236 ms | 540 ms |
+| Home | Load event | 1,633 ms | 713 ms |
+| Home | Downloaded by the load event | 141 KB, 6 requests | 89 KB, 5 requests |
+| Home | Layout shift, total blocking time | 0, 0 ms | 0, 0 ms |
+| Projects | First contentful paint (also the largest, a text block) | 540 ms | 324 ms |
+| Projects | Load event | 1,313 ms | 807 ms |
+| Projects | Walkthrough video fetched without anyone pressing play | 191 KB here (8,039 KiB in PageSpeed Insights) | 0 KB |
+| Projects | Downloaded by the load event | 79 KB | 111 KB (includes the 32 KB poster) |
+| Projects | Layout shift, total blocking time | 0, 0 ms | 0, 0 ms |
+
+On Projects the headless Chrome used here stopped fetching the video after about 190 KB, whereas PageSpeed Insights's run
+downloaded the whole file, so the 8 MB figure depends on the browser; with `preload="none"` no browser fetches it before play.
+
+These are lab numbers from this machine, not PageSpeed Insights, which cannot reach a branch that is not yet deployed.
+After the merge, run PageSpeed Insights again on https://braidandhall.uk/ and https://braidandhall.uk/projects/ (mobile)
+and compare with the figures above. Nothing here sends any visitor data anywhere: no analytics, tracking or cookies were added.
+
+## Switching indexing on
+
+**Only when Lex says so in writing, and only after Companies House.** First, the real company number, registered address and
+ICO registration number must replace the placeholders: `companyNumber` in `src/data/site.ts` (footer), `XXXX` and `YYYY` in
+`src/pages/privacy.astro`, and `lastUpdated` in `src/data/site.ts` (actions 4 and 8). The privacy notice says Braid & Hall is
+registered in Scotland and with the ICO, which is not true until it is. `grep -rn SWITCH-ON src scripts public` lists each
+place below.
+
+1. **Remove `noindex`, except on the 404 page.** In `src/layouts/Base.astro`, emit `<meta name="robots" content="noindex" />`
+   only when the page has no `path` (that is the 404): `{!path && <meta name="robots" content="noindex" />}`.
+2. **Invert `check-dist`'s rule** in `scripts/check-dist.mjs` (the block under "noindex (the hard requirement)"): require exactly
+   that tag on `404.html`, and no `robots` noindex on any other page. Invert the `robots.txt` rule beside it too, so
+   `robots.txt` must contain `Sitemap: https://braidandhall.uk/sitemap.xml`. Make the same inversions in `scripts/check-live.mjs`
+   (the "has noindex" row, and the sitemap rows, which should then also expect the `Sitemap:` line).
+3. **Advertise the sitemap.** Add `Sitemap: https://braidandhall.uk/sitemap.xml` to `public/robots.txt` and replace its
+   "stays noindex" comment lines. Keep the file crawlable (no `Disallow: /`).
+4. **Update the wording** that says indexing is off: the callout at the top of `README.md` and the "Every page is `noindex`" line in
+   "State of play" above.
+5. **Merge, deploy, then run** `node scripts/check-live.mjs https://braidandhall.uk`. Open a page's source and check the robots tag
+   is gone from the home page and still on a made-up address, which must return a real 404.
+6. **Lex, in Google Search Console:** add `braidandhall.uk` as a **Domain** property and verify it with a **DNS TXT record** at
+   123 Reg (**Domain > DNS**, leaving the existing records alone). Then submit `https://braidandhall.uk/sitemap.xml` under
+   **Sitemaps**. Optionally import the site into Bing Webmaster Tools from Search Console. Both are Lex's steps; Build does
+   not touch either.
+7. **Afterwards:** run the Rich Results Test on the home page, and PageSpeed Insights on the live pages.
+
+The client portal (`portal.braidandhall.uk`) is a separate repository. It stays `noindex` and out of this sitemap.
 
 ## Walkthrough video
 
@@ -118,13 +228,13 @@ Lex decided coverage should read as just **Scotland**, kept vague. Applied every
   postcode or area, so the team can say yes or no case by case. The About page keeps its line inviting people to ask
   if they are unsure their location suits.
 - `check-dist` now fails if "all of Scotland", "across Scotland", "throughout Scotland" or "nationwide" returns, until
-  Lex approves region-level wording. It still rejects Edinburgh and Lothians wording.
+  Lex approves region-level wording. It rejected Edinburgh and Lothians wording until 13 December 2026, when Lex named five areas (see "Search groundwork"). Those five, and only those, are now allowed, in two places.
 
 ### Depends on Lex
 
 | # | Item | Why it is open |
 | :-- | :-- | :-- |
-| H1 | **Coverage.** Decided: the word "Scotland" only, kept deliberately vague. | **Done** on 29 November 2026. See "Coverage decision". |
+| H1 | **Coverage.** Decided: "Scotland" in running copy, plus five named areas (Edinburgh, East Lothian, West Lothian, Glasgow, Dundee) in the structured data and one visible line on About and Contact. | **Done.** "Scotland" on 29 November 2026; the five areas on 13 December 2026. See "Coverage decision" and "Search groundwork". |
 | H2 | **Company number and appointments.** A search of the public Companies House register on 2026-11-29 found no company called Braid & Hall (only unrelated names), so no number was added and `companyNumber` in `src/data/site.ts` is still `null`. | The "[to be added]" placeholder stays in the footer and the privacy page until Lex supplies the registered name, number and officers. **Skipped for now, on Lex's instruction.** |
 | H3 | **Design service and fee wording.** The copy says what the design service includes, and what it costs, is agreed in writing before design work starts. | Drafted from the existing "appointments confirmed in writing" wording. Confirm it matches the real design service and how its fee is set. **On hold: Lex is consulting the other directors.** Wording unchanged. |
 | H4 | **Worked example facts.** Check the Milestone 2 scope, the 10 week timeline, what the engineer inspects and when, and that a first-fix-only change with its second fix charged separately at Milestone 3 is how Braid & Hall would run it. | Fictional, but a homeowner will read it as the way Braid & Hall works. Edit `workedExample` in `src/data/content.ts`; the checker will flag a total that no longer reconciles. **On hold: Lex is consulting the other directors.** Wording unchanged. |

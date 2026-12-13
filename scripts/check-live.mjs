@@ -44,6 +44,7 @@ for (const route of routes) {
     const html = final ? await final.text() : '';
     const head = html.slice(0, html.indexOf('</head>') + 7);
     record(`${route} returns 200`, final?.status === 200 && hops.length === 1, `${hops.map((h) => h.status).join(' > ')}`);
+    // SWITCH-ON: when indexing is approved, invert this check (noindex only on the 404 page) and the 404 check below stays.
     record(`${route} has noindex in <head>`, /<meta name="robots" content="noindex">/.test(head));
     record(`${route} has link-preview tags and one JSON-LD block`, head.includes('<meta property="og:image" content="https://braidandhall.uk/og-default-1200x630.png">') && head.includes('<meta name="twitter:card" content="summary_large_image">') && (head.match(/<script type="application\/ld\+json">/g) ?? []).length === 1);
     record(`${route} has no conflicting index directive`, !/<meta[^>]+name="(robots|googlebot)"[^>]+content="[^"]*\b(index|all)\b/i.test(head.replace(/noindex/gi, '')));
@@ -73,6 +74,7 @@ try {
   const txt = await robots.text();
   record('robots.txt is served and crawlable', robots.status === 200 && !/^\s*disallow:\s*\/\s*$/im.test(txt));
   record('robots.txt advertises no sitemap', !/^\s*sitemap:/im.test(txt));
+  // SWITCH-ON: when indexing is approved, this becomes "robots.txt advertises the sitemap".
   const sm = await get(`${base}/sitemap.xml`);
   const smText = await sm.text();
   const smLocs = [...smText.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]).sort();

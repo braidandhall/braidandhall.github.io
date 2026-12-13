@@ -1,5 +1,6 @@
 # Every page carries <meta name="robots" content="noindex">.
 # This file stays crawlable on purpose so crawlers can read that tag.
-# No sitemap is advertised until indexing is approved.
+# /sitemap.xml exists, but it is not advertised here until indexing is approved.
+# SWITCH-ON: when indexing is approved, add the line  Sitemap: https://braidandhall.uk/sitemap.xml  (docs/HANDOVER.md).
 User-agent: *
 Allow: /

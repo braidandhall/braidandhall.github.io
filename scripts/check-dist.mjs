@@ -6,8 +6,11 @@
  *
  * What it enforces (see README "Checks"):
  *  - every HTML file carries exactly the noindex robots tag and no conflicting index directive
- *  - robots.txt is crawlable, no sitemap is advertised or shipped
- *  - canonical URLs, titles, descriptions, headings, landmarks, skip link, image dimensions and alt text
+ *  - robots.txt is crawlable and does not advertise the sitemap; sitemap.xml lists every built page except 404, and nothing else
+ *  - canonical URLs, titles, descriptions (and their length), headings, landmarks, skip link, image dimensions and alt text
+ *  - the share image and touch icon (the only PNGs allowed) are what the layout says they are, with the og:image and twitter tags
+ *  - one JSON-LD block on every page but 404: the business, the website, breadcrumbs, the five named areas, no unreal facts
+ *  - the five areas are named only in the JSON-LD and in one visible line on About and Contact: no hidden text, no keywords meta
  *  - internal links and in-page anchors resolve; no mixed content; no third-party hosts
  *  - brand spelling, the exact brand line, all six leadership names and titles
  *  - the six approved leadership portraits are the only portraits, and the published derivatives carry no metadata
@@ -109,6 +112,7 @@ if (!names.has('robots.txt')) fail('dist', 'robots.txt is missing');
 else {
   const robots = readFileSync(join(dist, 'robots.txt'), 'utf8');
   if (/^\s*disallow:\s*\/\s*$/im.test(robots)) fail('robots.txt', 'must stay crawlable (no "Disallow: /") so crawlers can read the noindex tag');
+  // SWITCH-ON: when indexing is approved, invert this rule so robots.txt must contain "Sitemap: https://braidandhall.uk/sitemap.xml".
   if (/^\s*sitemap:/im.test(robots)) fail('robots.txt', 'must not advertise a sitemap until indexing is approved');
 }
 for (const n of names) {
@@ -321,6 +325,7 @@ for (const file of htmlFiles) {
   pages.set(route ?? '/404.html', { doc, ids: new Set(doc.querySelectorAll('[id]').map((n) => n.getAttribute('id'))) });
 
   // --- noindex (the hard requirement)
+  // SWITCH-ON: when indexing is approved, invert this block: noindex only on 404.html, and no robots noindex anywhere else.
   const head = doc.querySelector('head');
   if (!head) { fail(where, 'no <head>'); continue; }
   const robotsMetas = head.querySelectorAll('meta').filter((m) => /^(robots|googlebot|bingbot|slurp)$/i.test(m.getAttribute('name') ?? ''));

@@ -34,6 +34,8 @@ const shareImageUrl = new URL(shareImage.path, site.origin).href;
        * Indexing is OFF for every page until Lex explicitly authorises it.
        * This tag is emitted by the shared layout, so no page can opt out.
        * scripts/check-dist.mjs fails the build if any built HTML file lacks it.
+       * SWITCH-ON: switching indexing on later is a small, deliberate change; the steps are in docs/HANDOVER.md
+       * ("Switching indexing on"). grep for SWITCH-ON to find each place.
        * (An Astro comment, so it stays in the source and is not sent to browsers.)
        */
     }
