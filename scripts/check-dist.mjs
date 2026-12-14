@@ -610,9 +610,12 @@ for (const file of htmlFiles) {
     if (/\b(Ltd|Limited)\b/.test(visible)) fail(where, 'the business is "Braid & Hall" only, never "Ltd" or "Limited" (the company is not registered yet)');
     if (html.includes('<!--')) fail(where, 'privacy page source must not contain HTML comments');
     for (const t of doc.querySelectorAll('table')) if (!t.querySelector('thead th')) fail(where, 'a table in the privacy notice has no header cells');
-    // Until Lex supplies the real values, the notice shows either the three bracketed placeholders (exactly as
-    // written, square brackets included) or the staging dummies XXXX and YYYY. Neither is ever filled from the
-    // office address or the footer's "[to be added]" text. Both only warn here, so they are hard to miss before go-live.
+    // Until Lex supplies the real values, the notice shows "[To be added]" (square brackets included) in "Who we
+    // are" for the company number, registered address and ICO registration number. It also still warns about the
+    // brief's three named placeholders and the old staging dummies XXXX and YYYY, in case either comes back. None
+    // is ever filled from the office address or the footer's company number. They only warn here, so they are hard
+    // to miss before go-live.
+    if (visible.includes('[To be added]')) warn(where, 'privacy notice still shows "[To be added]" for the company number, registered address and ICO registration number (Lex to supply)');
     for (const p of ['[Company number]', '[Registered address]', '[ICO registration number]']) {
       if (visible.includes(p)) warn(where, `privacy notice still shows the placeholder ${p} (Lex to supply)`);
     }

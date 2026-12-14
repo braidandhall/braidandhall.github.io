@@ -42,7 +42,7 @@ is set and `check-dist` fails the build if `localhost` ever appears in the outpu
 | Colours, type, spacing | `src/styles/global.css` (design tokens at the top) |
 | The walkthrough video on Projects | `public/video/illustrative-interior-walkthrough.mp4`, embedded in `src/pages/projects.astro`. Made by `video-source/` (see its README). |
 | Office address and company registration number (footer) | `src/data/site.ts` (`office`, `companyNumber`) |
-| Privacy notice text. Its company number, registered address and ICO registration number (currently the staging dummies `XXXX` and `YYYY` under "Who we are") are filled in by hand in this file; the build warns while the dummies remain. | `src/pages/privacy.astro` |
+| Privacy notice text. Its company number, registered address and ICO registration number (currently `[To be added]` under "Who we are") are filled in by hand in this file; the build warns while the placeholder remains. | `src/pages/privacy.astro` |
 | Privacy notice "Last updated" date (set it to the day a change goes live) | `src/data/site.ts` (`lastUpdated`) |
 | Hero image | `hero` constant at the top of `src/pages/index.astro` (a 1280 px still, plus a 640 px one for phones) |
 | The five named areas (Edinburgh, East Lothian, West Lothian, Glasgow, Dundee) and the one visible line that names them | `serviceAreas` and `coverageLine` in `src/data/site.ts`. The line appears on About and Contact only; the areas are also in the structured data. Nowhere else, and never as hidden text. `check-dist` keeps its own copy of the list. |
