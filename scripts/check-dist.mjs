@@ -71,6 +71,8 @@ const LEADERS = [
   ['Marcin Weglicki', 'Director of Growth & Partnerships'],
 ];
 const REQUIRED_ROUTES = ['/', '/services/', '/projects/', '/how-we-work/', '/about/', '/contact/', '/privacy/'];
+// How many times the privacy page shows "[To be added]" while Lex still has six values to supply (see the privacy check).
+const PRIVACY_PLACEHOLDERS_EXPECTED = 6;
 // Coverage (Lex, 2026-12-13): running copy says just "Scotland"; these five areas are named in exactly two places, the
 // structured data and one visible line on About and Contact. Kept here separately from src/data/site.ts on purpose.
 const AREAS = ['Edinburgh', 'East Lothian', 'West Lothian', 'Glasgow', 'Dundee'];
@@ -610,12 +612,18 @@ for (const file of htmlFiles) {
     if (/\b(Ltd|Limited)\b/.test(visible)) fail(where, 'the business is "Braid & Hall" only, never "Ltd" or "Limited" (the company is not registered yet)');
     if (html.includes('<!--')) fail(where, 'privacy page source must not contain HTML comments');
     for (const t of doc.querySelectorAll('table')) if (!t.querySelector('thead th')) fail(where, 'a table in the privacy notice has no header cells');
-    // Until Lex supplies the real values, the notice shows "[To be added]" (square brackets included) in "Who we
-    // are" for the company number, registered address and ICO registration number. It also still warns about the
-    // brief's three named placeholders and the old staging dummies XXXX and YYYY, in case either comes back. None
+    // Until Lex supplies the real values, the notice shows "[To be added]" (square brackets included) in six
+    // places: the company number, registered address and ICO registration number in "Who we are"; the provider that
+    // holds our quotes and contracts (table of who we share information with); ImprovMX's and 123-reg's safeguards
+    // ("Where it's processed"); and ImprovMX's retention period (retention table). The check expects exactly six, so
+    // a placeholder that is lost, or one that is added without being listed here, fails the build. When Lex supplies
+    // a value, or says a row goes, lower PRIVACY_PLACEHOLDERS_EXPECTED in the same change. It also still warns about
+    // the brief's three named placeholders and the old staging dummies XXXX and YYYY, in case either comes back. None
     // is ever filled from the office address or the footer's company number. They only warn here, so they are hard
     // to miss before go-live.
-    if (visible.includes('[To be added]')) warn(where, 'privacy notice still shows "[To be added]" for the company number, registered address and ICO registration number (Lex to supply)');
+    const placeholderCount = visible.split('[To be added]').length - 1;
+    if (placeholderCount !== PRIVACY_PLACEHOLDERS_EXPECTED) fail(where, `privacy notice shows "[To be added]" ${placeholderCount} time(s); expected ${PRIVACY_PLACEHOLDERS_EXPECTED} (company number, registered address and ICO registration number; the provider that holds our quotes and contracts; ImprovMX's and 123-reg's safeguards; ImprovMX's retention period)`);
+    if (placeholderCount > 0) warn(where, `privacy notice still shows "[To be added]" in ${placeholderCount} place(s): company number, registered address, ICO registration number, the provider that holds our quotes and contracts, ImprovMX's and 123-reg's safeguards, and ImprovMX's retention period (Lex to supply)`);
     for (const p of ['[Company number]', '[Registered address]', '[ICO registration number]']) {
       if (visible.includes(p)) warn(where, `privacy notice still shows the placeholder ${p} (Lex to supply)`);
     }
