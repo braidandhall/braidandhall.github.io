@@ -71,8 +71,8 @@ import { site } from '../data/site';
           <h3 id="when-we-quote-for-and-carry-out-your-project">When we quote for and carry out your project</h3>
           <p>
             To quote for and do the work, we need your home's address and usually a phone number. We keep these in our
-            email and in our business documents, such as quotes and contracts, which we hold in Google Workspace. The
-            portal doesn't hold them, apart from the billing address on each invoice.
+            email and in our business documents, such as quotes and contracts. The portal doesn't hold them, apart
+            from the billing address of the person who pays, which it keeps for their invoices.
           </p>
           <h3 id="in-the-client-portal">In the client portal</h3>
           <p>
@@ -134,9 +134,10 @@ import { site } from '../data/site';
                   </th>
                   <td>
                     The name, email address and billing address of the person who pays, kept on each invoice as they
-                    were when it was issued, and whether it has been paid. We also record any refund, credit note,
-                    dispute, or payment made to us outside Stripe, with who recorded it and why. You enter card or
-                    bank details on Stripe's page, never in the portal.
+                    were when it was issued, and whether it has been paid. We keep the payer's current billing address
+                    for new invoices while they pay for a project that we haven't archived in the portal. We also record
+                    any refund, credit note, dispute, or payment made to us outside Stripe, with who recorded it and why.
+                    You enter card or bank details on Stripe's page, never in the portal.
                   </td>
                 </tr>
                 <tr>
@@ -164,10 +165,10 @@ import { site } from '../data/site';
             </table>
           </div>
           <p>
-            Apart from the billing address on invoices, the portal has no field for your home address or phone number.
-            Project names appear in emails and on invoices sent through Stripe, so we try to name projects without
-            your address. If your project's name includes it, tell us and we'll change it for future emails and
-            invoices. Please leave your address out of messages unless it's needed.
+            Apart from the billing address of the person who pays, kept for their invoices, the portal has no field for
+            your home address or phone number. Project names appear in emails and on invoices sent through Stripe, so
+            we try to name projects without your address. If your project's name includes it, tell us and we'll change
+            it for future emails and invoices. Please leave your address out of messages unless it's needed.
           </p>
           <p>
             If you work for Braid &amp; Hall, the portal shows clients your name and any contact details you give as
@@ -334,7 +335,9 @@ import { site } from '../data/site';
           <p>
             <strong>Inside the portal.</strong> People on your project see your name next to things you do, such as an
             approval or a message. Apart from you, only our administrators and the Braid &amp; Hall staff who lead any
-            of our projects can see your email address. Each person sees only what their role allows.
+            of our projects can see your email address. If you pay, only you, our administrators and the Braid &amp;
+            Hall staff who lead your project or handle its invoices can see your billing address. Each person sees only
+            what their role allows.
           </p>
           <p>
             <strong>People working on your project.</strong> We give the tradespeople and other professionals working
@@ -413,18 +416,6 @@ import { site } from '../data/site';
                   </td>
                   <td>
                     Technical details such as your IP address when a page loads
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">
-                    Google (Google Workspace)
-                  </th>
-                  <td>
-                    Our email, and our business documents such as quotes and contracts
-                  </td>
-                  <td>
-                    Enquiries, emails you send us or we send you, and the details in our documents, such as your
-                    address and phone number
                   </td>
                 </tr>
                 <tr>
@@ -598,6 +589,15 @@ import { site } from '../data/site';
                 </tr>
                 <tr>
                   <th scope="row">
+                    The payer's current billing address, used for new invoices
+                  </th>
+                  <td>
+                    While they pay for a project that we haven't archived in the portal. We delete it once they no
+                    longer do. Each invoice keeps its own copy, as above.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
                     When each signed-in session started and was last used
                   </th>
                   <td>
@@ -706,7 +706,9 @@ import { site } from '../data/site';
           <p>
             <strong>Essential emails</strong> are needed to run your project and the portal, so you can't turn them
             off while you have access. They include your invitation and password-reset codes (sent by Amazon Cognito
-            for us), and requests for your approval.
+            for us), requests for your approval, a request for an inspection or sign-off if you're an architect or
+            engineer we've asked for one, and, if you pay our invoices, an email when one is ready to pay and a
+            confirmation when we record a payment.
           </p>
           <p>
             <strong>Project updates</strong> are optional: for example, an email when a new progress report is
@@ -715,10 +717,12 @@ import { site } from '../data/site';
           </p>
           <p>
             Our emails say just enough to send you to the portal: your name, your project's name and reference, what's
-            waiting for you, such as a revision or report number and its dates, and, in some emails such as a handover
-            email, the type of work, for example "Managed Build". They never include prices, comments, what a report
-            says or attachments: the details stay behind sign-in. Our emails have no tracking pixels or tracked links,
-            and we don't record whether you open them or click anything. We don't send marketing emails.
+            waiting for you, such as a revision or report number and its dates, or an invoice's number, its due date
+            and whether you can pay it by card in the portal, and, in some emails such as a handover email, the type of
+            work, for example "Managed Build". A payment confirmation also says the date we received the payment and
+            whether it paid the invoice in full. They never include prices, amounts, comments, what a report says or
+            attachments: the details stay behind sign-in. Our emails have no tracking pixels or tracked links, and we
+            don't record whether you open them or click anything. We don't send marketing emails.
           </p>
         </section>
 
