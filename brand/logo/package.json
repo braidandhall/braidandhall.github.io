@@ -1,0 +1,12 @@
+{
+  "name": "braidandhall-logo-files",
+  "private": true,
+  "type": "module",
+  "description": "Generator for the Braid & Hall logo files (formats, resolutions, ratios). Not part of the site build. Reuses the artwork code in ../social/lib, so run `npm ci` in ../social first.",
+  "scripts": {
+    "build": "node generate.mjs"
+  },
+  "dependencies": {
+    "sharp": "0.35.6"
+  }
+}
