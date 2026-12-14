@@ -53,8 +53,8 @@ export const office = {
 /**
  * Company registration number. Set this string once it is known; until then a visible
  * placeholder is shown in the footer, and the build warns. The privacy notice has its own
- * company number, registered address and ICO registration number (currently the staging
- * dummies XXXX and YYYY) in src/pages/privacy.astro, which are filled in by hand.
+ * company number, registered address and ICO registration number (currently the placeholder
+ * "[To be added]") in src/pages/privacy.astro, which are filled in by hand.
  */
 export const companyNumber: string | null = null;
 export const companyNumberText = companyNumber ?? '[to be added]';
