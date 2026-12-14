@@ -49,6 +49,7 @@ is set and `check-dist` fails the build if `localhost` ever appears in the outpu
 | Which pages exist for the sitemap and breadcrumbs | `pages` in `src/data/site.ts`. A new page must be added there; the build stops if a page passes a `path` that is not in the list. |
 | Structured data (the JSON-LD block on every page except 404) | `src/lib/structured-data.ts`, written by `src/layouts/Base.astro`. The business description is `businessDescription` in `src/data/site.ts`. It carries no company number, address or telephone until those are real. |
 | Link-preview image and touch icon | `shareImage` and `touchIcon` in `src/data/site.ts`. The files come from `brand/social/` via `node brand/social/publish-to-site.mjs` (see its README). They are the only PNGs the build allows. |
+| Logo files (SVG, PDF, PNG, WebP, JPG, favicons, fixed-ratio canvases) | `brand/logo/`, made by its own generator. Not served by the site. See `brand/logo/README.md`. |
 | The sitemap | `src/pages/sitemap.xml.ts`, built from `pages`. It is not advertised in `robots.txt` yet (see [Turning indexing on later](#turning-indexing-on-later)). |
 
 Images live in `public/images/` and the one video in `public/video/`. Record the source and permission of every image in
