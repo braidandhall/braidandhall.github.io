@@ -165,6 +165,15 @@ import { site } from '../data/site';
                     address, password or anything you type into a form. We also keep a record of who did what in the portal and when.
                   </td>
                 </tr>
+                <tr>
+                  <th scope="row">
+                    Notices
+                  </th>
+                  <td>
+                    If you dismiss a notice in the portal's notification bell, we keep which item it was and when you
+                    dismissed it, so it doesn't come back. We don't record what you read.
+                  </td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -719,6 +728,14 @@ import { site } from '../data/site';
                   </th>
                   <td>
                     35 days, so anything deleted stays in backups for up to 35 days
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Notices you've dismissed in the portal (which item, and when)
+                  </th>
+                  <td>
+                    30 days after you dismiss them, then deleted
                   </td>
                 </tr>
                 <tr>
