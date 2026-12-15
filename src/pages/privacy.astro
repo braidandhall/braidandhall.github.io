@@ -159,8 +159,10 @@ import { site } from '../data/site';
                   <td>
                     Your IP address: when you sign in or reset your password (for Amazon's security checks, which also
                     note the rough location it points to), and when you add, open or download a file (with the file's
-                    name when you open or download it). Our server logs of requests to the portal may also record it.
-                    We also keep a record of who did what in the portal and when.
+                    name when you open or download it). Our hosting records each request to the portal: your IP address, the date
+                    and time, the page's address (it names a project or document by a code, not by its name), and
+                    whether it worked. We use it to keep the portal secure and to find misuse. It holds no name, email
+                    address, password or anything you type into a form. We also keep a record of who did what in the portal and when.
                   </td>
                 </tr>
               </tbody>
@@ -687,10 +689,10 @@ import { site } from '../data/site';
                 </tr>
                 <tr>
                   <th scope="row">
-                    Portal and server logs, which may include IP addresses
+                    Portal access logs, with your IP address
                   </th>
                   <td>
-                    1 year
+                    30 days, then deleted automatically
                   </td>
                 </tr>
                 <tr>
