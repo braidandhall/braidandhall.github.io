@@ -100,7 +100,7 @@ const UNAPPROVED_CLAIMS = [
 ];
 // Design-stage wording: visualisations come with the agreed design service, not with every enquiry or before any commitment.
 const OVERCLAIMED_VISUALS = ['see it before you commit', 'before any commitment starts', 'every design in drawings', 'leading ai-assisted'];
-const ALLOWED_HOSTS = new Set(['braidandhall.uk', 'portal.braidandhall.uk', 'ico.org.uk', 'www.w3.org']);
+const ALLOWED_HOSTS = new Set(['braidandhall.uk', 'portal.braidandhall.uk', 'ico.org.uk', 'www.w3.org', 'improvmx.com', 'www.123-reg.co.uk']);
 const PORTAL_URL = 'https://portal.braidandhall.uk/';
 const SECRET_PATTERNS = [
   /gh[pousr]_[A-Za-z0-9]{20,}/, /github_pat_[A-Za-z0-9_]{20,}/, /AKIA[0-9A-Z]{16}/,
