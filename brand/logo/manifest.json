@@ -2,440 +2,660 @@
   {
     "lockup": "mark",
     "colourway": "colour-on-light",
-    "label": "Monogram",
+    "label": "Compact mark",
     "note": "Ink and bronze, for pearl, white and other light grounds",
-    "aspect": 0.709,
+    "aspect": 2.684,
     "files": [
       {
         "format": "svg",
         "file": "svg/mark/mark-colour-on-light.svg",
-        "unit": "709.25 x 1000 units"
+        "unit": "2684.5 x 1000 units"
       },
       {
         "format": "pdf",
         "file": "pdf/mark/mark-colour-on-light.pdf",
-        "unit": "709 x 1000 pt page"
+        "unit": "2685 x 1000 pt page"
       },
       {
         "format": "png",
-        "file": "png/mark/mark-colour-on-light-128x180.png",
+        "file": "png/mark/mark-colour-on-light-128x48.png",
         "w": 128,
-        "h": 180
+        "h": 48
       },
       {
         "format": "png",
-        "file": "png/mark/mark-colour-on-light-256x361.png",
+        "file": "png/mark/mark-colour-on-light-256x95.png",
         "w": 256,
-        "h": 361
+        "h": 95
       },
       {
         "format": "png",
-        "file": "png/mark/mark-colour-on-light-512x722.png",
+        "file": "png/mark/mark-colour-on-light-512x191.png",
         "w": 512,
-        "h": 722
+        "h": 191
       },
       {
         "format": "png",
-        "file": "png/mark/mark-colour-on-light-1024x1444.png",
+        "file": "png/mark/mark-colour-on-light-1024x381.png",
         "w": 1024,
-        "h": 1444
+        "h": 381
       },
       {
         "format": "webp",
-        "file": "webp/mark/mark-colour-on-light-256x361.webp",
+        "file": "webp/mark/mark-colour-on-light-256x95.webp",
         "w": 256,
-        "h": 361
+        "h": 95
       },
       {
         "format": "webp",
-        "file": "webp/mark/mark-colour-on-light-512x722.webp",
+        "file": "webp/mark/mark-colour-on-light-512x191.webp",
         "w": 512,
-        "h": 722
+        "h": 191
       }
     ]
   },
   {
     "lockup": "mark",
     "colourway": "colour-on-dark",
-    "label": "Monogram",
+    "label": "Compact mark",
     "note": "Pearl and bronze, for ink and other dark grounds",
-    "aspect": 0.709,
+    "aspect": 2.684,
     "files": [
       {
         "format": "svg",
         "file": "svg/mark/mark-colour-on-dark.svg",
-        "unit": "709.25 x 1000 units"
+        "unit": "2684.5 x 1000 units"
       },
       {
         "format": "pdf",
         "file": "pdf/mark/mark-colour-on-dark.pdf",
-        "unit": "709 x 1000 pt page"
+        "unit": "2685 x 1000 pt page"
       },
       {
         "format": "png",
-        "file": "png/mark/mark-colour-on-dark-128x180.png",
+        "file": "png/mark/mark-colour-on-dark-128x48.png",
         "w": 128,
-        "h": 180
+        "h": 48
       },
       {
         "format": "png",
-        "file": "png/mark/mark-colour-on-dark-256x361.png",
+        "file": "png/mark/mark-colour-on-dark-256x95.png",
         "w": 256,
-        "h": 361
+        "h": 95
       },
       {
         "format": "png",
-        "file": "png/mark/mark-colour-on-dark-512x722.png",
+        "file": "png/mark/mark-colour-on-dark-512x191.png",
         "w": 512,
-        "h": 722
+        "h": 191
       },
       {
         "format": "png",
-        "file": "png/mark/mark-colour-on-dark-1024x1444.png",
+        "file": "png/mark/mark-colour-on-dark-1024x381.png",
         "w": 1024,
-        "h": 1444
+        "h": 381
       },
       {
         "format": "webp",
-        "file": "webp/mark/mark-colour-on-dark-256x361.webp",
+        "file": "webp/mark/mark-colour-on-dark-256x95.webp",
         "w": 256,
-        "h": 361
+        "h": 95
       },
       {
         "format": "webp",
-        "file": "webp/mark/mark-colour-on-dark-512x722.webp",
+        "file": "webp/mark/mark-colour-on-dark-512x191.webp",
         "w": 512,
-        "h": 722
+        "h": 191
       }
     ]
   },
   {
     "lockup": "mark",
     "colourway": "one-colour-ink",
-    "label": "Monogram",
+    "label": "Compact mark",
     "note": "Ink only, for single-ink print, engraving and embossing on light grounds",
-    "aspect": 0.709,
+    "aspect": 2.684,
     "files": [
       {
         "format": "svg",
         "file": "svg/mark/mark-one-colour-ink.svg",
-        "unit": "709.25 x 1000 units"
+        "unit": "2684.5 x 1000 units"
       },
       {
         "format": "pdf",
         "file": "pdf/mark/mark-one-colour-ink.pdf",
-        "unit": "709 x 1000 pt page"
+        "unit": "2685 x 1000 pt page"
       },
       {
         "format": "png",
-        "file": "png/mark/mark-one-colour-ink-128x180.png",
+        "file": "png/mark/mark-one-colour-ink-128x48.png",
         "w": 128,
-        "h": 180
+        "h": 48
       },
       {
         "format": "png",
-        "file": "png/mark/mark-one-colour-ink-256x361.png",
+        "file": "png/mark/mark-one-colour-ink-256x95.png",
         "w": 256,
-        "h": 361
+        "h": 95
       },
       {
         "format": "png",
-        "file": "png/mark/mark-one-colour-ink-512x722.png",
+        "file": "png/mark/mark-one-colour-ink-512x191.png",
         "w": 512,
-        "h": 722
+        "h": 191
       },
       {
         "format": "png",
-        "file": "png/mark/mark-one-colour-ink-1024x1444.png",
+        "file": "png/mark/mark-one-colour-ink-1024x381.png",
         "w": 1024,
-        "h": 1444
+        "h": 381
       },
       {
         "format": "webp",
-        "file": "webp/mark/mark-one-colour-ink-256x361.webp",
+        "file": "webp/mark/mark-one-colour-ink-256x95.webp",
         "w": 256,
-        "h": 361
+        "h": 95
       },
       {
         "format": "webp",
-        "file": "webp/mark/mark-one-colour-ink-512x722.webp",
+        "file": "webp/mark/mark-one-colour-ink-512x191.webp",
         "w": 512,
-        "h": 722
+        "h": 191
       }
     ]
   },
   {
     "lockup": "mark",
     "colourway": "one-colour-pearl",
-    "label": "Monogram",
+    "label": "Compact mark",
     "note": "Pearl only, for foil, etching and single-ink print on dark grounds",
-    "aspect": 0.709,
+    "aspect": 2.684,
     "files": [
       {
         "format": "svg",
         "file": "svg/mark/mark-one-colour-pearl.svg",
-        "unit": "709.25 x 1000 units"
+        "unit": "2684.5 x 1000 units"
       },
       {
         "format": "pdf",
         "file": "pdf/mark/mark-one-colour-pearl.pdf",
-        "unit": "709 x 1000 pt page"
+        "unit": "2685 x 1000 pt page"
       },
       {
         "format": "png",
-        "file": "png/mark/mark-one-colour-pearl-128x180.png",
+        "file": "png/mark/mark-one-colour-pearl-128x48.png",
         "w": 128,
-        "h": 180
+        "h": 48
       },
       {
         "format": "png",
-        "file": "png/mark/mark-one-colour-pearl-256x361.png",
+        "file": "png/mark/mark-one-colour-pearl-256x95.png",
         "w": 256,
-        "h": 361
+        "h": 95
       },
       {
         "format": "png",
-        "file": "png/mark/mark-one-colour-pearl-512x722.png",
+        "file": "png/mark/mark-one-colour-pearl-512x191.png",
         "w": 512,
-        "h": 722
+        "h": 191
       },
       {
         "format": "png",
-        "file": "png/mark/mark-one-colour-pearl-1024x1444.png",
+        "file": "png/mark/mark-one-colour-pearl-1024x381.png",
         "w": 1024,
-        "h": 1444
+        "h": 381
       },
       {
         "format": "webp",
-        "file": "webp/mark/mark-one-colour-pearl-256x361.webp",
+        "file": "webp/mark/mark-one-colour-pearl-256x95.webp",
         "w": 256,
-        "h": 361
+        "h": 95
       },
       {
         "format": "webp",
-        "file": "webp/mark/mark-one-colour-pearl-512x722.webp",
+        "file": "webp/mark/mark-one-colour-pearl-512x191.webp",
         "w": 512,
-        "h": 722
+        "h": 191
+      }
+    ]
+  },
+  {
+    "lockup": "mark-small",
+    "colourway": "colour-on-light",
+    "label": "Compact mark, small-size cut",
+    "note": "Ink and bronze, for pearl, white and other light grounds",
+    "aspect": 1.084,
+    "files": [
+      {
+        "format": "svg",
+        "file": "svg/mark-small/mark-small-colour-on-light.svg",
+        "unit": "1084 x 1000 units"
+      },
+      {
+        "format": "pdf",
+        "file": "pdf/mark-small/mark-small-colour-on-light.pdf",
+        "unit": "1084 x 1000 pt page"
+      },
+      {
+        "format": "png",
+        "file": "png/mark-small/mark-small-colour-on-light-64x59.png",
+        "w": 64,
+        "h": 59
+      },
+      {
+        "format": "png",
+        "file": "png/mark-small/mark-small-colour-on-light-128x118.png",
+        "w": 128,
+        "h": 118
+      },
+      {
+        "format": "png",
+        "file": "png/mark-small/mark-small-colour-on-light-256x236.png",
+        "w": 256,
+        "h": 236
+      },
+      {
+        "format": "png",
+        "file": "png/mark-small/mark-small-colour-on-light-512x472.png",
+        "w": 512,
+        "h": 472
+      },
+      {
+        "format": "webp",
+        "file": "webp/mark-small/mark-small-colour-on-light-256x236.webp",
+        "w": 256,
+        "h": 236
+      },
+      {
+        "format": "webp",
+        "file": "webp/mark-small/mark-small-colour-on-light-512x472.webp",
+        "w": 512,
+        "h": 472
+      }
+    ]
+  },
+  {
+    "lockup": "mark-small",
+    "colourway": "colour-on-dark",
+    "label": "Compact mark, small-size cut",
+    "note": "Pearl and bronze, for ink and other dark grounds",
+    "aspect": 1.084,
+    "files": [
+      {
+        "format": "svg",
+        "file": "svg/mark-small/mark-small-colour-on-dark.svg",
+        "unit": "1084 x 1000 units"
+      },
+      {
+        "format": "pdf",
+        "file": "pdf/mark-small/mark-small-colour-on-dark.pdf",
+        "unit": "1084 x 1000 pt page"
+      },
+      {
+        "format": "png",
+        "file": "png/mark-small/mark-small-colour-on-dark-64x59.png",
+        "w": 64,
+        "h": 59
+      },
+      {
+        "format": "png",
+        "file": "png/mark-small/mark-small-colour-on-dark-128x118.png",
+        "w": 128,
+        "h": 118
+      },
+      {
+        "format": "png",
+        "file": "png/mark-small/mark-small-colour-on-dark-256x236.png",
+        "w": 256,
+        "h": 236
+      },
+      {
+        "format": "png",
+        "file": "png/mark-small/mark-small-colour-on-dark-512x472.png",
+        "w": 512,
+        "h": 472
+      },
+      {
+        "format": "webp",
+        "file": "webp/mark-small/mark-small-colour-on-dark-256x236.webp",
+        "w": 256,
+        "h": 236
+      },
+      {
+        "format": "webp",
+        "file": "webp/mark-small/mark-small-colour-on-dark-512x472.webp",
+        "w": 512,
+        "h": 472
+      }
+    ]
+  },
+  {
+    "lockup": "mark-small",
+    "colourway": "one-colour-ink",
+    "label": "Compact mark, small-size cut",
+    "note": "Ink only, for single-ink print, engraving and embossing on light grounds",
+    "aspect": 1.084,
+    "files": [
+      {
+        "format": "svg",
+        "file": "svg/mark-small/mark-small-one-colour-ink.svg",
+        "unit": "1084 x 1000 units"
+      },
+      {
+        "format": "pdf",
+        "file": "pdf/mark-small/mark-small-one-colour-ink.pdf",
+        "unit": "1084 x 1000 pt page"
+      },
+      {
+        "format": "png",
+        "file": "png/mark-small/mark-small-one-colour-ink-64x59.png",
+        "w": 64,
+        "h": 59
+      },
+      {
+        "format": "png",
+        "file": "png/mark-small/mark-small-one-colour-ink-128x118.png",
+        "w": 128,
+        "h": 118
+      },
+      {
+        "format": "png",
+        "file": "png/mark-small/mark-small-one-colour-ink-256x236.png",
+        "w": 256,
+        "h": 236
+      },
+      {
+        "format": "png",
+        "file": "png/mark-small/mark-small-one-colour-ink-512x472.png",
+        "w": 512,
+        "h": 472
+      },
+      {
+        "format": "webp",
+        "file": "webp/mark-small/mark-small-one-colour-ink-256x236.webp",
+        "w": 256,
+        "h": 236
+      },
+      {
+        "format": "webp",
+        "file": "webp/mark-small/mark-small-one-colour-ink-512x472.webp",
+        "w": 512,
+        "h": 472
+      }
+    ]
+  },
+  {
+    "lockup": "mark-small",
+    "colourway": "one-colour-pearl",
+    "label": "Compact mark, small-size cut",
+    "note": "Pearl only, for foil, etching and single-ink print on dark grounds",
+    "aspect": 1.084,
+    "files": [
+      {
+        "format": "svg",
+        "file": "svg/mark-small/mark-small-one-colour-pearl.svg",
+        "unit": "1084 x 1000 units"
+      },
+      {
+        "format": "pdf",
+        "file": "pdf/mark-small/mark-small-one-colour-pearl.pdf",
+        "unit": "1084 x 1000 pt page"
+      },
+      {
+        "format": "png",
+        "file": "png/mark-small/mark-small-one-colour-pearl-64x59.png",
+        "w": 64,
+        "h": 59
+      },
+      {
+        "format": "png",
+        "file": "png/mark-small/mark-small-one-colour-pearl-128x118.png",
+        "w": 128,
+        "h": 118
+      },
+      {
+        "format": "png",
+        "file": "png/mark-small/mark-small-one-colour-pearl-256x236.png",
+        "w": 256,
+        "h": 236
+      },
+      {
+        "format": "png",
+        "file": "png/mark-small/mark-small-one-colour-pearl-512x472.png",
+        "w": 512,
+        "h": 472
+      },
+      {
+        "format": "webp",
+        "file": "webp/mark-small/mark-small-one-colour-pearl-256x236.webp",
+        "w": 256,
+        "h": 236
+      },
+      {
+        "format": "webp",
+        "file": "webp/mark-small/mark-small-one-colour-pearl-512x472.webp",
+        "w": 512,
+        "h": 472
       }
     ]
   },
   {
     "lockup": "wordmark",
     "colourway": "colour-on-light",
-    "label": "Horizontal wordmark",
+    "label": "One-line wordmark",
     "note": "Ink and bronze, for pearl, white and other light grounds",
-    "aspect": 4.306,
+    "aspect": 6.531,
     "files": [
       {
         "format": "svg",
         "file": "svg/wordmark/wordmark-colour-on-light.svg",
-        "unit": "5728.492 x 1330.386 units"
+        "unit": "10168.701 x 1556.892 units"
       },
       {
         "format": "pdf",
         "file": "pdf/wordmark/wordmark-colour-on-light.pdf",
-        "unit": "5728 x 1330 pt page"
+        "unit": "10169 x 1557 pt page"
       },
       {
         "format": "png",
-        "file": "png/wordmark/wordmark-colour-on-light-600x139.png",
+        "file": "png/wordmark/wordmark-colour-on-light-600x92.png",
         "w": 600,
-        "h": 139
+        "h": 92
       },
       {
         "format": "png",
-        "file": "png/wordmark/wordmark-colour-on-light-1200x279.png",
+        "file": "png/wordmark/wordmark-colour-on-light-1200x184.png",
         "w": 1200,
-        "h": 279
+        "h": 184
       },
       {
         "format": "png",
-        "file": "png/wordmark/wordmark-colour-on-light-2400x557.png",
+        "file": "png/wordmark/wordmark-colour-on-light-2400x367.png",
         "w": 2400,
-        "h": 557
+        "h": 367
       },
       {
         "format": "png",
-        "file": "png/wordmark/wordmark-colour-on-light-4800x1115.png",
+        "file": "png/wordmark/wordmark-colour-on-light-4800x735.png",
         "w": 4800,
-        "h": 1115
+        "h": 735
       },
       {
         "format": "webp",
-        "file": "webp/wordmark/wordmark-colour-on-light-1200x279.webp",
+        "file": "webp/wordmark/wordmark-colour-on-light-1200x184.webp",
         "w": 1200,
-        "h": 279
+        "h": 184
       },
       {
         "format": "webp",
-        "file": "webp/wordmark/wordmark-colour-on-light-2400x557.webp",
+        "file": "webp/wordmark/wordmark-colour-on-light-2400x367.webp",
         "w": 2400,
-        "h": 557
+        "h": 367
       }
     ]
   },
   {
     "lockup": "wordmark",
     "colourway": "colour-on-dark",
-    "label": "Horizontal wordmark",
+    "label": "One-line wordmark",
     "note": "Pearl and bronze, for ink and other dark grounds",
-    "aspect": 4.306,
+    "aspect": 6.531,
     "files": [
       {
         "format": "svg",
         "file": "svg/wordmark/wordmark-colour-on-dark.svg",
-        "unit": "5728.492 x 1330.386 units"
+        "unit": "10168.701 x 1556.892 units"
       },
       {
         "format": "pdf",
         "file": "pdf/wordmark/wordmark-colour-on-dark.pdf",
-        "unit": "5728 x 1330 pt page"
+        "unit": "10169 x 1557 pt page"
       },
       {
         "format": "png",
-        "file": "png/wordmark/wordmark-colour-on-dark-600x139.png",
+        "file": "png/wordmark/wordmark-colour-on-dark-600x92.png",
         "w": 600,
-        "h": 139
+        "h": 92
       },
       {
         "format": "png",
-        "file": "png/wordmark/wordmark-colour-on-dark-1200x279.png",
+        "file": "png/wordmark/wordmark-colour-on-dark-1200x184.png",
         "w": 1200,
-        "h": 279
+        "h": 184
       },
       {
         "format": "png",
-        "file": "png/wordmark/wordmark-colour-on-dark-2400x557.png",
+        "file": "png/wordmark/wordmark-colour-on-dark-2400x367.png",
         "w": 2400,
-        "h": 557
+        "h": 367
       },
       {
         "format": "png",
-        "file": "png/wordmark/wordmark-colour-on-dark-4800x1115.png",
+        "file": "png/wordmark/wordmark-colour-on-dark-4800x735.png",
         "w": 4800,
-        "h": 1115
+        "h": 735
       },
       {
         "format": "webp",
-        "file": "webp/wordmark/wordmark-colour-on-dark-1200x279.webp",
+        "file": "webp/wordmark/wordmark-colour-on-dark-1200x184.webp",
         "w": 1200,
-        "h": 279
+        "h": 184
       },
       {
         "format": "webp",
-        "file": "webp/wordmark/wordmark-colour-on-dark-2400x557.webp",
+        "file": "webp/wordmark/wordmark-colour-on-dark-2400x367.webp",
         "w": 2400,
-        "h": 557
+        "h": 367
       }
     ]
   },
   {
     "lockup": "wordmark",
     "colourway": "one-colour-ink",
-    "label": "Horizontal wordmark",
+    "label": "One-line wordmark",
     "note": "Ink only, for single-ink print, engraving and embossing on light grounds",
-    "aspect": 4.306,
+    "aspect": 6.531,
     "files": [
       {
         "format": "svg",
         "file": "svg/wordmark/wordmark-one-colour-ink.svg",
-        "unit": "5728.492 x 1330.386 units"
+        "unit": "10168.701 x 1556.892 units"
       },
       {
         "format": "pdf",
         "file": "pdf/wordmark/wordmark-one-colour-ink.pdf",
-        "unit": "5728 x 1330 pt page"
+        "unit": "10169 x 1557 pt page"
       },
       {
         "format": "png",
-        "file": "png/wordmark/wordmark-one-colour-ink-600x139.png",
+        "file": "png/wordmark/wordmark-one-colour-ink-600x92.png",
         "w": 600,
-        "h": 139
+        "h": 92
       },
       {
         "format": "png",
-        "file": "png/wordmark/wordmark-one-colour-ink-1200x279.png",
+        "file": "png/wordmark/wordmark-one-colour-ink-1200x184.png",
         "w": 1200,
-        "h": 279
+        "h": 184
       },
       {
         "format": "png",
-        "file": "png/wordmark/wordmark-one-colour-ink-2400x557.png",
+        "file": "png/wordmark/wordmark-one-colour-ink-2400x367.png",
         "w": 2400,
-        "h": 557
+        "h": 367
       },
       {
         "format": "png",
-        "file": "png/wordmark/wordmark-one-colour-ink-4800x1115.png",
+        "file": "png/wordmark/wordmark-one-colour-ink-4800x735.png",
         "w": 4800,
-        "h": 1115
+        "h": 735
       },
       {
         "format": "webp",
-        "file": "webp/wordmark/wordmark-one-colour-ink-1200x279.webp",
+        "file": "webp/wordmark/wordmark-one-colour-ink-1200x184.webp",
         "w": 1200,
-        "h": 279
+        "h": 184
       },
       {
         "format": "webp",
-        "file": "webp/wordmark/wordmark-one-colour-ink-2400x557.webp",
+        "file": "webp/wordmark/wordmark-one-colour-ink-2400x367.webp",
         "w": 2400,
-        "h": 557
+        "h": 367
       }
     ]
   },
   {
     "lockup": "wordmark",
     "colourway": "one-colour-pearl",
-    "label": "Horizontal wordmark",
+    "label": "One-line wordmark",
     "note": "Pearl only, for foil, etching and single-ink print on dark grounds",
-    "aspect": 4.306,
+    "aspect": 6.531,
     "files": [
       {
         "format": "svg",
         "file": "svg/wordmark/wordmark-one-colour-pearl.svg",
-        "unit": "5728.492 x 1330.386 units"
+        "unit": "10168.701 x 1556.892 units"
       },
       {
         "format": "pdf",
         "file": "pdf/wordmark/wordmark-one-colour-pearl.pdf",
-        "unit": "5728 x 1330 pt page"
+        "unit": "10169 x 1557 pt page"
       },
       {
         "format": "png",
-        "file": "png/wordmark/wordmark-one-colour-pearl-600x139.png",
+        "file": "png/wordmark/wordmark-one-colour-pearl-600x92.png",
         "w": 600,
-        "h": 139
+        "h": 92
       },
       {
         "format": "png",
-        "file": "png/wordmark/wordmark-one-colour-pearl-1200x279.png",
+        "file": "png/wordmark/wordmark-one-colour-pearl-1200x184.png",
         "w": 1200,
-        "h": 279
+        "h": 184
       },
       {
         "format": "png",
-        "file": "png/wordmark/wordmark-one-colour-pearl-2400x557.png",
+        "file": "png/wordmark/wordmark-one-colour-pearl-2400x367.png",
         "w": 2400,
-        "h": 557
+        "h": 367
       },
       {
         "format": "png",
-        "file": "png/wordmark/wordmark-one-colour-pearl-4800x1115.png",
+        "file": "png/wordmark/wordmark-one-colour-pearl-4800x735.png",
         "w": 4800,
-        "h": 1115
+        "h": 735
       },
       {
         "format": "webp",
-        "file": "webp/wordmark/wordmark-one-colour-pearl-1200x279.webp",
+        "file": "webp/wordmark/wordmark-one-colour-pearl-1200x184.webp",
         "w": 1200,
-        "h": 279
+        "h": 184
       },
       {
         "format": "webp",
-        "file": "webp/wordmark/wordmark-one-colour-pearl-2400x557.webp",
+        "file": "webp/wordmark/wordmark-one-colour-pearl-2400x367.webp",
         "w": 2400,
-        "h": 557
+        "h": 367
       }
     ]
   },
@@ -444,53 +664,53 @@
     "colourway": "colour-on-light",
     "label": "Stacked lockup",
     "note": "Ink and bronze, for pearl, white and other light grounds",
-    "aspect": 1.448,
+    "aspect": 1.239,
     "files": [
       {
         "format": "svg",
         "file": "svg/stacked/stacked-colour-on-light.svg",
-        "unit": "5728.079 x 3956.605 units"
+        "unit": "4413.383 x 3561.723 units"
       },
       {
         "format": "pdf",
         "file": "pdf/stacked/stacked-colour-on-light.pdf",
-        "unit": "5728 x 3957 pt page"
+        "unit": "4413 x 3562 pt page"
       },
       {
         "format": "png",
-        "file": "png/stacked/stacked-colour-on-light-600x414.png",
+        "file": "png/stacked/stacked-colour-on-light-600x484.png",
         "w": 600,
-        "h": 414
+        "h": 484
       },
       {
         "format": "png",
-        "file": "png/stacked/stacked-colour-on-light-1200x829.png",
+        "file": "png/stacked/stacked-colour-on-light-1200x968.png",
         "w": 1200,
-        "h": 829
+        "h": 968
       },
       {
         "format": "png",
-        "file": "png/stacked/stacked-colour-on-light-2400x1658.png",
+        "file": "png/stacked/stacked-colour-on-light-2400x1937.png",
         "w": 2400,
-        "h": 1658
+        "h": 1937
       },
       {
         "format": "png",
-        "file": "png/stacked/stacked-colour-on-light-4800x3316.png",
+        "file": "png/stacked/stacked-colour-on-light-4800x3874.png",
         "w": 4800,
-        "h": 3316
+        "h": 3874
       },
       {
         "format": "webp",
-        "file": "webp/stacked/stacked-colour-on-light-1200x829.webp",
+        "file": "webp/stacked/stacked-colour-on-light-1200x968.webp",
         "w": 1200,
-        "h": 829
+        "h": 968
       },
       {
         "format": "webp",
-        "file": "webp/stacked/stacked-colour-on-light-2400x1658.webp",
+        "file": "webp/stacked/stacked-colour-on-light-2400x1937.webp",
         "w": 2400,
-        "h": 1658
+        "h": 1937
       }
     ]
   },
@@ -499,53 +719,53 @@
     "colourway": "colour-on-dark",
     "label": "Stacked lockup",
     "note": "Pearl and bronze, for ink and other dark grounds",
-    "aspect": 1.448,
+    "aspect": 1.239,
     "files": [
       {
         "format": "svg",
         "file": "svg/stacked/stacked-colour-on-dark.svg",
-        "unit": "5728.079 x 3956.605 units"
+        "unit": "4413.383 x 3561.723 units"
       },
       {
         "format": "pdf",
         "file": "pdf/stacked/stacked-colour-on-dark.pdf",
-        "unit": "5728 x 3957 pt page"
+        "unit": "4413 x 3562 pt page"
       },
       {
         "format": "png",
-        "file": "png/stacked/stacked-colour-on-dark-600x414.png",
+        "file": "png/stacked/stacked-colour-on-dark-600x484.png",
         "w": 600,
-        "h": 414
+        "h": 484
       },
       {
         "format": "png",
-        "file": "png/stacked/stacked-colour-on-dark-1200x829.png",
+        "file": "png/stacked/stacked-colour-on-dark-1200x968.png",
         "w": 1200,
-        "h": 829
+        "h": 968
       },
       {
         "format": "png",
-        "file": "png/stacked/stacked-colour-on-dark-2400x1658.png",
+        "file": "png/stacked/stacked-colour-on-dark-2400x1937.png",
         "w": 2400,
-        "h": 1658
+        "h": 1937
       },
       {
         "format": "png",
-        "file": "png/stacked/stacked-colour-on-dark-4800x3316.png",
+        "file": "png/stacked/stacked-colour-on-dark-4800x3874.png",
         "w": 4800,
-        "h": 3316
+        "h": 3874
       },
       {
         "format": "webp",
-        "file": "webp/stacked/stacked-colour-on-dark-1200x829.webp",
+        "file": "webp/stacked/stacked-colour-on-dark-1200x968.webp",
         "w": 1200,
-        "h": 829
+        "h": 968
       },
       {
         "format": "webp",
-        "file": "webp/stacked/stacked-colour-on-dark-2400x1658.webp",
+        "file": "webp/stacked/stacked-colour-on-dark-2400x1937.webp",
         "w": 2400,
-        "h": 1658
+        "h": 1937
       }
     ]
   },
@@ -554,53 +774,53 @@
     "colourway": "one-colour-ink",
     "label": "Stacked lockup",
     "note": "Ink only, for single-ink print, engraving and embossing on light grounds",
-    "aspect": 1.448,
+    "aspect": 1.239,
     "files": [
       {
         "format": "svg",
         "file": "svg/stacked/stacked-one-colour-ink.svg",
-        "unit": "5728.079 x 3956.605 units"
+        "unit": "4413.383 x 3561.723 units"
       },
       {
         "format": "pdf",
         "file": "pdf/stacked/stacked-one-colour-ink.pdf",
-        "unit": "5728 x 3957 pt page"
+        "unit": "4413 x 3562 pt page"
       },
       {
         "format": "png",
-        "file": "png/stacked/stacked-one-colour-ink-600x414.png",
+        "file": "png/stacked/stacked-one-colour-ink-600x484.png",
         "w": 600,
-        "h": 414
+        "h": 484
       },
       {
         "format": "png",
-        "file": "png/stacked/stacked-one-colour-ink-1200x829.png",
+        "file": "png/stacked/stacked-one-colour-ink-1200x968.png",
         "w": 1200,
-        "h": 829
+        "h": 968
       },
       {
         "format": "png",
-        "file": "png/stacked/stacked-one-colour-ink-2400x1658.png",
+        "file": "png/stacked/stacked-one-colour-ink-2400x1937.png",
         "w": 2400,
-        "h": 1658
+        "h": 1937
       },
       {
         "format": "png",
-        "file": "png/stacked/stacked-one-colour-ink-4800x3316.png",
+        "file": "png/stacked/stacked-one-colour-ink-4800x3874.png",
         "w": 4800,
-        "h": 3316
+        "h": 3874
       },
       {
         "format": "webp",
-        "file": "webp/stacked/stacked-one-colour-ink-1200x829.webp",
+        "file": "webp/stacked/stacked-one-colour-ink-1200x968.webp",
         "w": 1200,
-        "h": 829
+        "h": 968
       },
       {
         "format": "webp",
-        "file": "webp/stacked/stacked-one-colour-ink-2400x1658.webp",
+        "file": "webp/stacked/stacked-one-colour-ink-2400x1937.webp",
         "w": 2400,
-        "h": 1658
+        "h": 1937
       }
     ]
   },
@@ -609,53 +829,53 @@
     "colourway": "one-colour-pearl",
     "label": "Stacked lockup",
     "note": "Pearl only, for foil, etching and single-ink print on dark grounds",
-    "aspect": 1.448,
+    "aspect": 1.239,
     "files": [
       {
         "format": "svg",
         "file": "svg/stacked/stacked-one-colour-pearl.svg",
-        "unit": "5728.079 x 3956.605 units"
+        "unit": "4413.383 x 3561.723 units"
       },
       {
         "format": "pdf",
         "file": "pdf/stacked/stacked-one-colour-pearl.pdf",
-        "unit": "5728 x 3957 pt page"
+        "unit": "4413 x 3562 pt page"
       },
       {
         "format": "png",
-        "file": "png/stacked/stacked-one-colour-pearl-600x414.png",
+        "file": "png/stacked/stacked-one-colour-pearl-600x484.png",
         "w": 600,
-        "h": 414
+        "h": 484
       },
       {
         "format": "png",
-        "file": "png/stacked/stacked-one-colour-pearl-1200x829.png",
+        "file": "png/stacked/stacked-one-colour-pearl-1200x968.png",
         "w": 1200,
-        "h": 829
+        "h": 968
       },
       {
         "format": "png",
-        "file": "png/stacked/stacked-one-colour-pearl-2400x1658.png",
+        "file": "png/stacked/stacked-one-colour-pearl-2400x1937.png",
         "w": 2400,
-        "h": 1658
+        "h": 1937
       },
       {
         "format": "png",
-        "file": "png/stacked/stacked-one-colour-pearl-4800x3316.png",
+        "file": "png/stacked/stacked-one-colour-pearl-4800x3874.png",
         "w": 4800,
-        "h": 3316
+        "h": 3874
       },
       {
         "format": "webp",
-        "file": "webp/stacked/stacked-one-colour-pearl-1200x829.webp",
+        "file": "webp/stacked/stacked-one-colour-pearl-1200x968.webp",
         "w": 1200,
-        "h": 829
+        "h": 968
       },
       {
         "format": "webp",
-        "file": "webp/stacked/stacked-one-colour-pearl-2400x1658.webp",
+        "file": "webp/stacked/stacked-one-colour-pearl-2400x1937.webp",
         "w": 2400,
-        "h": 1658
+        "h": 1937
       }
     ]
   },
@@ -664,53 +884,53 @@
     "colourway": "colour-on-light",
     "label": "Name only",
     "note": "Ink and bronze, for pearl, white and other light grounds",
-    "aspect": 7.758,
+    "aspect": 13.115,
     "files": [
       {
         "format": "svg",
         "file": "svg/name/name-colour-on-light.svg",
-        "unit": "5728.221 x 738.366 units"
+        "unit": "10168.256 x 775.325 units"
       },
       {
         "format": "pdf",
         "file": "pdf/name/name-colour-on-light.pdf",
-        "unit": "5728 x 738 pt page"
+        "unit": "10168 x 775 pt page"
       },
       {
         "format": "png",
-        "file": "png/name/name-colour-on-light-600x77.png",
+        "file": "png/name/name-colour-on-light-600x46.png",
         "w": 600,
-        "h": 77
+        "h": 46
       },
       {
         "format": "png",
-        "file": "png/name/name-colour-on-light-1200x155.png",
+        "file": "png/name/name-colour-on-light-1200x91.png",
         "w": 1200,
-        "h": 155
+        "h": 91
       },
       {
         "format": "png",
-        "file": "png/name/name-colour-on-light-2400x309.png",
+        "file": "png/name/name-colour-on-light-2400x183.png",
         "w": 2400,
-        "h": 309
+        "h": 183
       },
       {
         "format": "png",
-        "file": "png/name/name-colour-on-light-4800x619.png",
+        "file": "png/name/name-colour-on-light-4800x366.png",
         "w": 4800,
-        "h": 619
+        "h": 366
       },
       {
         "format": "webp",
-        "file": "webp/name/name-colour-on-light-1200x155.webp",
+        "file": "webp/name/name-colour-on-light-1200x91.webp",
         "w": 1200,
-        "h": 155
+        "h": 91
       },
       {
         "format": "webp",
-        "file": "webp/name/name-colour-on-light-2400x309.webp",
+        "file": "webp/name/name-colour-on-light-2400x183.webp",
         "w": 2400,
-        "h": 309
+        "h": 183
       }
     ]
   },
@@ -719,53 +939,53 @@
     "colourway": "colour-on-dark",
     "label": "Name only",
     "note": "Pearl and bronze, for ink and other dark grounds",
-    "aspect": 7.758,
+    "aspect": 13.115,
     "files": [
       {
         "format": "svg",
         "file": "svg/name/name-colour-on-dark.svg",
-        "unit": "5728.221 x 738.366 units"
+        "unit": "10168.256 x 775.325 units"
       },
       {
         "format": "pdf",
         "file": "pdf/name/name-colour-on-dark.pdf",
-        "unit": "5728 x 738 pt page"
+        "unit": "10168 x 775 pt page"
       },
       {
         "format": "png",
-        "file": "png/name/name-colour-on-dark-600x77.png",
+        "file": "png/name/name-colour-on-dark-600x46.png",
         "w": 600,
-        "h": 77
+        "h": 46
       },
       {
         "format": "png",
-        "file": "png/name/name-colour-on-dark-1200x155.png",
+        "file": "png/name/name-colour-on-dark-1200x91.png",
         "w": 1200,
-        "h": 155
+        "h": 91
       },
       {
         "format": "png",
-        "file": "png/name/name-colour-on-dark-2400x309.png",
+        "file": "png/name/name-colour-on-dark-2400x183.png",
         "w": 2400,
-        "h": 309
+        "h": 183
       },
       {
         "format": "png",
-        "file": "png/name/name-colour-on-dark-4800x619.png",
+        "file": "png/name/name-colour-on-dark-4800x366.png",
         "w": 4800,
-        "h": 619
+        "h": 366
       },
       {
         "format": "webp",
-        "file": "webp/name/name-colour-on-dark-1200x155.webp",
+        "file": "webp/name/name-colour-on-dark-1200x91.webp",
         "w": 1200,
-        "h": 155
+        "h": 91
       },
       {
         "format": "webp",
-        "file": "webp/name/name-colour-on-dark-2400x309.webp",
+        "file": "webp/name/name-colour-on-dark-2400x183.webp",
         "w": 2400,
-        "h": 309
+        "h": 183
       }
     ]
   },
@@ -774,53 +994,53 @@
     "colourway": "one-colour-ink",
     "label": "Name only",
     "note": "Ink only, for single-ink print, engraving and embossing on light grounds",
-    "aspect": 7.758,
+    "aspect": 13.115,
     "files": [
       {
         "format": "svg",
         "file": "svg/name/name-one-colour-ink.svg",
-        "unit": "5728.221 x 738.366 units"
+        "unit": "10168.256 x 775.325 units"
       },
       {
         "format": "pdf",
         "file": "pdf/name/name-one-colour-ink.pdf",
-        "unit": "5728 x 738 pt page"
+        "unit": "10168 x 775 pt page"
       },
       {
         "format": "png",
-        "file": "png/name/name-one-colour-ink-600x77.png",
+        "file": "png/name/name-one-colour-ink-600x46.png",
         "w": 600,
-        "h": 77
+        "h": 46
       },
       {
         "format": "png",
-        "file": "png/name/name-one-colour-ink-1200x155.png",
+        "file": "png/name/name-one-colour-ink-1200x91.png",
         "w": 1200,
-        "h": 155
+        "h": 91
       },
       {
         "format": "png",
-        "file": "png/name/name-one-colour-ink-2400x309.png",
+        "file": "png/name/name-one-colour-ink-2400x183.png",
         "w": 2400,
-        "h": 309
+        "h": 183
       },
       {
         "format": "png",
-        "file": "png/name/name-one-colour-ink-4800x619.png",
+        "file": "png/name/name-one-colour-ink-4800x366.png",
         "w": 4800,
-        "h": 619
+        "h": 366
       },
       {
         "format": "webp",
-        "file": "webp/name/name-one-colour-ink-1200x155.webp",
+        "file": "webp/name/name-one-colour-ink-1200x91.webp",
         "w": 1200,
-        "h": 155
+        "h": 91
       },
       {
         "format": "webp",
-        "file": "webp/name/name-one-colour-ink-2400x309.webp",
+        "file": "webp/name/name-one-colour-ink-2400x183.webp",
         "w": 2400,
-        "h": 309
+        "h": 183
       }
     ]
   },
@@ -829,53 +1049,53 @@
     "colourway": "one-colour-pearl",
     "label": "Name only",
     "note": "Pearl only, for foil, etching and single-ink print on dark grounds",
-    "aspect": 7.758,
+    "aspect": 13.115,
     "files": [
       {
         "format": "svg",
         "file": "svg/name/name-one-colour-pearl.svg",
-        "unit": "5728.221 x 738.366 units"
+        "unit": "10168.256 x 775.325 units"
       },
       {
         "format": "pdf",
         "file": "pdf/name/name-one-colour-pearl.pdf",
-        "unit": "5728 x 738 pt page"
+        "unit": "10168 x 775 pt page"
       },
       {
         "format": "png",
-        "file": "png/name/name-one-colour-pearl-600x77.png",
+        "file": "png/name/name-one-colour-pearl-600x46.png",
         "w": 600,
-        "h": 77
+        "h": 46
       },
       {
         "format": "png",
-        "file": "png/name/name-one-colour-pearl-1200x155.png",
+        "file": "png/name/name-one-colour-pearl-1200x91.png",
         "w": 1200,
-        "h": 155
+        "h": 91
       },
       {
         "format": "png",
-        "file": "png/name/name-one-colour-pearl-2400x309.png",
+        "file": "png/name/name-one-colour-pearl-2400x183.png",
         "w": 2400,
-        "h": 309
+        "h": 183
       },
       {
         "format": "png",
-        "file": "png/name/name-one-colour-pearl-4800x619.png",
+        "file": "png/name/name-one-colour-pearl-4800x366.png",
         "w": 4800,
-        "h": 619
+        "h": 366
       },
       {
         "format": "webp",
-        "file": "webp/name/name-one-colour-pearl-1200x155.webp",
+        "file": "webp/name/name-one-colour-pearl-1200x91.webp",
         "w": 1200,
-        "h": 155
+        "h": 91
       },
       {
         "format": "webp",
-        "file": "webp/name/name-one-colour-pearl-2400x309.webp",
+        "file": "webp/name/name-one-colour-pearl-2400x183.webp",
         "w": 2400,
-        "h": 309
+        "h": 183
       }
     ]
   },
@@ -923,7 +1143,7 @@
     "canvas": "1:1",
     "lockup": "mark",
     "ground": "pearl",
-    "use": "Square avatars and stamps (monogram)",
+    "use": "Square avatars and stamps (compact mark)",
     "files": [
       {
         "format": "png",
@@ -943,7 +1163,7 @@
     "canvas": "1:1",
     "lockup": "mark",
     "ground": "ink",
-    "use": "Square avatars and stamps (monogram)",
+    "use": "Square avatars and stamps (compact mark)",
     "files": [
       {
         "format": "png",
@@ -1282,26 +1502,26 @@
   {
     "lockup": "wordmark",
     "ground": "pearl",
-    "label": "Horizontal wordmark, on pearl, with clear space",
+    "label": "One-line wordmark, on pearl, with clear space",
     "files": [
       {
         "format": "jpg",
-        "file": "jpg/wordmark-on-pearl-2400x769.jpg",
+        "file": "jpg/wordmark-on-pearl-2400x617.jpg",
         "w": 2400,
-        "h": 769
+        "h": 617
       }
     ]
   },
   {
     "lockup": "wordmark",
     "ground": "ink",
-    "label": "Horizontal wordmark, on ink, with clear space",
+    "label": "One-line wordmark, on ink, with clear space",
     "files": [
       {
         "format": "jpg",
-        "file": "jpg/wordmark-on-ink-2400x769.jpg",
+        "file": "jpg/wordmark-on-ink-2400x617.jpg",
         "w": 2400,
-        "h": 769
+        "h": 617
       }
     ]
   },
@@ -1312,9 +1532,9 @@
     "files": [
       {
         "format": "jpg",
-        "file": "jpg/stacked-on-pearl-2400x1865.jpg",
+        "file": "jpg/stacked-on-pearl-2400x2050.jpg",
         "w": 2400,
-        "h": 1865
+        "h": 2050
       }
     ]
   },
@@ -1325,9 +1545,9 @@
     "files": [
       {
         "format": "jpg",
-        "file": "jpg/stacked-on-ink-2400x1865.jpg",
+        "file": "jpg/stacked-on-ink-2400x2050.jpg",
         "w": 2400,
-        "h": 1865
+        "h": 2050
       }
     ]
   },
@@ -1338,9 +1558,9 @@
     "files": [
       {
         "format": "jpg",
-        "file": "jpg/name-on-pearl-2400x450.jpg",
+        "file": "jpg/name-on-pearl-2400x456.jpg",
         "w": 2400,
-        "h": 450
+        "h": 456
       }
     ]
   },
@@ -1351,9 +1571,9 @@
     "files": [
       {
         "format": "jpg",
-        "file": "jpg/name-on-ink-2400x450.jpg",
+        "file": "jpg/name-on-ink-2400x456.jpg",
         "w": 2400,
-        "h": 450
+        "h": 456
       }
     ]
   },

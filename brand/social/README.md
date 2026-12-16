@@ -1,14 +1,13 @@
 # Braid & Hall: social media brand assets
 
-> **Approved by Lex on 2026-12-13.** Lex approved the logo (monogram, wordmark and stacked lockup) and the social images in
-> this folder for use now. Two files are on the website: the link-preview image and the touch icon (see
-> [Publishing to the site](#publishing-to-the-site)). Nothing else here has been wired into the site, and this folder
-> records no upload to any social platform. If Lex wants changes, edit the generator (see
-> [Regenerating](#regenerating-everything)) rather than the SVGs by hand.
->
-> The header comment and `<desc>` text inside each SVG, and the wording on the two preview sheets, still say "proposal":
-> they were written before the approval and are rewritten the next time the set is regenerated. They do not change what
-> was approved.
+> **New logo, chosen by Lex on 2026-12-16: "Stacked capitals"** (concept 3 of seven, drawn in
+> [`../logo-concepts/`](../logo-concepts/README.md)). Every logo and template in this folder, and everything in
+> [`../logo/`](../logo/README.md), is regenerated from it. It **supersedes the logo approved on 2026-12-13** (a serif B over a
+> bronze rule, with an italic-ampersand wordmark). Lex chose the concept; he has not yet reviewed the files regenerated from
+> it, or the layouts. **The website still uses the old files** (the link-preview image and the touch icon, see
+> [Publishing to the site](#publishing-to-the-site)) until a separate decision swaps them. This folder records no upload to
+> any social platform. If Lex wants changes, edit the generator (see [Regenerating](#regenerating-everything)) rather than
+> the SVGs by hand.
 
 Platform sizes and safe zones were last checked on **2026-11-29**. Platforms change these now and then, so re-check
 before a big upload; the sizes live in one file, `lib/specs.mjs`.
@@ -36,8 +35,11 @@ build on any PNG or JPEG in the deploy output. Only the two files named in
 
 ## Publishing to the site
 
-Lex approved two of these files for the website on 2026-12-13. `node brand/social/publish-to-site.mjs`, run from the
-repository root, puts them in `public/`:
+Two files on the website come from this folder, both approved by Lex on 2026-12-13 **from the previous logo**, and both
+**unchanged by the new logo**: `public/og-default-1200x630.png` and `public/apple-touch-icon.png`. They stay as they are until
+Lex decides to swap them. Do not run `publish-to-site.mjs` before then: regenerating the set has replaced `png/og/` and the
+logo mark with the new logo's, so running it would publish the new link preview and a new touch icon (the compact mark, the
+ampersand between two rules, on ink). `node brand/social/publish-to-site.mjs`, run from the repository root, puts them in `public/`:
 
 | Published as | Made from | Used for |
 | :-- | :-- | :-- |
@@ -46,16 +48,21 @@ repository root, puts them in `public/`:
 
 `scripts/check-dist.mjs` allows exactly these two PNGs and still fails the build on any other PNG or JPEG. It also checks
 their pixel size, that they carry no metadata, and that every page's tags point at them. The site header and favicon are
-unchanged. Re-run the script, and commit both files, after regenerating the set.
+unchanged. When the swap is decided, re-run the script and commit both files.
 
 ## The design
 
 | Piece | Design | Why |
 | :-- | :-- | :-- |
-| **Monogram** | A Baskervville capital **B** over a fine bronze rule. | The favicon is already a serif B over a bronze rule; this is the same idea made precise and given room. The rule reads as the datum (ground) line on a construction drawing. |
-| **Wordmark** | "Braid & Hall" in Baskervville, with an **italic ampersand**, a fine rule, and the descriptor HOME EXTENSIONS & RENOVATIONS in tracked Inter capitals set to exactly the width of the name. | Same type and the same descriptor as the site masthead. The italic ampersand is the one deliberate flourish. To use the upright ampersand the site header uses, set `ITALIC_AMPERSAND = false` in `lib/art.mjs`. |
-| **Stacked lockup** | Monogram, then name and descriptor, centred. | For square and portrait spaces. |
+| **Stacked lockup** (primary) | **BRAID** over **HALL** in Baskervville capitals tracked 0.3 em, centred; between them an **italic ampersand** centred between two bronze hairline rules that run out to the width of BRAID; under HALL, the descriptor **HOME RENOVATIONS & BESPOKE DETAILING** in tracked Inter capitals, set to exactly the width of BRAID. | Concept 3, chosen by Lex. Same typefaces as the site. The descriptor is the site's `brandLine`. It is 36 characters, so to fit BRAID's width it is set at 0.18 of the capitals' size with +0.086 em tracking. |
+| **One-line wordmark** | BRAID, the italic ampersand and HALL on one line in the same capitals, then the descriptor between two bronze rules that run out to the width of the name (descriptor at 0.26 of the capitals' size, +0.12 em tracking). | For wide spaces: covers, banners, email headers, slides. The rule-descriptor-rule row is the stacked lockup's rule-ampersand-rule device, repeated. |
+| **Name** | The same one line without the descriptor. | For small or very wide spaces. |
+| **Compact mark** | The italic ampersand between two short bronze rules (the middle row of the stacked lockup). A **small-size cut**, the ampersand alone, is used at 16-48 px. | Tested at 16, 32, 48 and 180 px: with rules the ampersand is too small to read at 16 px, so favicons use the ampersand alone and avatars and larger icons use the full mark. Details and the comparison are in [`../logo/README.md`](../logo/README.md#the-compact-mark). |
 | **Line drawing** | A stone house joined to a glazed, flat-roofed extension, in line, standing on the bronze ground line. | A simplified original drawing, in the spirit of the site's hero illustration. It is **illustrative, not a real project**. Replace it with Braid & Hall's own completed work, with the homeowner's permission, when there is some. |
+
+The logo descriptor (HOME RENOVATIONS & BESPOKE DETAILING) is the site's `brandLine`. The brand line on the templates
+(Home Extensions & Renovations. Carefully Managed.) is a different, deliberate thing: it matches the site's hero heading.
+Neither replaces the other.
 
 Layout rules the templates follow: the name and any text sit inside the platform's safe zone; the bronze ground line runs
 the full width as decoration; the brand line is always the exact words **Home Extensions & Renovations. Carefully
@@ -77,7 +84,7 @@ Same tokens as the top of `src/styles/global.css`.
 
 ### Logo colourways
 
-Each of the three logos comes in four colourways:
+Each logo (compact mark, one-line wordmark, stacked lockup) comes in four colourways:
 
 | Colourway | Ground | Artwork | Use |
 | :-- | :-- | :-- | :-- |
@@ -88,13 +95,16 @@ Each of the three logos comes in four colourways:
 
 ### Usage rules
 
-- **Clear space.** Every logo artboard already includes clear space equal to the cap height of the "B" in the name, on all
+- **Clear space.** Every logo artboard already includes clear space equal to the cap height of the "B" in BRAID, on all
   four sides. Do not crop into it and do not place anything inside it.
-- **Minimum size.** Wordmark and stacked lockup: 240 px wide on screen (40 mm in print); below that, use the monogram. Monogram: 32 px.
-- **Avatars** use the `pearl-on-ink` monogram at the platform's size. The B and rule sit inside a circle 84% of the
-  width, so a circular crop never touches them.
+- **Minimum size.** Stacked lockup: 200 px wide on screen (45 mm in print). One-line wordmark: 320 px (70 mm). Below
+  those, use the name alone (down to 120 px, 30 mm), or in a square space the compact mark (64 px, 12 mm) and below that
+  the ampersand alone (16 px). The limit is the descriptor: it is the first thing to become unreadable. See
+  [`../logo/README.md`](../logo/README.md#lockups) for how the numbers are worked out.
+- **Avatars** use the `pearl-on-ink` compact mark at the platform's size. It is sized to 68% of the width so its rules
+  and ampersand sit inside a circle 84% of the width, and a circular crop never touches them.
 - Do not recolour (other than the four colourways), stretch, rotate, outline, add effects, re-set the name in another
-  typeface, or redraw the ampersand.
+  typeface, change the tracking, or redraw the ampersand.
 - Always write the name exactly **Braid & Hall**.
 - The text is outlines, so it cannot be edited in a design tool. To change wording, change it in the generator and rebuild.
 - Never put a leadership portrait, stock photograph or photograph of a building Braid & Hall did not build on these templates.
@@ -110,18 +120,18 @@ are transparent.
 <!-- files:start -->
 | Platform | Asset | Purpose | Size at 1x (px) | SVG master | PNG exports |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| All | Monogram / avatar mark, ink on pearl | Square monogram for avatars, favicons and stamps. | 512 x 512 | [logo-mark-ink-on-pearl-512x512.svg](svg/logo/logo-mark-ink-on-pearl-512x512.svg) | [logo-mark-ink-on-pearl-512x512.png](png/logo/logo-mark-ink-on-pearl-512x512.png) (1x)<br>[logo-mark-ink-on-pearl-1024x1024@2x.png](png/logo/logo-mark-ink-on-pearl-1024x1024@2x.png) (2x)<br>[logo-mark-ink-on-pearl-1536x1536@3x.png](png/logo/logo-mark-ink-on-pearl-1536x1536@3x.png) (3x) |
-| All | Monogram / avatar mark, pearl on ink | Square monogram for avatars, favicons and stamps. | 512 x 512 | [logo-mark-pearl-on-ink-512x512.svg](svg/logo/logo-mark-pearl-on-ink-512x512.svg) | [logo-mark-pearl-on-ink-512x512.png](png/logo/logo-mark-pearl-on-ink-512x512.png) (1x)<br>[logo-mark-pearl-on-ink-1024x1024@2x.png](png/logo/logo-mark-pearl-on-ink-1024x1024@2x.png) (2x)<br>[logo-mark-pearl-on-ink-1536x1536@3x.png](png/logo/logo-mark-pearl-on-ink-1536x1536@3x.png) (3x) |
-| All | Monogram / avatar mark, one colour ink | Square monogram for avatars, favicons and stamps. Transparent background. | 512 x 512 | [logo-mark-one-colour-ink-512x512.svg](svg/logo/logo-mark-one-colour-ink-512x512.svg) | [logo-mark-one-colour-ink-512x512.png](png/logo/logo-mark-one-colour-ink-512x512.png) (1x)<br>[logo-mark-one-colour-ink-1024x1024@2x.png](png/logo/logo-mark-one-colour-ink-1024x1024@2x.png) (2x)<br>[logo-mark-one-colour-ink-1536x1536@3x.png](png/logo/logo-mark-one-colour-ink-1536x1536@3x.png) (3x) |
-| All | Monogram / avatar mark, one colour pearl | Square monogram for avatars, favicons and stamps. Transparent background. | 512 x 512 | [logo-mark-one-colour-pearl-512x512.svg](svg/logo/logo-mark-one-colour-pearl-512x512.svg) | [logo-mark-one-colour-pearl-512x512.png](png/logo/logo-mark-one-colour-pearl-512x512.png) (1x)<br>[logo-mark-one-colour-pearl-1024x1024@2x.png](png/logo/logo-mark-one-colour-pearl-1024x1024@2x.png) (2x)<br>[logo-mark-one-colour-pearl-1536x1536@3x.png](png/logo/logo-mark-one-colour-pearl-1536x1536@3x.png) (3x) |
-| All | Horizontal wordmark, ink on pearl | Name, rule and descriptor on one line, for headers, signatures and documents. | 1200 x 460 | [logo-wordmark-ink-on-pearl-1200x460.svg](svg/logo/logo-wordmark-ink-on-pearl-1200x460.svg) | [logo-wordmark-ink-on-pearl-1200x460.png](png/logo/logo-wordmark-ink-on-pearl-1200x460.png) (1x)<br>[logo-wordmark-ink-on-pearl-2400x920@2x.png](png/logo/logo-wordmark-ink-on-pearl-2400x920@2x.png) (2x)<br>[logo-wordmark-ink-on-pearl-3600x1380@3x.png](png/logo/logo-wordmark-ink-on-pearl-3600x1380@3x.png) (3x) |
-| All | Horizontal wordmark, pearl on ink | Name, rule and descriptor on one line, for headers, signatures and documents. | 1200 x 460 | [logo-wordmark-pearl-on-ink-1200x460.svg](svg/logo/logo-wordmark-pearl-on-ink-1200x460.svg) | [logo-wordmark-pearl-on-ink-1200x460.png](png/logo/logo-wordmark-pearl-on-ink-1200x460.png) (1x)<br>[logo-wordmark-pearl-on-ink-2400x920@2x.png](png/logo/logo-wordmark-pearl-on-ink-2400x920@2x.png) (2x)<br>[logo-wordmark-pearl-on-ink-3600x1380@3x.png](png/logo/logo-wordmark-pearl-on-ink-3600x1380@3x.png) (3x) |
-| All | Horizontal wordmark, one colour ink | Name, rule and descriptor on one line, for headers, signatures and documents. Transparent background. | 1200 x 460 | [logo-wordmark-one-colour-ink-1200x460.svg](svg/logo/logo-wordmark-one-colour-ink-1200x460.svg) | [logo-wordmark-one-colour-ink-1200x460.png](png/logo/logo-wordmark-one-colour-ink-1200x460.png) (1x)<br>[logo-wordmark-one-colour-ink-2400x920@2x.png](png/logo/logo-wordmark-one-colour-ink-2400x920@2x.png) (2x)<br>[logo-wordmark-one-colour-ink-3600x1380@3x.png](png/logo/logo-wordmark-one-colour-ink-3600x1380@3x.png) (3x) |
-| All | Horizontal wordmark, one colour pearl | Name, rule and descriptor on one line, for headers, signatures and documents. Transparent background. | 1200 x 460 | [logo-wordmark-one-colour-pearl-1200x460.svg](svg/logo/logo-wordmark-one-colour-pearl-1200x460.svg) | [logo-wordmark-one-colour-pearl-1200x460.png](png/logo/logo-wordmark-one-colour-pearl-1200x460.png) (1x)<br>[logo-wordmark-one-colour-pearl-2400x920@2x.png](png/logo/logo-wordmark-one-colour-pearl-2400x920@2x.png) (2x)<br>[logo-wordmark-one-colour-pearl-3600x1380@3x.png](png/logo/logo-wordmark-one-colour-pearl-3600x1380@3x.png) (3x) |
-| All | Stacked lockup, ink on pearl | Monogram over the name and descriptor, for square and portrait spaces. | 1000 x 752 | [logo-stacked-ink-on-pearl-1000x752.svg](svg/logo/logo-stacked-ink-on-pearl-1000x752.svg) | [logo-stacked-ink-on-pearl-1000x752.png](png/logo/logo-stacked-ink-on-pearl-1000x752.png) (1x)<br>[logo-stacked-ink-on-pearl-2000x1504@2x.png](png/logo/logo-stacked-ink-on-pearl-2000x1504@2x.png) (2x)<br>[logo-stacked-ink-on-pearl-3000x2256@3x.png](png/logo/logo-stacked-ink-on-pearl-3000x2256@3x.png) (3x) |
-| All | Stacked lockup, pearl on ink | Monogram over the name and descriptor, for square and portrait spaces. | 1000 x 752 | [logo-stacked-pearl-on-ink-1000x752.svg](svg/logo/logo-stacked-pearl-on-ink-1000x752.svg) | [logo-stacked-pearl-on-ink-1000x752.png](png/logo/logo-stacked-pearl-on-ink-1000x752.png) (1x)<br>[logo-stacked-pearl-on-ink-2000x1504@2x.png](png/logo/logo-stacked-pearl-on-ink-2000x1504@2x.png) (2x)<br>[logo-stacked-pearl-on-ink-3000x2256@3x.png](png/logo/logo-stacked-pearl-on-ink-3000x2256@3x.png) (3x) |
-| All | Stacked lockup, one colour ink | Monogram over the name and descriptor, for square and portrait spaces. Transparent background. | 1000 x 752 | [logo-stacked-one-colour-ink-1000x752.svg](svg/logo/logo-stacked-one-colour-ink-1000x752.svg) | [logo-stacked-one-colour-ink-1000x752.png](png/logo/logo-stacked-one-colour-ink-1000x752.png) (1x)<br>[logo-stacked-one-colour-ink-2000x1504@2x.png](png/logo/logo-stacked-one-colour-ink-2000x1504@2x.png) (2x)<br>[logo-stacked-one-colour-ink-3000x2256@3x.png](png/logo/logo-stacked-one-colour-ink-3000x2256@3x.png) (3x) |
-| All | Stacked lockup, one colour pearl | Monogram over the name and descriptor, for square and portrait spaces. Transparent background. | 1000 x 752 | [logo-stacked-one-colour-pearl-1000x752.svg](svg/logo/logo-stacked-one-colour-pearl-1000x752.svg) | [logo-stacked-one-colour-pearl-1000x752.png](png/logo/logo-stacked-one-colour-pearl-1000x752.png) (1x)<br>[logo-stacked-one-colour-pearl-2000x1504@2x.png](png/logo/logo-stacked-one-colour-pearl-2000x1504@2x.png) (2x)<br>[logo-stacked-one-colour-pearl-3000x2256@3x.png](png/logo/logo-stacked-one-colour-pearl-3000x2256@3x.png) (3x) |
+| All | Compact mark / avatar mark, ink on pearl | Compact mark (the ampersand between two bronze rules) on a square artboard, for avatars and stamps. | 512 x 512 | [logo-mark-ink-on-pearl-512x512.svg](svg/logo/logo-mark-ink-on-pearl-512x512.svg) | [logo-mark-ink-on-pearl-512x512.png](png/logo/logo-mark-ink-on-pearl-512x512.png) (1x)<br>[logo-mark-ink-on-pearl-1024x1024@2x.png](png/logo/logo-mark-ink-on-pearl-1024x1024@2x.png) (2x)<br>[logo-mark-ink-on-pearl-1536x1536@3x.png](png/logo/logo-mark-ink-on-pearl-1536x1536@3x.png) (3x) |
+| All | Compact mark / avatar mark, pearl on ink | Compact mark (the ampersand between two bronze rules) on a square artboard, for avatars and stamps. | 512 x 512 | [logo-mark-pearl-on-ink-512x512.svg](svg/logo/logo-mark-pearl-on-ink-512x512.svg) | [logo-mark-pearl-on-ink-512x512.png](png/logo/logo-mark-pearl-on-ink-512x512.png) (1x)<br>[logo-mark-pearl-on-ink-1024x1024@2x.png](png/logo/logo-mark-pearl-on-ink-1024x1024@2x.png) (2x)<br>[logo-mark-pearl-on-ink-1536x1536@3x.png](png/logo/logo-mark-pearl-on-ink-1536x1536@3x.png) (3x) |
+| All | Compact mark / avatar mark, one colour ink | Compact mark (the ampersand between two bronze rules) on a square artboard, for avatars and stamps. Transparent background. | 512 x 512 | [logo-mark-one-colour-ink-512x512.svg](svg/logo/logo-mark-one-colour-ink-512x512.svg) | [logo-mark-one-colour-ink-512x512.png](png/logo/logo-mark-one-colour-ink-512x512.png) (1x)<br>[logo-mark-one-colour-ink-1024x1024@2x.png](png/logo/logo-mark-one-colour-ink-1024x1024@2x.png) (2x)<br>[logo-mark-one-colour-ink-1536x1536@3x.png](png/logo/logo-mark-one-colour-ink-1536x1536@3x.png) (3x) |
+| All | Compact mark / avatar mark, one colour pearl | Compact mark (the ampersand between two bronze rules) on a square artboard, for avatars and stamps. Transparent background. | 512 x 512 | [logo-mark-one-colour-pearl-512x512.svg](svg/logo/logo-mark-one-colour-pearl-512x512.svg) | [logo-mark-one-colour-pearl-512x512.png](png/logo/logo-mark-one-colour-pearl-512x512.png) (1x)<br>[logo-mark-one-colour-pearl-1024x1024@2x.png](png/logo/logo-mark-one-colour-pearl-1024x1024@2x.png) (2x)<br>[logo-mark-one-colour-pearl-1536x1536@3x.png](png/logo/logo-mark-one-colour-pearl-1536x1536@3x.png) (3x) |
+| All | One-line wordmark, ink on pearl | BRAID & HALL on one line with the descriptor between two bronze rules, for headers, signatures and documents. | 1200 x 309 | [logo-wordmark-ink-on-pearl-1200x309.svg](svg/logo/logo-wordmark-ink-on-pearl-1200x309.svg) | [logo-wordmark-ink-on-pearl-1200x309.png](png/logo/logo-wordmark-ink-on-pearl-1200x309.png) (1x)<br>[logo-wordmark-ink-on-pearl-2400x618@2x.png](png/logo/logo-wordmark-ink-on-pearl-2400x618@2x.png) (2x)<br>[logo-wordmark-ink-on-pearl-3600x927@3x.png](png/logo/logo-wordmark-ink-on-pearl-3600x927@3x.png) (3x) |
+| All | One-line wordmark, pearl on ink | BRAID & HALL on one line with the descriptor between two bronze rules, for headers, signatures and documents. | 1200 x 309 | [logo-wordmark-pearl-on-ink-1200x309.svg](svg/logo/logo-wordmark-pearl-on-ink-1200x309.svg) | [logo-wordmark-pearl-on-ink-1200x309.png](png/logo/logo-wordmark-pearl-on-ink-1200x309.png) (1x)<br>[logo-wordmark-pearl-on-ink-2400x618@2x.png](png/logo/logo-wordmark-pearl-on-ink-2400x618@2x.png) (2x)<br>[logo-wordmark-pearl-on-ink-3600x927@3x.png](png/logo/logo-wordmark-pearl-on-ink-3600x927@3x.png) (3x) |
+| All | One-line wordmark, one colour ink | BRAID & HALL on one line with the descriptor between two bronze rules, for headers, signatures and documents. Transparent background. | 1200 x 309 | [logo-wordmark-one-colour-ink-1200x309.svg](svg/logo/logo-wordmark-one-colour-ink-1200x309.svg) | [logo-wordmark-one-colour-ink-1200x309.png](png/logo/logo-wordmark-one-colour-ink-1200x309.png) (1x)<br>[logo-wordmark-one-colour-ink-2400x618@2x.png](png/logo/logo-wordmark-one-colour-ink-2400x618@2x.png) (2x)<br>[logo-wordmark-one-colour-ink-3600x927@3x.png](png/logo/logo-wordmark-one-colour-ink-3600x927@3x.png) (3x) |
+| All | One-line wordmark, one colour pearl | BRAID & HALL on one line with the descriptor between two bronze rules, for headers, signatures and documents. Transparent background. | 1200 x 309 | [logo-wordmark-one-colour-pearl-1200x309.svg](svg/logo/logo-wordmark-one-colour-pearl-1200x309.svg) | [logo-wordmark-one-colour-pearl-1200x309.png](png/logo/logo-wordmark-one-colour-pearl-1200x309.png) (1x)<br>[logo-wordmark-one-colour-pearl-2400x618@2x.png](png/logo/logo-wordmark-one-colour-pearl-2400x618@2x.png) (2x)<br>[logo-wordmark-one-colour-pearl-3600x927@3x.png](png/logo/logo-wordmark-one-colour-pearl-3600x927@3x.png) (3x) |
+| All | Stacked lockup, ink on pearl | BRAID over HALL with the ampersand between two bronze rules, then the descriptor: the primary logo, for square and portrait spaces. | 1000 x 855 | [logo-stacked-ink-on-pearl-1000x855.svg](svg/logo/logo-stacked-ink-on-pearl-1000x855.svg) | [logo-stacked-ink-on-pearl-1000x855.png](png/logo/logo-stacked-ink-on-pearl-1000x855.png) (1x)<br>[logo-stacked-ink-on-pearl-2000x1710@2x.png](png/logo/logo-stacked-ink-on-pearl-2000x1710@2x.png) (2x)<br>[logo-stacked-ink-on-pearl-3000x2565@3x.png](png/logo/logo-stacked-ink-on-pearl-3000x2565@3x.png) (3x) |
+| All | Stacked lockup, pearl on ink | BRAID over HALL with the ampersand between two bronze rules, then the descriptor: the primary logo, for square and portrait spaces. | 1000 x 855 | [logo-stacked-pearl-on-ink-1000x855.svg](svg/logo/logo-stacked-pearl-on-ink-1000x855.svg) | [logo-stacked-pearl-on-ink-1000x855.png](png/logo/logo-stacked-pearl-on-ink-1000x855.png) (1x)<br>[logo-stacked-pearl-on-ink-2000x1710@2x.png](png/logo/logo-stacked-pearl-on-ink-2000x1710@2x.png) (2x)<br>[logo-stacked-pearl-on-ink-3000x2565@3x.png](png/logo/logo-stacked-pearl-on-ink-3000x2565@3x.png) (3x) |
+| All | Stacked lockup, one colour ink | BRAID over HALL with the ampersand between two bronze rules, then the descriptor: the primary logo, for square and portrait spaces. Transparent background. | 1000 x 855 | [logo-stacked-one-colour-ink-1000x855.svg](svg/logo/logo-stacked-one-colour-ink-1000x855.svg) | [logo-stacked-one-colour-ink-1000x855.png](png/logo/logo-stacked-one-colour-ink-1000x855.png) (1x)<br>[logo-stacked-one-colour-ink-2000x1710@2x.png](png/logo/logo-stacked-one-colour-ink-2000x1710@2x.png) (2x)<br>[logo-stacked-one-colour-ink-3000x2565@3x.png](png/logo/logo-stacked-one-colour-ink-3000x2565@3x.png) (3x) |
+| All | Stacked lockup, one colour pearl | BRAID over HALL with the ampersand between two bronze rules, then the descriptor: the primary logo, for square and portrait spaces. Transparent background. | 1000 x 855 | [logo-stacked-one-colour-pearl-1000x855.svg](svg/logo/logo-stacked-one-colour-pearl-1000x855.svg) | [logo-stacked-one-colour-pearl-1000x855.png](png/logo/logo-stacked-one-colour-pearl-1000x855.png) (1x)<br>[logo-stacked-one-colour-pearl-2000x1710@2x.png](png/logo/logo-stacked-one-colour-pearl-2000x1710@2x.png) (2x)<br>[logo-stacked-one-colour-pearl-3000x2565@3x.png](png/logo/logo-stacked-one-colour-pearl-3000x2565@3x.png) (3x) |
 | LinkedIn | Page logo | Company Page logo. Shown square on the Page and as a circle or rounded square in feeds and comments. | 400 x 400 | [linkedin-profile-400x400.svg](svg/linkedin/linkedin-profile-400x400.svg) | [linkedin-profile-400x400.png](png/linkedin/linkedin-profile-400x400.png) (1x)<br>[linkedin-profile-800x800@2x.png](png/linkedin/linkedin-profile-800x800@2x.png) (2x)<br>[linkedin-profile-1200x1200@3x.png](png/linkedin/linkedin-profile-1200x1200@3x.png) (3x) |
 | LinkedIn | Page cover | Company Page cover banner. The Page logo overlaps the lower left. | 1512 x 256 | [linkedin-cover-1512x256.svg](svg/linkedin/linkedin-cover-1512x256.svg) | [linkedin-cover-1512x256.png](png/linkedin/linkedin-cover-1512x256.png) (1x)<br>[linkedin-cover-3024x512@2x.png](png/linkedin/linkedin-cover-3024x512@2x.png) (2x) |
 | LinkedIn | Post / link image | Image post or shared-link image (1.91:1). | 1200 x 627 | [linkedin-post-1200x627.svg](svg/linkedin/linkedin-post-1200x627.svg) | [linkedin-post-1200x627.png](png/linkedin/linkedin-post-1200x627.png) (1x)<br>[linkedin-post-2400x1254@2x.png](png/linkedin/linkedin-post-2400x1254@2x.png) (2x) |
@@ -223,7 +233,7 @@ live text or an external reference, a PNG is not the size in its name, or any te
 | To change | Edit |
 | :-- | :-- |
 | A platform size, safe zone or keep-out; add a platform or an asset | `lib/specs.mjs` |
-| The monogram, wordmark, stacked lockup, line drawing, colours, brand line or web address | `lib/art.mjs` |
+| The compact mark, wordmark, stacked lockup, descriptor, line drawing, colours, brand line or web address | `lib/art.mjs` |
 | How a template is laid out (`avatar`, band for covers, split for landscape posts, column for portrait and stories) | `lib/templates.mjs` |
 | The contact sheets | `lib/sheet.mjs` |
 
@@ -231,7 +241,7 @@ Identical output on every run: the same inputs produce the same files.
 
 ## Open items
 
-- Approved by Lex on 2026-12-13: the logo (monogram, wordmark, stacked lockup, italic ampersand) and the social images, including the line drawing.
+- The logo is **Stacked capitals**, chosen by Lex on 2026-12-16. The previous logo (monogram B over a rule, italic-ampersand wordmark, approved 2026-12-13) is superseded. Lex has not yet reviewed the regenerated templates and files.
+- The website still carries the previous logo's two published files (link preview and touch icon) until a separate decision swaps them: see [Publishing to the site](#publishing-to-the-site).
 - The line drawing is illustrative. Swap in photographs of Braid & Hall's own completed work, with the homeowner's permission recorded in `docs/IMAGE-SOURCES.md`, when they exist.
-- The default link preview (`png/og/`) is on the site as a PNG, with the touch icon: see [Publishing to the site](#publishing-to-the-site). Nothing else from this folder is served.
 - No social handles, phone number or email address are on any asset, because none has been approved for publication.

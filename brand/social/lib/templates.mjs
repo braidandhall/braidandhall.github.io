@@ -1,6 +1,6 @@
 // Layouts for the platform templates. Each layout places the brand elements inside the item's safe zone and records
 // what it placed, so build() can fail loudly if anything that must be seen falls outside the zone or under a keep-out.
-import { PALETTES, mark, wordmark, stacked, line, elevation, ELEVATION, svgDoc, BRAND, BRAND_LINE, DOMAIN, LOCATION } from './art.mjs';
+import { PALETTES, markFit, wordmark, stacked, line, elevation, ELEVATION, svgDoc, BRAND, BRAND_LINE, DOMAIN, LOCATION } from './art.mjs';
 import { f2 } from './type.mjs';
 
 const BRAND_LINE_PARTS = ['Home Extensions & Renovations.', 'Carefully Managed.']; // BRAND_LINE split over two lines
@@ -21,9 +21,14 @@ function surface(spec) {
   };
 }
 
-const lockupSize = (fonts, pal, F) => {
-  const m = wordmark(fonts, pal, 0, 0, F);
-  return { w: m.bbox.x1 - m.bbox.x0, h: m.bbox.y1 - m.bbox.y0 };
+const sizeOf = (b) => ({ w: b.x1 - b.x0, h: b.y1 - b.y0 });
+const lockupSize = (fonts, pal, F) => sizeOf(wordmark(fonts, pal, 0, 0, F).bbox);
+
+/** Width and height of the one-line wordmark and the stacked lockup, per unit of F (the font size of the capitals). */
+const ratios = (fonts, pal) => {
+  const w = sizeOf(wordmark(fonts, pal, 0, 0, 100).bbox);
+  const s = sizeOf(stacked(fonts, pal, 0, 0, 100).bbox);
+  return { wmW: w.w / 100, wmH: w.h / 100, stW: s.w / 100, stH: s.h / 100 };
 };
 
 /** Draw the drawing standing on `groundY`, `width` px wide, right edge at `right`. Returns its box. */
@@ -41,11 +46,15 @@ const groundLine = (S, pal, spec, groundY) => {
   return t;
 };
 
-/** Circle-crop avatar: the monogram on a solid ground, large enough to read at 48 px, small enough to survive a crop. */
+/**
+ * Circle-crop avatar: the compact mark (ampersand between two bronze rules) on a solid ground. It is wide and short, so
+ * it is sized by width: 68% of the file, which keeps its corners inside the circle-safe zone (84%) and puts the
+ * ampersand about a quarter of the file high, large enough to read at 48 px.
+ */
 function layoutAvatar(S, spec, pal, fonts) {
-  const m = mark(fonts, pal, spec.w / 2, spec.h / 2, spec.w * 0.5);
+  const m = markFit(fonts, pal, spec.w / 2, spec.h / 2, spec.w * 0.68, spec.h);
   S.add(m.svg);
-  S.need('monogram', m.bbox);
+  S.need('mark', m.bbox);
 }
 
 /** Right-hand edge of whatever keep-out hugs the left side across the band y0..y1 (0 if none). */
@@ -67,7 +76,8 @@ function layoutBand(S, spec, pal, fonts) {
   const clear = Math.max(12, w * 0.012);
 
   // Wordmark
-  const F = Math.min((above * 0.78) / 1.285, (safe.w * (spec.plain ? 0.62 : 0.46)) / 5.5);
+  const r = ratios(fonts, pal);
+  const F = Math.min((above * 0.78) / r.wmH, (safe.w * (spec.plain ? 0.62 : 0.5)) / r.wmW);
   const ls = lockupSize(fonts, pal, F);
   const ly = groundY - ls.h - above * 0.16;
   const lx = spec.plain
@@ -118,7 +128,8 @@ function layoutSplit(S, spec, pal, fonts) {
   const groundY = safe.y + safe.h * 0.8;
   const t = groundLine(S, pal, spec, groundY);
 
-  const F = Math.min(safe.w * 0.45, safe.h * 0.75) / 5.5;
+  const r = ratios(fonts, pal);
+  const F = Math.min((safe.w * 0.5) / r.wmW, (safe.h * 0.2) / r.wmH);
   const wm = wordmark(fonts, pal, safe.x, safe.y, F);
   S.add(wm.svg);
   S.need('wordmark', wm.bbox);
@@ -156,7 +167,8 @@ function layoutColumn(S, spec, pal, fonts) {
   const groundY = safe.y + safe.h * 0.66;
   const t = groundLine(S, pal, spec, groundY);
 
-  const F = (safe.w * 0.5) / 5.5;
+  const r = ratios(fonts, pal);
+  const F = Math.min((safe.w * 0.56) / r.stW, (safe.h * 0.3) / r.stH);
   const top = safe.y + safe.h * 0.05;
   const st = stacked(fonts, pal, cx, top, F);
   S.add(st.svg);
@@ -215,7 +227,7 @@ export function buildTemplate(fonts, spec, { guides = false } = {}) {
   const failures = check(spec, S.essential);
   if (failures.length) throw new Error(`${spec.id}: ${failures.join('; ')}`);
   const title = `${BRAND} ${spec.platformName} ${spec.label}`;
-  const desc = `${BRAND}, ${BRAND_LINE} Proposed template, ${spec.w} by ${spec.h} pixels. Text is outlined.`;
+  const desc = `${BRAND}, ${BRAND_LINE} Template, ${spec.w} by ${spec.h} pixels. Text is outlined.`;
   return svgDoc({ w: spec.w, h: spec.h, title, desc, bg: pal.bg, body: S.parts.join('\n'), hidden: guidesSvg(spec, { visible: guides }) });
 }
 

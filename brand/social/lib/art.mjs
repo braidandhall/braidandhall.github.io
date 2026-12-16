@@ -1,4 +1,4 @@
-// Brand artwork: colour tokens, the monogram, wordmark and stacked lockup, and the line drawing used on templates.
+// Brand artwork: colour tokens, the logo lockups (compact mark, one-line wordmark, stacked) and the line drawing used on templates.
 // Every function returns SVG markup (text already outlined) plus the bounding box it occupies, in px.
 import { outline, place, trackingFor, f2 } from './type.mjs';
 
@@ -26,100 +26,157 @@ export const PALETTES = {
 
 export const BRAND = 'Braid & Hall';
 export const BRAND_LINE = 'Home Extensions & Renovations. Carefully Managed.';
-export const DESCRIPTOR = 'HOME EXTENSIONS & RENOVATIONS'; // site masthead descriptor, set in capitals
+export const DESCRIPTOR = 'HOME RENOVATIONS & BESPOKE DETAILING'; // the site's brandLine (src/data/site.ts), set in capitals
 export const DOMAIN = 'braidandhall.uk';
 export const LOCATION = 'Glasgow, Scotland';
 
 const path = (d, fill) => `<path d="${d}" fill="${fill}"/>`;
 const rect = (x, y, w, h, fill) => `<rect x="${f2(x)}" y="${f2(y)}" width="${f2(w)}" height="${f2(h)}" fill="${fill}"/>`;
+const runs = (font, text) => [{ font, text }];
 
-// Proportions shared by every lockup, so the rule always looks like the same rule.
-const RULE = 0.045; // rule thickness as a share of the cap height it belongs to
+// ---------------------------------------------------------------------------------------------------------------------
+// The logo: "Stacked capitals", chosen by Lex on 2026-12-16 from seven concepts (brand/logo-concepts/).
+//
+//   B R A I D            Baskervville capitals, tracked 0.3em
+//   ----- & -----        the italic ampersand between two bronze hairline rules that run out to the width of BRAID
+//   H A L L
+//   HOME RENOVATIONS & BESPOKE DETAILING     Inter capitals, fitted to the width of BRAID
+//
+// Every lockup is drawn from the same few numbers, all multiples of F, the font size of the capitals, so the family
+// keeps one set of proportions at every size.
+// ---------------------------------------------------------------------------------------------------------------------
+const RULE = 0.045; // rule thickness as a share of cap height (the brand's hairline), floored at 0.028 F
+const TRACK = 0.3; // tracking of the capitals, in em
+const AMP = 1.05; // ampersand font size, in F
+const STACK_GAP = 1.3; // BRAID baseline to HALL cap top, in F: the ampersand and its rules sit in this gap
+const AMP_GAP = 0.4; // ampersand ink to the end of each rule, in F (stacked lockup)
+const DESC_STACK = { size: 0.18, drop: 0.7 }; // descriptor under HALL: font size and HALL baseline to descriptor cap top, in F. Tracking is whatever sets it exactly as wide as BRAID (about 0.086em)
+const LINE_GAP = 0.6; // one-line name: ink gap either side of the ampersand, in F
+const DESC_LINE = { size: 0.26, drop: 0.62, track: 0.12, gap: 0.5 }; // one-line descriptor: size, drop below the baseline, tracking (em), gap to each rule
 
-/** Measure the cap height of the wordmark's "B" at font size F. */
+/** Measure the cap height of the name's capital "B" at font size F. */
 export function capHeight(fonts, F) {
-  return -outline([{ font: fonts.serif, text: 'B' }], { size: F }).top;
+  return -outline(runs(fonts.serif, 'B'), { size: F }).top;
+}
+
+const capSans = (fonts, s) => -outline(runs(fonts.sans, 'H'), { size: s }).top;
+const ruleThickness = (fonts, F) => Math.max(0.028 * F, RULE * capHeight(fonts, F));
+
+/** Outlined text placed by its ink. Returns markup, the ink box and the raw outline. */
+function setText(font, text, { x, y, size, fill, tracking = 0, anchor = 'start' }) {
+  const o = outline(runs(font, text), { size, tracking });
+  const p = place(o, x, y, anchor);
+  return { svg: path(p.d, fill), bbox: p.bbox, o };
+}
+
+const union = (...bs) => ({ x0: Math.min(...bs.map((b) => b.x0)), x1: Math.max(...bs.map((b) => b.x1)), y0: Math.min(...bs.map((b) => b.y0)), y1: Math.max(...bs.map((b) => b.y1)) });
+
+/** The italic ampersand at `size`, with its ink vertically centred on yc and horizontally placed by `x` / `anchor`. */
+function ampersand(fonts, { x, yc, size, fill, anchor = 'middle' }) {
+  const A = outline(runs(fonts.serifItalic, '&'), { size });
+  return setText(fonts.serifItalic, '&', { x, y: yc - (A.top + A.bottom) / 2, size, fill, anchor });
 }
 
 /**
- * Monogram: a Baskervville "B" over a fine bronze rule (the datum line), centred on (cx, cy).
- * `height` is the height of the whole block, B plus rule.
+ * Compact mark: the ampersand between two short bronze hairline rules, centred on (cx, cy). It is the middle row of the
+ * stacked lockup, shortened. `height` is the height of the ampersand, which is the tallest part of the block.
+ * `rules: false` gives the small-size cut (the ampersand alone) for favicons and anything below about 64 px, where the
+ * rules would turn to noise: see brand/logo/README.md, "The compact mark".
  */
-export function mark(fonts, pal, cx, cy, height) {
-  // Size the B so that B + gap + rule comes to `height`.
-  const unit = outline([{ font: fonts.serif, text: 'B' }], { size: 1000 });
-  const bh1 = -unit.top / 1000; // cap height per px of font size
-  const k = 1 + 0.3 + RULE; // block height in cap heights
-  const size = height / (bh1 * k);
-  const B = outline([{ font: fonts.serif, text: 'B' }], { size });
-  const bh = -B.top;
-  const gap = 0.3 * bh;
-  const ruleH = RULE * bh;
-  const ruleW = B.width * 1.16;
-  const top = cy - height / 2;
-  const base = top + bh;
-  const g = place(B, cx, base, 'middle');
-  const svg = path(g.d, pal.fg) + rect(cx - ruleW / 2, base + gap, ruleW, ruleH, pal.accent);
-  return { svg, bbox: { x0: Math.min(g.bbox.x0, cx - ruleW / 2), x1: Math.max(g.bbox.x1, cx + ruleW / 2), y0: top, y1: top + height } };
+export const MARK = { rule: 0.5, gap: 0.3, thickness: 0.045 }; // rule length, gap to the ampersand, rule thickness: all in ampersand heights
+export function mark(fonts, pal, cx, cy, height, { rules = true } = {}) {
+  const unit = outline(runs(fonts.serifItalic, '&'), { size: 1000 });
+  const size = (height / (unit.bottom - unit.top)) * 1000;
+  const a = ampersand(fonts, { x: cx, yc: cy, size, fill: pal.fg });
+  if (!rules) return { svg: a.svg, bbox: a.bbox };
+  const L = MARK.rule * height;
+  const g = MARK.gap * height;
+  const t = MARK.thickness * height;
+  const svg = a.svg + rect(a.bbox.x0 - g - L, cy - t / 2, L, t, pal.accent) + rect(a.bbox.x1 + g, cy - t / 2, L, t, pal.accent);
+  return { svg, bbox: { x0: a.bbox.x0 - g - L, x1: a.bbox.x1 + g + L, y0: a.bbox.y0, y1: a.bbox.y1 } };
 }
 
-/** Set to false to use the upright ampersand exactly as the website masthead does. */
-export const ITALIC_AMPERSAND = true;
+/** Width : height of the mark's ink (with or without rules), for sizing it into a box. */
+export function markAspect(fonts, { rules = true } = {}) {
+  const b = mark(fonts, { fg: '#000', accent: '#000' }, 0, 0, 1000, { rules }).bbox;
+  return (b.x1 - b.x0) / (b.y1 - b.y0);
+}
 
-/** Name run: Baskervville, with an italic ampersand. */
-const nameRuns = (fonts) => [
-  { font: fonts.serif, text: 'Braid ' },
-  { font: ITALIC_AMPERSAND ? fonts.serifItalic : fonts.serif, text: '&' },
-  { font: fonts.serif, text: ' Hall' },
-];
+/** Draw the mark as large as will fit a `w` x `h` box centred on (cx, cy). */
+export function markFit(fonts, pal, cx, cy, w, h, opts) {
+  return mark(fonts, pal, cx, cy, Math.min(h, w / markAspect(fonts, opts)), opts);
+}
 
 /**
- * Horizontal wordmark: "Braid & Hall", a fine rule, then the descriptor set to exactly the width of the name.
- * (x, y) is the top-left of the ink (top of the B). F is the name's font size.
+ * Set to false to use the upright ampersand exactly as the website masthead does. (The logo's ampersand is italic;
+ * the flag is kept so the lockups can be redrawn with the upright one.)
+ */
+export const ITALIC_AMPERSAND = true;
+const ampFont = (fonts) => (ITALIC_AMPERSAND ? fonts.serifItalic : fonts.serif);
+
+/**
+ * One-line wordmark: BRAID & HALL on a line, then, unless `descriptor` is false, the descriptor between two bronze
+ * hairline rules that run out to the width of the name. (x, y) is the top-left of the ink. F is the font size of the capitals.
+ * With `descriptor: false` it is the name alone.
  */
 export function wordmark(fonts, pal, x, y, F, { descriptor = true } = {}) {
-  const tracking = 0.01 * F; // same 0.01em as the site masthead
-  const name = outline(nameRuns(fonts), { size: F, tracking });
-  const cap = -outline([{ font: fonts.serif, text: 'B' }], { size: F }).top;
-  const base = y + cap;
-  const n = place(name, x, base, 'start');
-  let svg = path(n.d, pal.fg);
-  let y1 = base;
+  const cap = capHeight(fonts, F);
+  const tr = TRACK * F;
+  const aSize = AMP * F;
+  // The ampersand is a little taller than the capitals and centred on them; the box starts at whichever is higher.
+  const A = outline(runs(ampFont(fonts), '&'), { size: aSize });
+  const over = Math.max(0, (A.bottom - A.top) / 2 - cap / 2);
+  const base = y + over + cap;
+  const yc = base - cap / 2;
+  const b = setText(fonts.serif, 'BRAID', { x, y: base, size: F, fill: pal.fg, tracking: tr });
+  const a = setText(ampFont(fonts), '&', { x: b.bbox.x1 + LINE_GAP * F, y: yc - (A.top + A.bottom) / 2, size: aSize, fill: pal.fg });
+  const h = setText(fonts.serif, 'HALL', { x: a.bbox.x1 + LINE_GAP * F, y: base, size: F, fill: pal.fg, tracking: tr });
+  let svg = b.svg + a.svg + h.svg;
+  const x0 = b.bbox.x0;
+  const x1 = h.bbox.x1;
+  let bb = union(b.bbox, a.bbox, h.bbox);
   if (descriptor) {
-    const s = 0.235 * F;
-    const runs = [{ font: fonts.sans, text: DESCRIPTOR }];
-    const t = trackingFor(runs, s, name.width);
-    const d = outline(runs, { size: s, tracking: t });
-    const capS = -outline([{ font: fonts.sans, text: 'H' }], { size: s }).top;
-    const ruleY = base + 0.2 * F;
-    const ruleH = RULE * cap;
-    const dBase = ruleY + ruleH + 0.2 * F + capS;
-    svg += rect(n.bbox.x0, ruleY, name.width, ruleH, pal.accent);
-    svg += path(place(d, n.bbox.x0, dBase, 'start').d, pal.fg);
-    y1 = dBase;
+    const s = DESC_LINE.size * F;
+    const dBase = base + DESC_LINE.drop * F + capSans(fonts, s);
+    const d = setText(fonts.sans, DESCRIPTOR, { x: (x0 + x1) / 2, y: dBase, size: s, fill: pal.fg, tracking: DESC_LINE.track * s, anchor: 'middle' });
+    const t = ruleThickness(fonts, F);
+    const ry = dBase - capSans(fonts, s) / 2 - t / 2;
+    const g = DESC_LINE.gap * F;
+    svg += d.svg + rect(x0, ry, d.bbox.x0 - g - x0, t, pal.accent) + rect(d.bbox.x1 + g, ry, x1 - d.bbox.x1 - g, t, pal.accent);
+    bb = union(bb, d.bbox);
   }
-  return { svg, bbox: { x0: n.bbox.x0, x1: n.bbox.x1, y0: y, y1 } };
+  return { svg, bbox: { x0, x1, y0: bb.y0, y1: bb.y1 } };
 }
 
 /**
- * Stacked lockup: the monogram, then the name and descriptor centred beneath it.
- * cx is the centre line, y the top of the B. F is the name's font size.
+ * Stacked lockup: BRAID over HALL with the ampersand between two bronze rules, then the descriptor set to exactly the
+ * width of BRAID. cx is the centre line, y the top of the B, F the font size of the capitals.
  */
 export function stacked(fonts, pal, cx, y, F, { descriptor = true } = {}) {
   const cap = capHeight(fonts, F);
-  const bh = 1.5 * F; // cap height of the large B
-  const markH = bh * (1 + 0.3 + RULE);
-  const m = mark(fonts, pal, cx, y + markH / 2, markH);
-  const nameTop = y + markH + 0.62 * F;
-  const w = wordmark(fonts, pal, cx, nameTop, F, { descriptor });
-  const wWidth = w.bbox.x1 - w.bbox.x0;
-  // wordmark() left-aligns at x, so shift it left by half its width to centre it on cx.
-  const svg = m.svg + `<g transform="translate(${f2(-wWidth / 2)} 0)">${w.svg}</g>`;
-  void cap;
-  return {
-    svg,
-    bbox: { x0: Math.min(m.bbox.x0, cx - wWidth / 2), x1: Math.max(m.bbox.x1, cx + wWidth / 2), y0: y, y1: w.bbox.y1 },
-  };
+  const tr = TRACK * F;
+  const base1 = y + cap;
+  const top2 = base1 + STACK_GAP * F; // cap top of HALL
+  const base2 = top2 + cap;
+  const yc = (base1 + top2) / 2;
+  const l1 = setText(fonts.serif, 'BRAID', { x: cx, y: base1, size: F, fill: pal.fg, tracking: tr, anchor: 'middle' });
+  const l2 = setText(fonts.serif, 'HALL', { x: cx, y: base2, size: F, fill: pal.fg, tracking: tr, anchor: 'middle' });
+  const a = ampersand(fonts, { x: cx, yc, size: AMP * F, fill: pal.fg });
+  const W = l1.bbox.x1 - l1.bbox.x0;
+  const t = ruleThickness(fonts, F);
+  const g = AMP_GAP * F;
+  const left = l1.bbox.x0;
+  const right = l1.bbox.x1;
+  let svg = l1.svg + rect(left, yc - t / 2, a.bbox.x0 - g - left, t, pal.accent) + a.svg + rect(a.bbox.x1 + g, yc - t / 2, right - a.bbox.x1 - g, t, pal.accent) + l2.svg;
+  let bb = union(l1.bbox, l2.bbox, a.bbox);
+  if (descriptor) {
+    const s = DESC_STACK.size * F;
+    const rs = runs(fonts.sans, DESCRIPTOR);
+    const d = setText(fonts.sans, DESCRIPTOR, { x: cx, y: base2 + DESC_STACK.drop * F + capSans(fonts, s), size: s, fill: pal.fg, tracking: trackingFor(rs, s, W), anchor: 'middle' });
+    svg += d.svg;
+    bb = union(bb, d.bbox);
+  }
+  return { svg, bbox: { x0: left, x1: right, y0: bb.y0, y1: bb.y1 } };
 }
 
 /**
@@ -197,7 +254,7 @@ export function svgDoc({ w, h, title, desc, bg, body, hidden = '' }) {
   desc = esc(desc);
   return (
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
-    `<!-- Braid & Hall brand asset. PROPOSAL, awaiting owner approval. Generated by brand/social/generate.mjs: do not edit by hand. -->\n` +
+    `<!-- Braid & Hall brand asset. Logo: Stacked capitals, chosen by the owner on 2026-12-16. Generated by brand/social/generate.mjs: do not edit by hand. Text is outlined. -->\n` +
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${title}">\n` +
     `<title>${title}</title>\n<desc>${desc}</desc>\n` +
     (bg ? `${rect(0, 0, w, h, bg)}\n` : '') +

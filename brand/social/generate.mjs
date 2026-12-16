@@ -6,7 +6,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { loadFonts } from './lib/type.mjs';
-import { PALETTES, mark, wordmark, stacked, capHeight, svgDoc, BRAND } from './lib/art.mjs';
+import { PALETTES, markFit, wordmark, stacked, capHeight, svgDoc, BRAND, DESCRIPTOR } from './lib/art.mjs';
 import { PLATFORMS, LOGOS, LOGO_VARIANTS, LOGO_SCALES, CHECKED } from './lib/specs.mjs';
 import { buildTemplate } from './lib/templates.mjs';
 import { contactSheet } from './lib/sheet.mjs';
@@ -37,36 +37,35 @@ async function rasterise(svg, w, h, scale, file) {
 
 const suffix = (s) => (s === 1 ? '' : `@${s}x`);
 
-/** Logo masters: mark, wordmark and stacked lockup in the four colourways. */
+/** Logo masters: compact mark, one-line wordmark and stacked lockup in the four colourways. */
 function logoSvg(logo, variant) {
   const pal = PALETTES[variant];
   const label = variant.replace(/-/g, ' ');
   if (logo.id === 'logo-mark') {
     const { w, h } = logo;
-    const body = mark(fonts, pal, w / 2, h / 2, w * 0.5).svg;
-    return { w, h, svg: svgDoc({ w, h, title: `${BRAND} monogram, ${label}`, desc: `The Braid & Hall monogram: a serif capital B over a fine rule. Proposed mark. Text is outlined.`, bg: pal.bg, body }) };
+    // The mark is wide and short: size it by width (68% of the file, as on the avatars), centred.
+    const body = markFit(fonts, pal, w / 2, h / 2, w * 0.68, h).svg;
+    return { w, h, svg: svgDoc({ w, h, title: `${BRAND} compact mark, ${label}`, desc: `The Braid & Hall compact mark: an italic ampersand between two fine rules. Text is outlined.`, bg: pal.bg, body }) };
   }
   const build = logo.id === 'logo-wordmark' ? wordmark : (f, p, cx, y, F) => stacked(f, p, 0, y, F);
   // Find the type size at which the artboard (ink plus one cap height of clear space each side) is `logo.w` wide.
   const probe = (F) => {
     const b = logo.id === 'logo-wordmark' ? wordmark(fonts, pal, 0, 0, F).bbox : stacked(fonts, pal, 0, 0, F).bbox;
-    return { iw: b.x1 - b.x0, ih: b.y1 - b.y0, cap: capHeight(fonts, F), x0: b.x0 };
+    return { iw: b.x1 - b.x0, ih: b.y1 - b.y0, cap: capHeight(fonts, F), x0: b.x0, y0: b.y0 };
   };
   const p100 = probe(100);
   const F = (logo.w * 100) / (p100.iw + 2 * p100.cap);
   const p = probe(F);
   const w = logo.w;
   const h = Math.ceil(p.ih + 2 * p.cap);
-  const x = (w - p.iw) / 2 - p.x0;
-  const y = (h - p.ih) / 2;
+  const y = (h - p.ih) / 2 - p.y0; // y is the top of the B; the A's apex rises a hair above it
   const body =
     logo.id === 'logo-wordmark'
       ? wordmark(fonts, pal, (w - p.iw) / 2, y, F).svg
       : stacked(fonts, pal, w / 2, y, F).svg;
   void build;
-  void x;
-  const what = logo.id === 'logo-wordmark' ? 'horizontal wordmark' : 'stacked lockup';
-  return { w, h, svg: svgDoc({ w, h, title: `${BRAND} ${what}, ${label}`, desc: `${BRAND}, HOME EXTENSIONS & RENOVATIONS. Proposed logo. Text is outlined.`, bg: pal.bg, body }) };
+  const what = logo.id === 'logo-wordmark' ? 'one-line wordmark' : 'stacked lockup';
+  return { w, h, svg: svgDoc({ w, h, title: `${BRAND} ${what}, ${label}`, desc: `${BRAND}, ${DESCRIPTOR}. Text is outlined.`, bg: pal.bg, body }) };
 }
 
 const manifest = [];
@@ -123,7 +122,7 @@ const sheetItems = (useGuides) =>
 
 const clean = contactSheet(fonts, sheetItems(false), {
   title: 'Braid & Hall: social media brand assets',
-  subtitle: `Proposal for owner approval. Sizes checked ${CHECKED}. Square files are shown beside their circular crop.`,
+  subtitle: `New logo (Stacked capitals, chosen 2026-12-16). Sizes checked ${CHECKED}. Square files are shown beside their circular crop.`,
 });
 await rasterise(clean.svg, clean.w, clean.h, 1, join(HERE, 'contact-sheet.png'));
 const proof = contactSheet(fonts, sheetItems(true).filter((i) => i.section !== 'Logo masters'), {

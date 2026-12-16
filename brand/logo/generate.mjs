@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Generates the Braid & Hall logo files: tight-cropped SVG and PDF masters, PNG / WebP / JPG exports at several
 // resolutions, favicons and app icons, and ready-made canvases in common aspect ratios.
-// Artwork comes from ../social/lib/art.mjs, so the logo here is the same one approved in brand/social.
+// Artwork comes from ../social/lib/art.mjs, so the logo here is the same one as in brand/social: Stacked capitals,
+// chosen by Lex on 2026-12-16.
 //   Usage:  (cd ../social && npm ci) && npm ci && npm run build        (from brand/logo/)
 import { mkdirSync, writeFileSync, rmSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -9,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { deflateSync } from 'node:zlib';
 import sharp from 'sharp';
 import { loadFonts } from '../social/lib/type.mjs';
-import { C, mark, wordmark, stacked, BRAND } from '../social/lib/art.mjs';
+import { C, mark, markFit, wordmark, stacked, capHeight, BRAND } from '../social/lib/art.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = ['svg', 'pdf', 'png', 'webp', 'jpg', 'favicon', 'canvas'];
@@ -35,10 +36,11 @@ const COLOURWAYS = {
 
 const NOMINAL = 1000; // font size used to draw, before cropping
 const LOCKUPS = {
-  mark: { label: 'Monogram', purpose: 'Square-ish monogram (B over the rule) for avatars, stamps and small spaces', draw: (pal) => mark(fonts, pal, 0, 0, 1000) },
-  wordmark: { label: 'Horizontal wordmark', purpose: 'Name, rule and descriptor on one line, for headers, signatures and documents', draw: (pal) => wordmark(fonts, pal, 0, 0, NOMINAL) },
-  stacked: { label: 'Stacked lockup', purpose: 'Monogram over the name and descriptor, for square and portrait spaces', draw: (pal) => stacked(fonts, pal, 0, 0, NOMINAL) },
-  name: { label: 'Name only', purpose: 'The name without the rule and descriptor, for very small or very wide spaces', draw: (pal) => wordmark(fonts, pal, 0, 0, NOMINAL, { descriptor: false }) },
+  mark: { label: 'Compact mark', purpose: 'The italic ampersand between two bronze rules, for avatars, stamps and small spaces', draw: (pal) => mark(fonts, pal, 0, 0, 1000) },
+  'mark-small': { label: 'Compact mark, small-size cut', purpose: 'The italic ampersand alone, for icons and anywhere the compact mark would be under about 64 px wide', draw: (pal) => mark(fonts, pal, 0, 0, 1000, { rules: false }) },
+  wordmark: { label: 'One-line wordmark', purpose: 'BRAID & HALL on one line with the descriptor between two bronze rules, for headers, signatures and documents', draw: (pal) => wordmark(fonts, pal, 0, 0, NOMINAL) },
+  stacked: { label: 'Stacked lockup', purpose: 'BRAID over HALL with the ampersand between two bronze rules, then the descriptor: the primary logo', draw: (pal) => stacked(fonts, pal, 0, 0, NOMINAL) },
+  name: { label: 'Name only', purpose: 'BRAID & HALL on one line without the descriptor, for very small or very wide spaces', draw: (pal) => wordmark(fonts, pal, 0, 0, NOMINAL, { descriptor: false }) },
 };
 
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -166,11 +168,14 @@ function makePdf({ w, h, body, bg, title }) {
 // ---------------------------------------------------------------------------------------------------------------------
 // 1. Tight masters: SVG + PDF per lockup and colourway, then PNG and WebP at several widths. All transparent.
 // ---------------------------------------------------------------------------------------------------------------------
-const PNG_WIDTHS = { mark: [128, 256, 512, 1024], wordmark: [600, 1200, 2400, 4800], stacked: [600, 1200, 2400, 4800], name: [600, 1200, 2400, 4800] };
-const WEBP_WIDTHS = { mark: [256, 512], wordmark: [1200, 2400], stacked: [1200, 2400], name: [1200, 2400] };
+const PNG_WIDTHS = { mark: [128, 256, 512, 1024], 'mark-small': [64, 128, 256, 512], wordmark: [600, 1200, 2400, 4800], stacked: [600, 1200, 2400, 4800], name: [600, 1200, 2400, 4800] };
+const WEBP_WIDTHS = { mark: [256, 512], 'mark-small': [256, 512], wordmark: [1200, 2400], stacked: [1200, 2400], name: [1200, 2400] };
 
 // `nat` is the SVG's own width in units, so the vector is rendered at the target size rather than scaled afterwards.
-const raster = (svg, w, h, nat) => sharp(Buffer.from(svg), { density: (72 * w) / nat }).resize(w, h, { fit: 'fill' });
+// The target height is a whole number of pixels, so its aspect differs a hair from the artwork's. `preserveAspectRatio="none"`
+// (raster only: the shipped SVGs are untouched) makes the renderer fill the pixels exactly instead of centring the
+// artwork with a blank strip each side, which on a very wide lockup such as `name` is several pixels.
+const raster = (svg, w, h, nat) => sharp(Buffer.from(svg.replace('<svg ', '<svg preserveAspectRatio="none" ')), { density: (72 * w) / nat }).resize(w, h, { fit: 'fill' });
 
 for (const [lk, L] of Object.entries(LOCKUPS)) {
   for (const [cw, CWY] of Object.entries(COLOURWAYS)) {
@@ -206,15 +211,15 @@ for (const [lk, L] of Object.entries(LOCKUPS)) {
 // ---------------------------------------------------------------------------------------------------------------------
 const CANVASES = [
   { ratio: '1x1', lockup: 'stacked', w: 1000, h: 1000, use: 'Square posts, avatars, thumbnails', fit: [0.6, 0.6] },
-  { ratio: '1x1', lockup: 'mark', w: 1000, h: 1000, use: 'Square avatars and stamps (monogram)', fit: [0.4, 0.4], tag: 'mark' },
+  { ratio: '1x1', lockup: 'mark', w: 1000, h: 1000, use: 'Square avatars and stamps (compact mark)', fit: [0.62, 0.3], tag: 'mark' },
   { ratio: '4x5', lockup: 'stacked', w: 1080, h: 1350, use: 'Portrait feed posts', fit: [0.62, 0.5] },
   { ratio: '4x3', lockup: 'stacked', w: 1200, h: 900, use: 'Presentation slides (4:3), print', fit: [0.5, 0.5] },
   { ratio: '3x2', lockup: 'stacked', w: 1200, h: 800, use: 'Photo-shaped prints and cards', fit: [0.45, 0.55] },
   { ratio: '9x16', lockup: 'stacked', w: 1080, h: 1920, use: 'Stories, reels, vertical video', fit: [0.62, 0.35] },
-  { ratio: '16x9', lockup: 'wordmark', w: 1920, h: 1080, use: 'Slides, video title cards, YouTube', fit: [0.5, 0.3] },
-  { ratio: '2x1', lockup: 'wordmark', w: 1600, h: 800, use: 'Wide cards and link previews', fit: [0.5, 0.35] },
-  { ratio: '3x1', lockup: 'wordmark', w: 1500, h: 500, use: 'Banners and headers', fit: [0.45, 0.6] },
-  { ratio: '4x1', lockup: 'wordmark', w: 1600, h: 400, use: 'Email headers and thin banners', fit: [0.4, 0.62] },
+  { ratio: '16x9', lockup: 'wordmark', w: 1920, h: 1080, use: 'Slides, video title cards, YouTube', fit: [0.55, 0.3] },
+  { ratio: '2x1', lockup: 'wordmark', w: 1600, h: 800, use: 'Wide cards and link previews', fit: [0.6, 0.35] },
+  { ratio: '3x1', lockup: 'wordmark', w: 1500, h: 500, use: 'Banners and headers', fit: [0.6, 0.6] },
+  { ratio: '4x1', lockup: 'wordmark', w: 1600, h: 400, use: 'Email headers and thin banners', fit: [0.55, 0.62] },
 ];
 const GROUNDS = [
   { id: 'pearl', cw: 'colour-on-light' },
@@ -243,10 +248,10 @@ for (const cv of CANVASES) {
 
 // JPG for email, Word and anywhere a transparent PNG is awkward. Opaque, with one cap-height of clear space on every side.
 for (const [lk, L] of Object.entries(LOCKUPS)) {
-  if (lk === 'mark') continue;
+  if (lk.startsWith('mark')) continue;
   for (const g of GROUNDS) {
     const a = art[lk][g.cw];
-    const pad = a.h * 0.28;
+    const pad = capHeight(fonts, NOMINAL); // one cap height of clear space, as everywhere else in the system
     const w = a.w + 2 * pad;
     const h = a.h + 2 * pad;
     const svg = doc({ w, h, title: `${BRAND} ${L.label.toLowerCase()}`, desc: 'With clear space', body: `<g transform="translate(${f3(pad)} ${f3(pad)})">${a.body}</g>`, bg: COLOURWAYS[g.cw].bg });
@@ -259,22 +264,26 @@ for (const [lk, L] of Object.entries(LOCKUPS)) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// 3. Favicons and app icons. Pearl B over the bronze rule on an ink tile, the same look as public/favicon.svg, but drawn
-//    from outlines so it needs no fonts.
+// 3. Favicons and app icons: the compact mark in pearl and bronze on an ink tile. Drawn from outlines, so no fonts are needed.
+//    Two cuts of the mark (see README, "The compact mark"): the full mark (ampersand between two bronze rules) at 180 px
+//    and up, and the small-size cut (the ampersand alone, larger) for the 16, 32 and 48 px icons and the SVG favicon,
+//    where the rules would blur into the ground.
 // ---------------------------------------------------------------------------------------------------------------------
-const tile = (size, { rounded, inset }) => {
-  // inset = share of the tile left empty on every side around the monogram (the monogram is the full block height).
-  const m = mark(fonts, { fg: C.pearl, accent: C.bronze }, size / 2, size / 2, size * (1 - 2 * inset));
+const tile = (size, { rounded, width, small = false }) => {
+  // width = share of the tile the mark may span; the small cut is sized by its height instead (share of the tile).
+  const pal = { fg: C.pearl, accent: C.bronze };
+  const m = small ? mark(fonts, pal, size / 2, size / 2, size * width, { rules: false }) : markFit(fonts, pal, size / 2, size / 2, size * width, size);
   const r = rounded ? size * (10 / 64) : 0;
   return doc({
-    w: size, h: size, title: `${BRAND} icon`, desc: 'Pearl B over a bronze rule on an ink tile',
+    w: size, h: size, title: `${BRAND} icon`, desc: small ? 'Pearl italic ampersand on an ink tile' : 'Pearl italic ampersand between two bronze rules on an ink tile',
     body: `<rect width="${size}" height="${size}" rx="${f3(r)}" fill="${C.ink}"/>${m.svg}`,
   });
 };
-const iconSvg = tile(512, { rounded: true, inset: 0.19 });
-const fullBleed = tile(512, { rounded: false, inset: 0.19 });
-const maskable = tile(512, { rounded: false, inset: 0.3 }); // keep the monogram inside the central 80% circle
-put(join(HERE, 'favicon', 'favicon.svg'), iconSvg);
+const iconSmall = tile(512, { rounded: true, width: 0.6, small: true }); // favicon.svg, 16/32/48 px, favicon.ico
+const iconSvg = tile(512, { rounded: true, width: 0.7 }); // 192 and 512 px web app icons
+const fullBleed = tile(512, { rounded: false, width: 0.7 }); // apple touch icon, app icon
+const maskable = tile(512, { rounded: false, width: 0.56 }); // keep the mark inside the central 80% circle
+put(join(HERE, 'favicon', 'favicon.svg'), iconSmall);
 put(join(HERE, 'favicon', 'icon-full-bleed.svg'), fullBleed);
 const favEntry = { label: 'Favicons and app icons', files: [{ format: 'svg', file: 'favicon/favicon.svg' }, { format: 'svg', file: 'favicon/icon-full-bleed.svg' }] };
 const favPng = async (name, svg, size, extra = {}) => {
@@ -285,7 +294,7 @@ const favPng = async (name, svg, size, extra = {}) => {
 };
 const icoImages = [];
 for (const s of [16, 32, 48]) {
-  const f = await favPng(`favicon-${s}x${s}.png`, iconSvg, s, { transparent: true });
+  const f = await favPng(`favicon-${s}x${s}.png`, iconSmall, s, { transparent: true });
   icoImages.push({ s, data: await sharp(f).toBuffer() });
 }
 await favPng('apple-touch-icon-180x180.png', fullBleed, 180); // iOS rounds corners itself and fills transparency with black
@@ -326,8 +335,12 @@ for (const c of checks) {
   if (!rel(c.file).includes(`${c.w}x${c.h}`)) problems.push(`${rel(c.file)} does not carry its pixel size in the name`);
   const { data, info } = await sharp(c.file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const cornerAlpha = data[3];
-  if (c.transparent && c.file.endsWith('.png') && !rel(c.file).includes('favicon/icon-maskable') && cornerAlpha !== 0 && !rel(c.file).startsWith('favicon/')) problems.push(`${rel(c.file)} should have a transparent corner`);
-  if (c.transparent && !rel(c.file).startsWith('favicon/') && cornerAlpha !== 0) problems.push(`${rel(c.file)} should have a transparent corner`);
+  // A tight crop can legitimately have ink in a corner (the B's serif, the H of the descriptor), so "transparent" means at
+  // least one of the four corners is empty. A solid ground would fill all four.
+  const at = (x, y) => data[(y * info.width + x) * 4 + 3];
+  const minCorner = Math.min(at(0, 0), at(info.width - 1, 0), at(0, info.height - 1), at(info.width - 1, info.height - 1));
+  if (c.transparent && c.file.endsWith('.png') && !rel(c.file).includes('favicon/icon-maskable') && minCorner !== 0 && !rel(c.file).startsWith('favicon/')) problems.push(`${rel(c.file)} should have a transparent corner`);
+  if (c.transparent && !rel(c.file).startsWith('favicon/') && minCorner !== 0) problems.push(`${rel(c.file)} should have a transparent corner`);
   if (!c.transparent && cornerAlpha !== 255) problems.push(`${rel(c.file)} should be fully opaque`);
   // Tight crops: ink must touch all four edges (no padding).
   if (rel(c.file).startsWith('png/')) {
