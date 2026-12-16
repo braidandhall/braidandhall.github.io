@@ -15,7 +15,7 @@
  *  - brand spelling, the exact brand line, all six leadership names and titles
  *  - the six approved leadership portraits are the only portraits, and the published derivatives carry no metadata
  *  - no credentials, private source assets or confidential working material in the output
- *  - the contact page has a mailto: link and no form; no page mentions Formspree or the formspree.io host
+ *  - the enquiry form is either a valid Formspree endpoint or an honest unavailable state
  *  - the only video is the approved illustrative walkthrough, self-hosted, with controls, no autoplay and a text description
  *  - Home Detailing: the homepage section sits straight after the hero, is named consistently, and links to a worked
  *    example (scope, weekly update, change approval, stage payment) that is labelled fictional and reconciles
@@ -101,7 +101,7 @@ const UNAPPROVED_CLAIMS = [
 ];
 // Design-stage wording: visualisations come with the agreed design service, not with every enquiry or before any commitment.
 const OVERCLAIMED_VISUALS = ['see it before you commit', 'before any commitment starts', 'every design in drawings', 'leading ai-assisted'];
-const ALLOWED_HOSTS = new Set(['braidandhall.uk', 'portal.braidandhall.uk', 'ico.org.uk', 'www.w3.org', 'improvmx.com', 'www.123-reg.co.uk']);
+const ALLOWED_HOSTS = new Set(['braidandhall.uk', 'portal.braidandhall.uk', 'formspree.io', 'ico.org.uk', 'www.w3.org', 'improvmx.com', 'www.123-reg.co.uk']);
 const PORTAL_URL = 'https://portal.braidandhall.uk/';
 const SECRET_PATTERNS = [
   /gh[pousr]_[A-Za-z0-9]{20,}/, /github_pat_[A-Za-z0-9_]{20,}/, /AKIA[0-9A-Z]{16}/,
@@ -608,7 +608,7 @@ for (const file of htmlFiles) {
   }
   if (route === '/privacy/') {
     if (/To be confirmed|Draft pending/i.test(visible)) fail(where, 'privacy page still contains draft or "to be confirmed" markers');
-    if (doc.querySelector('a[href^="/contact/?subject="]')) fail(where, 'privacy page must not point to a webform: there is no form on the site');
+    if (!doc.querySelector('a[href="/contact/?subject=privacy"]')) fail(where, 'privacy page must direct privacy requests to the webform');
     if (!doc.querySelector('a[href="mailto:privacy@braidandhall.uk"]')) fail(where, 'privacy page must link to privacy@braidandhall.uk');
     if (/\b(Ltd|Limited)\b/.test(visible)) fail(where, 'the business is "Braid & Hall" only, never "Ltd" or "Limited" (the company is not registered yet)');
     if (html.includes('<!--')) fail(where, 'privacy page source must not contain HTML comments');
@@ -712,14 +712,45 @@ for (const file of htmlFiles) {
     if (!doc.querySelector('#examples a[href="/projects/#rear-kitchen-extension"]')) fail(where, 'the worked example must link back to the rear kitchen extension brief');
   }
 
-  // --- contact by email: no form, no Formspree
-  if (doc.querySelector('form')) fail(where, 'the site has no forms: contact is by email');
-  if (/formspree/i.test(html)) fail(where, 'Formspree must not appear anywhere on the site');
+  // --- enquiry form
+  const form = doc.querySelector('form#enquiry-form');
   if (route === '/contact/') {
-    if (!doc.querySelector('a[href^="mailto:privacy@braidandhall.uk"]')) fail(where, 'the contact page must have a mailto: link to privacy@braidandhall.uk');
-    if (!doc.querySelector('a.btn[href^="mailto:"]')) fail(where, 'the contact page must have a "Send your enquiry" button that is a mailto: link');
-    if (/\bform\b/i.test(visible)) fail(where, 'the contact page must not mention a form');
-    console.log('  contact page: mailto link present, no form');
+    if (form) {
+      const action = form.getAttribute('action') ?? '';
+      if (!/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]{6,}$/.test(action)) fail(where, `form action is not a valid Formspree endpoint: ${action}`);
+      if ((form.getAttribute('method') ?? '').toLowerCase() !== 'post') fail(where, 'form method must be POST');
+      for (const n of ['_subject', 'name', 'email', 'project_location', 'project_type', 'message']) {
+        const el = form.querySelector(`[name="${n}"]`);
+        if (!el) fail(where, `form field missing: ${n}`);
+        else if (!el.hasAttribute('required')) fail(where, `form field should be required: ${n}`);
+        else if (!doc.querySelector(`label[for="${el.getAttribute('id')}"]`)) fail(where, `form field "${n}" has no visible label`);
+      }
+      const em = form.querySelector('[name="email"]');
+      if (em && em.getAttribute('type') !== 'email') fail(where, 'email field must be type=email so Formspree sets the reply address');
+      for (const n of ['phone', 'budget_range', 'timing', 'design_stage']) {
+        const el = form.querySelector(`[name="${n}"]`);
+        if (!el) fail(where, `optional form field missing: ${n}`);
+        else if (el.hasAttribute('required')) fail(where, `optional field is marked required: ${n}`);
+      }
+      if (!form.querySelector('[name="_gotcha"]')) fail(where, 'spam honeypot missing');
+      const subj = form.querySelector('select[name="_subject"]');
+      if (!subj) fail(where, 'subject selector (name="_subject") missing');
+      else {
+        const keys = subj.querySelectorAll('option').map((o) => o.getAttribute('data-key'));
+        if (!keys.includes('privacy')) fail(where, 'subject selector has no "Privacy request" option');
+        if (!keys.includes('project')) fail(where, 'subject selector has no "Project enquiry" option');
+        if (form.querySelector('input[type="hidden"][name="_subject"]')) fail(where, 'duplicate hidden _subject field');
+      }
+      if (form.querySelectorAll('[data-project-only]').length < 3) fail(where, 'project-only fields are not marked data-project-only');
+      if (!doc.querySelector('#privacy-note a[href="/privacy/"]')) fail(where, 'privacy notice with policy link must sit by the submit button');
+      console.log(`  contact form: READY (${action})`);
+    } else if (doc.querySelector('[data-enquiry-state="unavailable"]')) {
+      console.log('  contact form: UNAVAILABLE state rendered (no FORMSPREE_ENDPOINT configured). Submissions are off.');
+    } else {
+      fail(where, 'contact page has neither a valid form nor the unavailable state');
+    }
+  } else if (form) {
+    fail(where, 'enquiry form found outside /contact/');
   }
 }
 
