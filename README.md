@@ -19,6 +19,16 @@ npm run verify        # production build + all pre-deploy checks (what CI runs)
 npm run preview       # serve the built dist/ locally
 ```
 
+Try the enquiry form states without touching the real form service:
+
+```bash
+npm run dev:mock      # site at http://localhost:4322 + a local stand-in for Formspree
+```
+
+In the "About your project" box, type `[mock-error]`, `[mock-validation]`, `[mock-network]` or `[mock-slow]` to simulate a
+provider error, a field error, a dropped connection or a slow response. Use dummy data only. The mock is ignored when `CI`
+is set and `check-dist` fails the build if `localhost` ever appears in the output.
+
 ## Where things live
 
 | To change | Edit |
@@ -27,6 +37,7 @@ npm run preview       # serve the built dist/ locally
 | Leadership Team (names, titles, remits, portraits) | `src/data/leadership.ts` (single source for the homepage and About) |
 | Services, process stages, budget, FAQs, illustrative briefs | `src/data/content.ts` |
 | Home Detailing copy (homepage section, "in practice" table), the worked example on How We Work and its figures, the glazing-to-stone detail | `src/data/content.ts` (`homeDetailing`, `practiceRows`, `exampleFigures`, `workedExample`, and `detail` on the rear kitchen extension brief). The junction drawing is `src/components/JunctionDetail.astro`. |
+| Enquiry form option lists | `src/data/enquiry-options.ts` |
 | Page layout and wording specific to one page | `src/pages/*.astro` |
 | Colours, type, spacing | `src/styles/global.css` (design tokens at the top) |
 | The walkthrough video on Projects | `public/video/illustrative-interior-walkthrough.mp4`, embedded in `src/pages/projects.astro`. Made by `video-source/` (see its README). |
@@ -91,10 +102,26 @@ The cut-out and compositing were done with a one-off script (Apple's Vision subj
 is not kept in the repository, and source photos are never committed. `docs/IMAGE-SOURCES.md` records where each portrait
 came from and what was done to it.
 
-## Contact
+## Enquiry form (Formspree)
 
-The site has no form. The contact page asks people to email `privacy@braidandhall.uk`, with `mailto:` links, and `npm run check`
-fails the build if a form, Formspree or the `formspree.io` host appears in the output.
+The form posts to Formspree. The endpoint is public configuration (it is visible in the HTML) and is set at build time. It is already set as the
+repository variable `FORMSPREE_ENDPOINT` (**Settings > Secrets and variables > Actions > Variables**). To change it, edit
+that variable and re-run the **Build and deploy** workflow.
+
+The form has a **subject** selector (project enquiry, privacy request, partnership or referral, general question,
+something else). The chosen subject becomes the email subject line, and only "Project enquiry" shows the project fields.
+The privacy page links to `/contact/?subject=privacy`, which preselects "Privacy request".
+
+Still to do in Formspree (not in this repo):
+
+1. Link and verify the recipient inbox and select it as the form's target email. The recipient address is deliberately not stored in the site.
+2. After the production hostname works, optionally set Formspree's **Restrict to domain** to `braidandhall.uk`. The site
+   sends `Referrer-Policy: strict-origin-when-cross-origin` (via `<meta name="referrer">`), which is compatible. Submit
+   once from the live site with dummy data and confirm the email arrives.
+
+The endpoint is validated as `https://formspree.io/f/<id>`. If it is missing or invalid, the contact page shows an honest
+"not open yet" state with no active submission and no fake success message. With JavaScript disabled, the form still posts
+natively and Formspree shows its own confirmation page.
 
 ## Deploying
 

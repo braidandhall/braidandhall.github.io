@@ -39,7 +39,11 @@ import { site } from '../data/site';
           </p>
           <ul class="tick-list">
             <li>
-              email <a href="mailto:privacy@braidandhall.uk">privacy@braidandhall.uk</a>; or
+              email <a href="mailto:privacy@braidandhall.uk">privacy@braidandhall.uk</a>;
+            </li>
+            <li>
+              use the <a href="/contact/?subject=privacy">enquiry form</a> on our website and choose "Privacy
+              request"; or
             </li>
             <li>
               write to us at the address above.
@@ -51,15 +55,17 @@ import { site } from '../data/site';
           <h2 id="what-we-collect">What we collect</h2>
           <h3 id="on-our-website">On our website</h3>
           <p>
-            There is no form on our website. If you email us, we receive your email address and what you write, as with
-            any email to us.
+            When you send us an enquiry, we receive what you type into the form: the subject, your name, email address
+            and message. For a project enquiry we also ask for the project's postcode or area and the type of project,
+            and you can choose to add a phone number, design stage, budget range and timing.
           </p>
           <p>
             When you visit the website, GitHub, which hosts it, processes technical details such as your IP address to
-            deliver pages and keep its service secure.
+            deliver pages and keep its service secure. The form goes straight from your browser to Formspree, so
+            Formspree also receives your IP address and browser details.
           </p>
           <p>
-            Please don't send your full home address, bank details or anything sensitive by email. We'll ask
+            Please don't send your full home address, bank details or anything sensitive through the form. We'll ask
             for what we need later.
           </p>
           <h3 id="when-we-quote-for-and-carry-out-your-project">When we quote for and carry out your project</h3>
@@ -352,7 +358,7 @@ import { site } from '../data/site';
             your phone number.
           </p>
           <p>
-            <strong>Our service providers.</strong> Amazon Web Services, ImprovMX and 123-reg act
+            <strong>Our service providers.</strong> Amazon Web Services, Formspree, ImprovMX, 123-reg and Google act
             only on our instructions, for the purposes below. Stripe and GitHub also use some information for their own
             purposes, such as preventing fraud, meeting financial regulations and keeping their services secure, and
             their own privacy notices cover that. Our professional advisers receive only what they need to advise or
@@ -395,6 +401,17 @@ import { site } from '../data/site';
                 </tr>
                 <tr>
                   <th scope="row">
+                    Formspree
+                  </th>
+                  <td>
+                    Our website's enquiry form
+                  </td>
+                  <td>
+                    What you send in the form, and technical details such as your IP address
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
                     ImprovMX
                   </th>
                   <td>
@@ -413,6 +430,17 @@ import { site } from '../data/site';
                   </td>
                   <td>
                     The emails we receive and keep there
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Google (reCAPTCHA)
+                  </th>
+                  <td>
+                    Checking for spam when the enquiry form is sent with JavaScript switched off, on Formspree's page
+                  </td>
+                  <td>
+                    Technical details such as your IP address and browser details
                   </td>
                 </tr>
                 <tr>
@@ -472,7 +500,7 @@ import { site } from '../data/site';
               be outside the UK.
             </li>
             <li>
-              Stripe, GitHub, ImprovMX and 123-reg may process information outside the UK,
+              Stripe, Formspree, GitHub, Google, ImprovMX and 123-reg may process information outside the UK,
               including in the United States.
             </li>
           </ul>
@@ -487,12 +515,15 @@ import { site } from '../data/site';
               with the UK Addendum issued by the ICO.
             </li>
             <li>
-              <strong>Stripe:</strong> it's certified under the UK Extension to the EU-US Data Privacy Framework, and
-              its terms rely on it, with standard contractual clauses as a fallback.
+              <strong>Stripe and Google:</strong> both are certified under the UK Extension to the EU-US Data Privacy
+              Framework, and their terms rely on it, with standard contractual clauses as a fallback.
             </li>
             <li>
               <strong>GitHub:</strong> it's certified under the UK Extension to the EU-US Data Privacy Framework, and
               relies on it for information from the UK.
+            </li>
+            <li>
+              <strong>Formspree:</strong> it isn't certified under the Data Privacy Framework.
             </li>
             <li>
               <strong>ImprovMX and 123-reg:</strong> ImprovMX forwards our email and 123-reg hosts our mailbox. Where either
@@ -523,10 +554,10 @@ import { site } from '../data/site';
               <tbody>
                 <tr>
                   <th scope="row">
-                    Enquiries that don't become a project, in our email
+                    Enquiries that don't become a project, in Formspree and in our email
                   </th>
                   <td>
-                    12 months after our last reply, then deleted
+                    12 months after our last reply, then deleted from both
                   </td>
                 </tr>
                 <tr>
@@ -768,7 +799,10 @@ import { site } from '../data/site';
         <section>
           <h2 id="cookies">Cookies</h2>
           <p>
-            <strong>Our website</strong> sets no cookies of its own, and uses no analytics or advertising.
+            <strong>Our website</strong> sets no cookies of its own, and uses no analytics or advertising. If you send
+            the enquiry form with JavaScript switched off, your browser shows a confirmation page on Formspree's
+            website, which has its own privacy policy and may set its own cookies. That page may also show a Google
+            reCAPTCHA check, which can set Google's cookies.
           </p>
           <p>
             <strong>The portal</strong> uses only these cookies. They're strictly necessary to sign you in, so we
