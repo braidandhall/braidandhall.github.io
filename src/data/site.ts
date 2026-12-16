@@ -33,8 +33,8 @@ export const businessDescription =
   'Residential construction firm managing kitchen extensions, ground-floor structural remodelling and home renovations in Scotland, with optional Bespoke Home Detailing.';
 
 /**
- * The link-preview image and the touch icon from brand/social/, made from the "Stacked capitals" logo Lex chose on
- * 2026-12-16 and published on 2026-12-16. Both are copied into public/ by `node brand/social/publish-to-site.mjs`; they are the
+ * The link-preview image and the touch icon from brand-assets/social/, made from the "Stacked capitals" logo Lex chose on
+ * 2026-12-16 and published on 2026-12-16. Both are copied into public/ by `node social/publish-to-site.mjs /path/to/this/checkout`; they are the
  * only PNG files the build allows (see check-dist). The alt text describes the link-preview image as it is: if the image
  * is regenerated, look at it again and keep the alt text true to it.
  */

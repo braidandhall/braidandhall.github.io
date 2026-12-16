@@ -351,7 +351,7 @@ main:focus {
 /*
  * The wordmark, in the header and the footer: BRAID & HALL in tracked Baskervville capitals with the italic ampersand,
  * then the brand line in small tracked Inter capitals between two fine bronze rules, as in
- * brand/logo/svg/wordmark/wordmark-colour-on-light.svg. It is live text: the page still reads "Braid & Hall" and the
+ * brand-assets/logo/svg/wordmark/wordmark-colour-on-light.svg. It is live text: the page still reads "Braid & Hall" and the
  * brand line, and the capitals and tracking are CSS only. The name sets the width of the lockup and the brand line fits
  * it. Where the lockup is too narrow for the brand line to sit between two rules on one line (below 27rem), the rules
  * become one rule under the name and the brand line wraps beneath it. Bronze is the rules only, never text.

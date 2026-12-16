@@ -78,7 +78,7 @@ const PRIVACY_PLACEHOLDERS_EXPECTED = 3;
 const AREAS = ['Edinburgh', 'East Lothian', 'West Lothian', 'Glasgow', 'Dundee'];
 const COVERAGE_LINE = 'We work across Edinburgh, East Lothian, West Lothian, Glasgow and Dundee.';
 const AREA_PAGES = ['/about/', '/contact/'];
-// The only PNGs the build may publish (both from brand/social/, made from the logo Lex chose on 2026-12-16 and published
+// The only PNGs the build may publish (both from brand-assets/social/, made from the logo Lex chose on 2026-12-16 and published
 // on 2026-12-16): WhatsApp, LinkedIn and Facebook do not reliably read SVG or WebP share images. Any other PNG or JPEG
 // still fails. Value is the exact pixel size.
 const SHARE_PNGS = new Map([
