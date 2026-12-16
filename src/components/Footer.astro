@@ -7,11 +7,13 @@ const year = new Date().getFullYear();
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="wordmark" href="/">
-          <span class="wordmark-name">Braid &amp; Hall</span>
-          <span class="visually-hidden"> - Home</span>
-        </a>
-        <p>{site.brandLine}</p>
+        <div class="wordmark-lockup">
+          <a class="wordmark" href="/">
+            <span class="wordmark-name">Braid <span class="wordmark-amp">&amp;</span> Hall</span>
+            <span class="visually-hidden"> - Home</span>
+          </a>
+          <p class="wordmark-descriptor">{site.brandLine}</p>
+        </div>
         <p class="coverage">{site.coverage}</p>
         <address class="office">
           <span class="office-label">Office</span>

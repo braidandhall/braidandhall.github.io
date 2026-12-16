@@ -8,10 +8,11 @@ wordmark). Everything here is drawn from the same code as the social set (`../so
 All text is outlined: no fonts are needed to open, print or place any file. The artwork and the layouts built on it have not
 yet been reviewed by Lex beyond his choice of the concept.
 
-**The website still uses the old logo's files.** Nothing here is served by the site, and the files it does serve (the
-link-preview image and the touch icon, listed in the social README's
-[Publishing to the site](../social/README.md#publishing-to-the-site) section) are unchanged until a separate decision swaps
-them.
+**The website uses the new logo from the day this change is merged to `main` (2026-12-16).** Nothing in this folder is
+served by the site. The site serves four files made from these: its favicon (`public/favicon.svg`, a copy of
+`favicon/favicon.svg`), plus the link-preview image and the touch icon (listed in the social README's
+[Publishing to the site](../social/README.md#publishing-to-the-site) section). Its header and footer set the name and
+brand line as live text in CSS, styled to match the one-line wordmark.
 
 ## Which file do I want?
 
@@ -130,7 +131,7 @@ height of the capital B in BRAID.
 ### Favicons
 
 `favicon/favicon.svg` is the pearl ampersand (the small-size cut) on a rounded ink tile. The site's own favicon
-(`public/favicon.svg`, the old B over a rule) is **unchanged**; swapping it is a separate decision.
+(`public/favicon.svg`) is a copy of it, swapped in on 2026-12-16; re-copy it if this file is regenerated.
 
 | File | Use |
 | :-- | :-- |

@@ -344,14 +344,42 @@ main:focus {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 2rem;
+  gap: 0.5rem 1rem;
   padding-block: 1.1rem;
 }
-.wordmark {
-  display: inline-flex;
-  flex-direction: column;
+
+/*
+ * The wordmark, in the header and the footer: BRAID & HALL in tracked Baskervville capitals with the italic ampersand,
+ * then the brand line in small tracked Inter capitals between two fine bronze rules, as in
+ * brand/logo/svg/wordmark/wordmark-colour-on-light.svg. It is live text: the page still reads "Braid & Hall" and the
+ * brand line, and the capitals and tracking are CSS only. The name sets the width of the lockup and the brand line fits
+ * it. Where the lockup is too narrow for the brand line to sit between two rules on one line (below 27rem), the rules
+ * become one rule under the name and the brand line wraps beneath it. Bronze is the rules only, never text.
+ */
+.wordmark,
+.wordmark-lockup {
+  display: inline-grid;
+  max-width: 100%;
   text-decoration: none;
-  line-height: 1.1;
+  line-height: 1;
+}
+.wordmark-name {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: var(--wm, 1.8rem); /* the font size of the capitals; the name is about 10.4 times this wide */
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  word-spacing: -0.22em;
+  margin-right: -0.3em; /* the tracking after the last letter is not part of the name */
+}
+.wordmark-amp {
+  /* The italic ampersand is a little larger than the capitals, as in the logo. It keeps the name's tracking, which is
+     what makes the gap after it match the gap before it. */
+  font-size: 1.05em;
+  font-style: italic;
+  line-height: 0;
 }
 .wordmark:hover .wordmark-name {
   text-decoration: underline;
@@ -359,18 +387,48 @@ main:focus {
   text-underline-offset: 0.2em;
   text-decoration-color: var(--bronze);
 }
-.wordmark-name {
-  font-family: var(--font-serif);
-  font-size: 1.85rem;
-  letter-spacing: 0.01em;
-}
 .wordmark-descriptor {
-  margin-top: 0.3rem;
-  font-size: 0.68rem;
+  /* width: 0 with min-width: 100% fits the brand line to the name instead of letting it widen the lockup. */
+  width: 0;
+  min-width: 100%;
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--bronze);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  text-align: center;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  text-wrap: balance;
+  color: var(--ink);
+}
+@media (min-width: 27rem) {
+  .wordmark-descriptor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    margin-top: 0.45rem;
+    padding-top: 0;
+    border-top: 0;
+    line-height: 1.35;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+  .wordmark-descriptor::before,
+  .wordmark-descriptor::after {
+    content: '';
+    flex: 1 1 0;
+    min-width: 0;
+    height: 1px;
+    background: var(--bronze);
+  }
+}
+/* Under 68rem the name shrinks with the screen so that it and the Menu button share a line down to 320px. */
+.site-header .wordmark {
+  --wm: clamp(1.1rem, calc((100vw - 8.6rem) / 10.6), 1.8rem);
 }
 .menu-toggle {
   display: none;
@@ -437,16 +495,10 @@ main:focus {
   display: block;
   padding-bottom: 1rem;
 }
-@media (width < 68rem) {
-  .js .header-inner > .wordmark {
-    flex: 1;
-    min-width: 0;
-  }
-  .wordmark-descriptor {
-    text-wrap: balance;
-  }
-}
 @media (min-width: 68rem) {
+  .header-inner {
+    column-gap: 2rem;
+  }
   .menu-toggle,
   .js .menu-toggle {
     display: none;
@@ -494,12 +546,6 @@ main:focus {
   }
   .has-sub.is-dismissed > .subnav {
     display: none;
-  }
-}
-@media (max-width: 400px) {
-  .wordmark-descriptor {
-    letter-spacing: 0.1em;
-    font-size: 0.62rem;
   }
 }
 
@@ -1147,23 +1193,14 @@ main:focus {
     grid-template-columns: 1.5fr 1fr 1fr;
   }
 }
-.footer-brand .wordmark-name {
-  font-family: var(--font-serif);
-  font-size: 1.85rem;
-}
-.footer-brand p {
-  margin-top: 0.5rem;
-  font-family: var(--font-serif);
-  font-size: 1.1rem;
-  max-width: 24ch;
-  line-height: 1.3;
+/* The footer wordmark is the header's, at the same size; below 27rem it also shrinks to fit the column. */
+.footer-brand .wordmark-lockup {
+  --wm: min(1.8rem, calc((100vw - 2.5rem) / 10.6));
 }
 .footer-brand .coverage {
-  margin-top: 1rem;
-  font-family: var(--font-sans);
+  margin-top: 1.25rem;
   font-size: 0.9rem;
   color: var(--ink-soft);
-  max-width: none;
 }
 .footer-brand .office {
   margin-top: 1rem;

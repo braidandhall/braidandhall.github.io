@@ -4,8 +4,8 @@
 > [`../logo-concepts/`](../logo-concepts/README.md)). Every logo and template in this folder, and everything in
 > [`../logo/`](../logo/README.md), is regenerated from it. It **supersedes the logo approved on 2026-12-13** (a serif B over a
 > bronze rule, with an italic-ampersand wordmark). Lex chose the concept; he has not yet reviewed the files regenerated from
-> it, or the layouts. **The website still uses the old files** (the link-preview image and the touch icon, see
-> [Publishing to the site](#publishing-to-the-site)) until a separate decision swaps them. This folder records no upload to
+> it, or the layouts. **The website's two files from this folder** (the link-preview image and the touch icon) **were
+> republished from this set on 2026-12-16**: see [Publishing to the site](#publishing-to-the-site). This folder records no upload to
 > any social platform. If Lex wants changes, edit the generator (see [Regenerating](#regenerating-everything)) rather than
 > the SVGs by hand.
 
@@ -35,20 +35,20 @@ build on any PNG or JPEG in the deploy output. Only the two files named in
 
 ## Publishing to the site
 
-Two files on the website come from this folder, both approved by Lex on 2026-12-13 **from the previous logo**, and both
-**unchanged by the new logo**: `public/og-default-1200x630.png` and `public/apple-touch-icon.png`. They stay as they are until
-Lex decides to swap them. Do not run `publish-to-site.mjs` before then: regenerating the set has replaced `png/og/` and the
-logo mark with the new logo's, so running it would publish the new link preview and a new touch icon (the compact mark, the
-ampersand between two rules, on ink). `node brand/social/publish-to-site.mjs`, run from the repository root, puts them in `public/`:
+Two files on the website come from this folder: `public/og-default-1200x630.png` and `public/apple-touch-icon.png`. Lex chose
+the new logo ("Stacked capitals") on 2026-12-16, and both files were published from it on 2026-12-16 by running
+`node brand/social/publish-to-site.mjs` from the repository root. They replace the two files Lex approved on 2026-12-13 from the
+previous logo. The site serves them once the change that published them is merged and deployed. Lex chose the concept; he has not
+reviewed the regenerated link preview or touch icon themselves. The script puts them in `public/`:
 
 | Published as | Made from | Used for |
 | :-- | :-- | :-- |
 | `public/og-default-1200x630.png` | `png/og/og-default-1200x630.png`, copied unchanged | The link preview (`og:image`, `twitter:card` = `summary_large_image`) on every page, and the structured data's `image`. WhatsApp, LinkedIn and Facebook do not reliably read SVG or WebP share images, which is why this one is a PNG. |
-| `public/apple-touch-icon.png` | `svg/logo/logo-mark-pearl-on-ink-512x512.svg`, drawn at 180 x 180 | The iOS home-screen icon, and the structured data's `logo`. Pearl on ink so it matches `public/favicon.svg`. Full-bleed, because iOS rounds the corners itself and fills any transparency with black. |
+| `public/apple-touch-icon.png` | `svg/logo/logo-mark-pearl-on-ink-512x512.svg`, drawn at 180 x 180 | The iOS home-screen icon, and the structured data's `logo`. The compact mark (the italic ampersand between two bronze rules), pearl on ink, as in `public/favicon.svg` (which is the ampersand alone, the small-size cut). Full-bleed, because iOS rounds the corners itself and fills any transparency with black. |
 
 `scripts/check-dist.mjs` allows exactly these two PNGs and still fails the build on any other PNG or JPEG. It also checks
-their pixel size, that they carry no metadata, and that every page's tags point at them. The site header and favicon are
-unchanged. When the swap is decided, re-run the script and commit both files.
+their pixel size, that they carry no metadata, and that every page's tags point at them. Re-run the script after regenerating the
+set, then commit both files.
 
 ## The design
 
@@ -242,6 +242,6 @@ Identical output on every run: the same inputs produce the same files.
 ## Open items
 
 - The logo is **Stacked capitals**, chosen by Lex on 2026-12-16. The previous logo (monogram B over a rule, italic-ampersand wordmark, approved 2026-12-13) is superseded. Lex has not yet reviewed the regenerated templates and files.
-- The website still carries the previous logo's two published files (link preview and touch icon) until a separate decision swaps them: see [Publishing to the site](#publishing-to-the-site).
+- The website's link preview and touch icon were republished from the new logo on 2026-12-16 (see [Publishing to the site](#publishing-to-the-site)); they go live when that change is merged and deployed.
 - The line drawing is illustrative. Swap in photographs of Braid & Hall's own completed work, with the homeowner's permission recorded in `docs/IMAGE-SOURCES.md`, when they exist.
 - No social handles, phone number or email address are on any asset, because none has been approved for publication.

@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// Publishes the two brand/social files that the website serves into public/. Lex approved both on 2026-12-13.
+// Publishes the two brand/social files that the website serves into public/. Lex chose the logo ("Stacked capitals") on
+// 2026-12-16 and both files were published from it on 2026-12-16, replacing the files approved on 2026-12-13 from the previous logo.
 //
 //   public/og-default-1200x630.png  the link-preview image, copied unchanged from png/og/
-//   public/apple-touch-icon.png     the pearl-on-ink monogram, drawn from its SVG master at 180 x 180
+//   public/apple-touch-icon.png     the compact mark (ampersand between two rules), pearl on ink, drawn from its SVG master at 180 x 180
 //
 // Usage, from the repository root:   node brand/social/publish-to-site.mjs
 //

@@ -11,6 +11,7 @@ Owners: **Lex** (site owner) or **Build** (whoever maintains this repository).
 - Enquiry form: live. Lex confirmed that a manual test from the site arrived in the configured Formspree recipient inbox. `FORMSPREE_ENDPOINT` is set as a repository variable. The form has a subject selector (project enquiry, privacy request, partnership or referral, general question, something else).
 - Privacy policy: a new notice covering the website, the client portal and work in homes went live on 11 December 2026 (PR 26), on Lex's instruction, with staging dummy values (`XXXX`, `YYYY`) for the company number, registered address and ICO registration number (see action 8). On 14 December 2026 the three values became `[To be added]` (PR 30), and the notice named ImprovMX and 123-reg as the email providers, with three more `[To be added]` (PR 31); see action 8. The previous version, dated 29 November 2026, covered the website only. Office address: 48 West George Street, 2nd Floor, Glasgow, G2 1BP, Scotland.
 - Coverage wording: "Scotland" in running copy (decided by Lex on 29 November 2026), plus five named areas, Edinburgh, East Lothian, West Lothian, Glasgow and Dundee, in exactly two places (decided by Lex on 13 December 2026): the structured data and one visible line on About and Contact. No distance or criteria is stated anywhere. See "Coverage decision" below and "Search groundwork".
+- Logo and favicon (16 December 2026): Lex chose the "Stacked capitals" logo (`brand/logo/`, `brand/social/`), and on that date the site's files were swapped for it in the repository: `public/favicon.svg` (the ampersand on an ink tile), `public/og-default-1200x630.png`, `public/apple-touch-icon.png` (the compact mark, the ampersand between two bronze rules, on ink) and the header and footer wordmark (live text in `src/styles/global.css`: BRAID & HALL in tracked Baskervville capitals with the italic ampersand, the brand line in small tracked Inter capitals between two bronze rules). **This is not live until the change is merged to `main` and deployed**; the live site keeps the previous logo until then. No visible wording changed.
 - Every page is `noindex`. Indexing stays off until Lex explicitly asks for it, and not before Companies House. The steps for switching it on are in "Switching indexing on" below.
 
 ## Actions
@@ -49,8 +50,14 @@ What ships:
   and no keywords meta, and `check-dist` fails if any of the five names appears anywhere else, including titles, descriptions
   and alt text.
 - **Link previews and touch icon.** `og:image` (1200 x 630 PNG), its width, height, type and alt text, `twitter:card` =
-  `summary_large_image`, and an `apple-touch-icon` (180 x 180 PNG of the logo mark), all from the logo and social images Lex
-  approved on 2026-12-13 (`brand/social/README.md`). They are the only PNGs the build allows; any other PNG or JPEG still fails.
+  `summary_large_image`, and an `apple-touch-icon` (180 x 180 PNG of the compact logo mark), all from the "Stacked capitals" logo
+  Lex chose on 2026-12-16 (`brand/social/README.md`), published on 2026-12-16 by `node brand/social/publish-to-site.mjs`. They replace
+  the files made from the logo Lex approved on 2026-12-13. They are not live until that change is merged and deployed. They are the
+  only PNGs the build allows; any other PNG or JPEG still fails. The alt text (`shareImage.alt`) describes the 2026-12-16 image
+  (the name and brand line, the tagline, the line drawing of a house, the web address): re-write it if the image is regenerated.
+- **Favicon.** `public/favicon.svg` is a copy of `brand/logo/favicon/favicon.svg`: the outlined italic ampersand (the logo's small-size
+  cut, which stays readable at 16 px) on a rounded ink tile, with no live text and no font dependency. It keeps its name because
+  the layout links `/favicon.svg` and `check-dist` requires it.
 - **Titles and descriptions.** Services, How We Work, About and Project Examples now lead with what people search for. Their titles
   are 47 to 56 characters and their descriptions 144 to 152 (home and contact are unchanged). Project Examples says "examples" in the title and "These are not real
   projects" in the description, because `hasApprovedCaseStudies` is still `false`. `check-dist` fails over 65 and 160
@@ -85,7 +92,8 @@ What changed:
   plus CSS, 12.8 KB after), so a first visit costs the same bytes with one request fewer. Revert that one line if it ever
   matters.
 - **Unchanged on purpose:** the two preloaded fonts, `font-display: swap` and their size-matched fallbacks; the portraits
-  were already lazy-loaded with `srcset`.
+  were already lazy-loaded with `srcset`. (On 2026-12-16 a third font, the Baskervville italic, 19 KB, was added to the preloads
+  because the header and footer wordmark now set the ampersand in it on every page.)
 
 Lab numbers for before and after (Chrome 158 headless, mobile viewport, Lighthouse's slow 4G and 4x CPU throttling, cache
 off, median of five runs; same method both times, served locally with gzip):
