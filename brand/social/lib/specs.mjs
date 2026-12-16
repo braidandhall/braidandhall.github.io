@@ -186,11 +186,11 @@ export const PLATFORMS = [
   },
 ];
 
-/** Logo masters. Sizes are the 1x artboard; artboards include one cap-height of clear space on every side. */
+/** Logo masters. Sizes are the 1x artboard; artboards include one cap height of clear space on every side. */
 export const LOGO_VARIANTS = ['ink-on-pearl', 'pearl-on-ink', 'one-colour-ink', 'one-colour-pearl'];
 export const LOGOS = [
-  { id: 'logo-mark', label: 'Monogram / avatar mark', w: 512, h: 512, purpose: 'Square monogram for avatars, favicons and stamps.' },
-  { id: 'logo-wordmark', label: 'Horizontal wordmark', w: 1200, h: null, purpose: 'Name, rule and descriptor on one line, for headers, signatures and documents.' },
-  { id: 'logo-stacked', label: 'Stacked lockup', w: 1000, h: null, purpose: 'Monogram over the name and descriptor, for square and portrait spaces.' },
+  { id: 'logo-mark', label: 'Compact mark / avatar mark', w: 512, h: 512, purpose: 'Compact mark (the ampersand between two bronze rules) on a square artboard, for avatars and stamps.' },
+  { id: 'logo-wordmark', label: 'One-line wordmark', w: 1200, h: null, purpose: 'BRAID & HALL on one line with the descriptor between two bronze rules, for headers, signatures and documents.' },
+  { id: 'logo-stacked', label: 'Stacked lockup', w: 1000, h: null, purpose: 'BRAID over HALL with the ampersand between two bronze rules, then the descriptor: the primary logo, for square and portrait spaces.' },
 ];
 export const LOGO_SCALES = [1, 2, 3];

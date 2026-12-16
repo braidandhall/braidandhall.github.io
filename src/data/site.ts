@@ -33,14 +33,16 @@ export const businessDescription =
   'Residential construction firm managing kitchen extensions, ground-floor structural remodelling and home renovations in Scotland, with optional Bespoke Home Detailing.';
 
 /**
- * The link-preview image and the touch icon, approved by Lex on 2026-12-13 from brand/social/. Both are copied into
- * public/ by `node brand/social/publish-to-site.mjs`; they are the only PNG files the build allows (see check-dist).
+ * The link-preview image and the touch icon from brand/social/, made from the "Stacked capitals" logo Lex chose on
+ * 2026-12-16 and published on 2026-12-16. Both are copied into public/ by `node brand/social/publish-to-site.mjs`; they are the
+ * only PNG files the build allows (see check-dist). The alt text describes the link-preview image as it is: if the image
+ * is regenerated, look at it again and keep the alt text true to it.
  */
 export const shareImage = {
   path: '/og-default-1200x630.png',
   width: 1200,
   height: 630,
-  alt: 'Braid & Hall, Home Extensions & Renovations. Carefully Managed. An original line drawing of a stone house with a glazed extension.',
+  alt: 'Braid & Hall, Home Renovations & Bespoke Detailing. Home Extensions & Renovations. Carefully Managed. An original, illustrative line drawing of a house with a glazed, flat-roofed extension and a tree. braidandhall.uk.',
 } as const;
 export const touchIcon = { path: '/apple-touch-icon.png', size: 180 } as const;
 

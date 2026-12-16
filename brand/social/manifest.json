@@ -3,8 +3,8 @@
     "group": "Logo masters",
     "platform": "All",
     "id": "logo-mark-ink-on-pearl",
-    "label": "Monogram / avatar mark, ink on pearl",
-    "purpose": "Square monogram for avatars, favicons and stamps.",
+    "label": "Compact mark / avatar mark, ink on pearl",
+    "purpose": "Compact mark (the ampersand between two bronze rules) on a square artboard, for avatars and stamps.",
     "kind": "logo",
     "variant": "ink-on-pearl",
     "w": 512,
@@ -16,21 +16,21 @@
         "w": 512,
         "h": 512,
         "file": "png/logo/logo-mark-ink-on-pearl-512x512.png",
-        "bytes": 7548
+        "bytes": 9677
       },
       {
         "scale": 2,
         "w": 1024,
         "h": 1024,
         "file": "png/logo/logo-mark-ink-on-pearl-1024x1024@2x.png",
-        "bytes": 17009
+        "bytes": 21563
       },
       {
         "scale": 3,
         "w": 1536,
         "h": 1536,
         "file": "png/logo/logo-mark-ink-on-pearl-1536x1536@3x.png",
-        "bytes": 28580
+        "bytes": 35741
       }
     ],
     "transparent": false
@@ -39,8 +39,8 @@
     "group": "Logo masters",
     "platform": "All",
     "id": "logo-mark-pearl-on-ink",
-    "label": "Monogram / avatar mark, pearl on ink",
-    "purpose": "Square monogram for avatars, favicons and stamps.",
+    "label": "Compact mark / avatar mark, pearl on ink",
+    "purpose": "Compact mark (the ampersand between two bronze rules) on a square artboard, for avatars and stamps.",
     "kind": "logo",
     "variant": "pearl-on-ink",
     "w": 512,
@@ -52,21 +52,21 @@
         "w": 512,
         "h": 512,
         "file": "png/logo/logo-mark-pearl-on-ink-512x512.png",
-        "bytes": 7633
+        "bytes": 9832
       },
       {
         "scale": 2,
         "w": 1024,
         "h": 1024,
         "file": "png/logo/logo-mark-pearl-on-ink-1024x1024@2x.png",
-        "bytes": 17161
+        "bytes": 21887
       },
       {
         "scale": 3,
         "w": 1536,
         "h": 1536,
         "file": "png/logo/logo-mark-pearl-on-ink-1536x1536@3x.png",
-        "bytes": 28909
+        "bytes": 36264
       }
     ],
     "transparent": false
@@ -75,8 +75,8 @@
     "group": "Logo masters",
     "platform": "All",
     "id": "logo-mark-one-colour-ink",
-    "label": "Monogram / avatar mark, one colour ink",
-    "purpose": "Square monogram for avatars, favicons and stamps.",
+    "label": "Compact mark / avatar mark, one colour ink",
+    "purpose": "Compact mark (the ampersand between two bronze rules) on a square artboard, for avatars and stamps.",
     "kind": "logo",
     "variant": "one-colour-ink",
     "w": 512,
@@ -88,21 +88,21 @@
         "w": 512,
         "h": 512,
         "file": "png/logo/logo-mark-one-colour-ink-512x512.png",
-        "bytes": 6663
+        "bytes": 8620
       },
       {
         "scale": 2,
         "w": 1024,
         "h": 1024,
         "file": "png/logo/logo-mark-one-colour-ink-1024x1024@2x.png",
-        "bytes": 15250
+        "bytes": 19468
       },
       {
         "scale": 3,
         "w": 1536,
         "h": 1536,
         "file": "png/logo/logo-mark-one-colour-ink-1536x1536@3x.png",
-        "bytes": 26095
+        "bytes": 32277
       }
     ],
     "transparent": true
@@ -111,8 +111,8 @@
     "group": "Logo masters",
     "platform": "All",
     "id": "logo-mark-one-colour-pearl",
-    "label": "Monogram / avatar mark, one colour pearl",
-    "purpose": "Square monogram for avatars, favicons and stamps.",
+    "label": "Compact mark / avatar mark, one colour pearl",
+    "purpose": "Compact mark (the ampersand between two bronze rules) on a square artboard, for avatars and stamps.",
     "kind": "logo",
     "variant": "one-colour-pearl",
     "w": 512,
@@ -124,21 +124,21 @@
         "w": 512,
         "h": 512,
         "file": "png/logo/logo-mark-one-colour-pearl-512x512.png",
-        "bytes": 6546
+        "bytes": 8401
       },
       {
         "scale": 2,
         "w": 1024,
         "h": 1024,
         "file": "png/logo/logo-mark-one-colour-pearl-1024x1024@2x.png",
-        "bytes": 15199
+        "bytes": 19050
       },
       {
         "scale": 3,
         "w": 1536,
         "h": 1536,
         "file": "png/logo/logo-mark-one-colour-pearl-1536x1536@3x.png",
-        "bytes": 25985
+        "bytes": 31785
       }
     ],
     "transparent": true
@@ -147,34 +147,34 @@
     "group": "Logo masters",
     "platform": "All",
     "id": "logo-wordmark-ink-on-pearl",
-    "label": "Horizontal wordmark, ink on pearl",
-    "purpose": "Name, rule and descriptor on one line, for headers, signatures and documents.",
+    "label": "One-line wordmark, ink on pearl",
+    "purpose": "BRAID & HALL on one line with the descriptor between two bronze rules, for headers, signatures and documents.",
     "kind": "logo",
     "variant": "ink-on-pearl",
     "w": 1200,
-    "h": 460,
-    "svg": "svg/logo/logo-wordmark-ink-on-pearl-1200x460.svg",
+    "h": 309,
+    "svg": "svg/logo/logo-wordmark-ink-on-pearl-1200x309.svg",
     "pngs": [
       {
         "scale": 1,
         "w": 1200,
-        "h": 460,
-        "file": "png/logo/logo-wordmark-ink-on-pearl-1200x460.png",
-        "bytes": 43880
+        "h": 309,
+        "file": "png/logo/logo-wordmark-ink-on-pearl-1200x309.png",
+        "bytes": 33858
       },
       {
         "scale": 2,
         "w": 2400,
-        "h": 920,
-        "file": "png/logo/logo-wordmark-ink-on-pearl-2400x920@2x.png",
-        "bytes": 92243
+        "h": 618,
+        "file": "png/logo/logo-wordmark-ink-on-pearl-2400x618@2x.png",
+        "bytes": 69881
       },
       {
         "scale": 3,
         "w": 3600,
-        "h": 1380,
-        "file": "png/logo/logo-wordmark-ink-on-pearl-3600x1380@3x.png",
-        "bytes": 145140
+        "h": 927,
+        "file": "png/logo/logo-wordmark-ink-on-pearl-3600x927@3x.png",
+        "bytes": 108125
       }
     ],
     "transparent": false
@@ -183,34 +183,34 @@
     "group": "Logo masters",
     "platform": "All",
     "id": "logo-wordmark-pearl-on-ink",
-    "label": "Horizontal wordmark, pearl on ink",
-    "purpose": "Name, rule and descriptor on one line, for headers, signatures and documents.",
+    "label": "One-line wordmark, pearl on ink",
+    "purpose": "BRAID & HALL on one line with the descriptor between two bronze rules, for headers, signatures and documents.",
     "kind": "logo",
     "variant": "pearl-on-ink",
     "w": 1200,
-    "h": 460,
-    "svg": "svg/logo/logo-wordmark-pearl-on-ink-1200x460.svg",
+    "h": 309,
+    "svg": "svg/logo/logo-wordmark-pearl-on-ink-1200x309.svg",
     "pngs": [
       {
         "scale": 1,
         "w": 1200,
-        "h": 460,
-        "file": "png/logo/logo-wordmark-pearl-on-ink-1200x460.png",
-        "bytes": 43907
+        "h": 309,
+        "file": "png/logo/logo-wordmark-pearl-on-ink-1200x309.png",
+        "bytes": 33829
       },
       {
         "scale": 2,
         "w": 2400,
-        "h": 920,
-        "file": "png/logo/logo-wordmark-pearl-on-ink-2400x920@2x.png",
-        "bytes": 92431
+        "h": 618,
+        "file": "png/logo/logo-wordmark-pearl-on-ink-2400x618@2x.png",
+        "bytes": 69883
       },
       {
         "scale": 3,
         "w": 3600,
-        "h": 1380,
-        "file": "png/logo/logo-wordmark-pearl-on-ink-3600x1380@3x.png",
-        "bytes": 145358
+        "h": 927,
+        "file": "png/logo/logo-wordmark-pearl-on-ink-3600x927@3x.png",
+        "bytes": 108100
       }
     ],
     "transparent": false
@@ -219,34 +219,34 @@
     "group": "Logo masters",
     "platform": "All",
     "id": "logo-wordmark-one-colour-ink",
-    "label": "Horizontal wordmark, one colour ink",
-    "purpose": "Name, rule and descriptor on one line, for headers, signatures and documents.",
+    "label": "One-line wordmark, one colour ink",
+    "purpose": "BRAID & HALL on one line with the descriptor between two bronze rules, for headers, signatures and documents.",
     "kind": "logo",
     "variant": "one-colour-ink",
     "w": 1200,
-    "h": 460,
-    "svg": "svg/logo/logo-wordmark-one-colour-ink-1200x460.svg",
+    "h": 309,
+    "svg": "svg/logo/logo-wordmark-one-colour-ink-1200x309.svg",
     "pngs": [
       {
         "scale": 1,
         "w": 1200,
-        "h": 460,
-        "file": "png/logo/logo-wordmark-one-colour-ink-1200x460.png",
-        "bytes": 41902
+        "h": 309,
+        "file": "png/logo/logo-wordmark-one-colour-ink-1200x309.png",
+        "bytes": 32298
       },
       {
         "scale": 2,
         "w": 2400,
-        "h": 920,
-        "file": "png/logo/logo-wordmark-one-colour-ink-2400x920@2x.png",
-        "bytes": 87781
+        "h": 618,
+        "file": "png/logo/logo-wordmark-one-colour-ink-2400x618@2x.png",
+        "bytes": 66569
       },
       {
         "scale": 3,
         "w": 3600,
-        "h": 1380,
-        "file": "png/logo/logo-wordmark-one-colour-ink-3600x1380@3x.png",
-        "bytes": 138612
+        "h": 927,
+        "file": "png/logo/logo-wordmark-one-colour-ink-3600x927@3x.png",
+        "bytes": 103381
       }
     ],
     "transparent": true
@@ -255,34 +255,34 @@
     "group": "Logo masters",
     "platform": "All",
     "id": "logo-wordmark-one-colour-pearl",
-    "label": "Horizontal wordmark, one colour pearl",
-    "purpose": "Name, rule and descriptor on one line, for headers, signatures and documents.",
+    "label": "One-line wordmark, one colour pearl",
+    "purpose": "BRAID & HALL on one line with the descriptor between two bronze rules, for headers, signatures and documents.",
     "kind": "logo",
     "variant": "one-colour-pearl",
     "w": 1200,
-    "h": 460,
-    "svg": "svg/logo/logo-wordmark-one-colour-pearl-1200x460.svg",
+    "h": 309,
+    "svg": "svg/logo/logo-wordmark-one-colour-pearl-1200x309.svg",
     "pngs": [
       {
         "scale": 1,
         "w": 1200,
-        "h": 460,
-        "file": "png/logo/logo-wordmark-one-colour-pearl-1200x460.png",
-        "bytes": 41207
+        "h": 309,
+        "file": "png/logo/logo-wordmark-one-colour-pearl-1200x309.png",
+        "bytes": 31737
       },
       {
         "scale": 2,
         "w": 2400,
-        "h": 920,
-        "file": "png/logo/logo-wordmark-one-colour-pearl-2400x920@2x.png",
-        "bytes": 86360
+        "h": 618,
+        "file": "png/logo/logo-wordmark-one-colour-pearl-2400x618@2x.png",
+        "bytes": 65585
       },
       {
         "scale": 3,
         "w": 3600,
-        "h": 1380,
-        "file": "png/logo/logo-wordmark-one-colour-pearl-3600x1380@3x.png",
-        "bytes": 136319
+        "h": 927,
+        "file": "png/logo/logo-wordmark-one-colour-pearl-3600x927@3x.png",
+        "bytes": 101566
       }
     ],
     "transparent": true
@@ -292,33 +292,33 @@
     "platform": "All",
     "id": "logo-stacked-ink-on-pearl",
     "label": "Stacked lockup, ink on pearl",
-    "purpose": "Monogram over the name and descriptor, for square and portrait spaces.",
+    "purpose": "BRAID over HALL with the ampersand between two bronze rules, then the descriptor: the primary logo, for square and portrait spaces.",
     "kind": "logo",
     "variant": "ink-on-pearl",
     "w": 1000,
-    "h": 752,
-    "svg": "svg/logo/logo-stacked-ink-on-pearl-1000x752.svg",
+    "h": 855,
+    "svg": "svg/logo/logo-stacked-ink-on-pearl-1000x855.svg",
     "pngs": [
       {
         "scale": 1,
         "w": 1000,
-        "h": 752,
-        "file": "png/logo/logo-stacked-ink-on-pearl-1000x752.png",
-        "bytes": 44343
+        "h": 855,
+        "file": "png/logo/logo-stacked-ink-on-pearl-1000x855.png",
+        "bytes": 51300
       },
       {
         "scale": 2,
         "w": 2000,
-        "h": 1504,
-        "file": "png/logo/logo-stacked-ink-on-pearl-2000x1504@2x.png",
-        "bytes": 95140
+        "h": 1710,
+        "file": "png/logo/logo-stacked-ink-on-pearl-2000x1710@2x.png",
+        "bytes": 109244
       },
       {
         "scale": 3,
         "w": 3000,
-        "h": 2256,
-        "file": "png/logo/logo-stacked-ink-on-pearl-3000x2256@3x.png",
-        "bytes": 151112
+        "h": 2565,
+        "file": "png/logo/logo-stacked-ink-on-pearl-3000x2565@3x.png",
+        "bytes": 173011
       }
     ],
     "transparent": false
@@ -328,33 +328,33 @@
     "platform": "All",
     "id": "logo-stacked-pearl-on-ink",
     "label": "Stacked lockup, pearl on ink",
-    "purpose": "Monogram over the name and descriptor, for square and portrait spaces.",
+    "purpose": "BRAID over HALL with the ampersand between two bronze rules, then the descriptor: the primary logo, for square and portrait spaces.",
     "kind": "logo",
     "variant": "pearl-on-ink",
     "w": 1000,
-    "h": 752,
-    "svg": "svg/logo/logo-stacked-pearl-on-ink-1000x752.svg",
+    "h": 855,
+    "svg": "svg/logo/logo-stacked-pearl-on-ink-1000x855.svg",
     "pngs": [
       {
         "scale": 1,
         "w": 1000,
-        "h": 752,
-        "file": "png/logo/logo-stacked-pearl-on-ink-1000x752.png",
-        "bytes": 44456
+        "h": 855,
+        "file": "png/logo/logo-stacked-pearl-on-ink-1000x855.png",
+        "bytes": 51588
       },
       {
         "scale": 2,
         "w": 2000,
-        "h": 1504,
-        "file": "png/logo/logo-stacked-pearl-on-ink-2000x1504@2x.png",
-        "bytes": 95587
+        "h": 1710,
+        "file": "png/logo/logo-stacked-pearl-on-ink-2000x1710@2x.png",
+        "bytes": 109561
       },
       {
         "scale": 3,
         "w": 3000,
-        "h": 2256,
-        "file": "png/logo/logo-stacked-pearl-on-ink-3000x2256@3x.png",
-        "bytes": 151645
+        "h": 2565,
+        "file": "png/logo/logo-stacked-pearl-on-ink-3000x2565@3x.png",
+        "bytes": 173615
       }
     ],
     "transparent": false
@@ -364,33 +364,33 @@
     "platform": "All",
     "id": "logo-stacked-one-colour-ink",
     "label": "Stacked lockup, one colour ink",
-    "purpose": "Monogram over the name and descriptor, for square and portrait spaces.",
+    "purpose": "BRAID over HALL with the ampersand between two bronze rules, then the descriptor: the primary logo, for square and portrait spaces.",
     "kind": "logo",
     "variant": "one-colour-ink",
     "w": 1000,
-    "h": 752,
-    "svg": "svg/logo/logo-stacked-one-colour-ink-1000x752.svg",
+    "h": 855,
+    "svg": "svg/logo/logo-stacked-one-colour-ink-1000x855.svg",
     "pngs": [
       {
         "scale": 1,
         "w": 1000,
-        "h": 752,
-        "file": "png/logo/logo-stacked-one-colour-ink-1000x752.png",
-        "bytes": 41952
+        "h": 855,
+        "file": "png/logo/logo-stacked-one-colour-ink-1000x855.png",
+        "bytes": 48679
       },
       {
         "scale": 2,
         "w": 2000,
-        "h": 1504,
-        "file": "png/logo/logo-stacked-one-colour-ink-2000x1504@2x.png",
-        "bytes": 89237
+        "h": 1710,
+        "file": "png/logo/logo-stacked-one-colour-ink-2000x1710@2x.png",
+        "bytes": 103592
       },
       {
         "scale": 3,
         "w": 3000,
-        "h": 2256,
-        "file": "png/logo/logo-stacked-one-colour-ink-3000x2256@3x.png",
-        "bytes": 143271
+        "h": 2565,
+        "file": "png/logo/logo-stacked-one-colour-ink-3000x2565@3x.png",
+        "bytes": 165248
       }
     ],
     "transparent": true
@@ -400,33 +400,33 @@
     "platform": "All",
     "id": "logo-stacked-one-colour-pearl",
     "label": "Stacked lockup, one colour pearl",
-    "purpose": "Monogram over the name and descriptor, for square and portrait spaces.",
+    "purpose": "BRAID over HALL with the ampersand between two bronze rules, then the descriptor: the primary logo, for square and portrait spaces.",
     "kind": "logo",
     "variant": "one-colour-pearl",
     "w": 1000,
-    "h": 752,
-    "svg": "svg/logo/logo-stacked-one-colour-pearl-1000x752.svg",
+    "h": 855,
+    "svg": "svg/logo/logo-stacked-one-colour-pearl-1000x855.svg",
     "pngs": [
       {
         "scale": 1,
         "w": 1000,
-        "h": 752,
-        "file": "png/logo/logo-stacked-one-colour-pearl-1000x752.png",
-        "bytes": 41344
+        "h": 855,
+        "file": "png/logo/logo-stacked-one-colour-pearl-1000x855.png",
+        "bytes": 47968
       },
       {
         "scale": 2,
         "w": 2000,
-        "h": 1504,
-        "file": "png/logo/logo-stacked-one-colour-pearl-2000x1504@2x.png",
-        "bytes": 87923
+        "h": 1710,
+        "file": "png/logo/logo-stacked-one-colour-pearl-2000x1710@2x.png",
+        "bytes": 102066
       },
       {
         "scale": 3,
         "w": 3000,
-        "h": 2256,
-        "file": "png/logo/logo-stacked-one-colour-pearl-3000x2256@3x.png",
-        "bytes": 141714
+        "h": 2565,
+        "file": "png/logo/logo-stacked-one-colour-pearl-3000x2565@3x.png",
+        "bytes": 162571
       }
     ],
     "transparent": true
@@ -457,21 +457,21 @@
         "w": 400,
         "h": 400,
         "file": "png/linkedin/linkedin-profile-400x400.png",
-        "bytes": 5738
+        "bytes": 7353
       },
       {
         "scale": 2,
         "w": 800,
         "h": 800,
         "file": "png/linkedin/linkedin-profile-800x800@2x.png",
-        "bytes": 12432
+        "bytes": 16296
       },
       {
         "scale": 3,
         "w": 1200,
         "h": 1200,
         "file": "png/linkedin/linkedin-profile-1200x1200@3x.png",
-        "bytes": 21209
+        "bytes": 27081
       }
     ]
   },
@@ -512,14 +512,14 @@
         "w": 1512,
         "h": 256,
         "file": "png/linkedin/linkedin-cover-1512x256.png",
-        "bytes": 53038
+        "bytes": 49255
       },
       {
         "scale": 2,
         "w": 3024,
         "h": 512,
         "file": "png/linkedin/linkedin-cover-3024x512@2x.png",
-        "bytes": 114531
+        "bytes": 105855
       }
     ]
   },
@@ -552,14 +552,14 @@
         "w": 1200,
         "h": 627,
         "file": "png/linkedin/linkedin-post-1200x627.png",
-        "bytes": 68513
+        "bytes": 66200
       },
       {
         "scale": 2,
         "w": 2400,
         "h": 1254,
         "file": "png/linkedin/linkedin-post-2400x1254@2x.png",
-        "bytes": 146406
+        "bytes": 141802
       }
     ]
   },
@@ -589,21 +589,21 @@
         "w": 320,
         "h": 320,
         "file": "png/facebook/facebook-profile-320x320.png",
-        "bytes": 4542
+        "bytes": 5780
       },
       {
         "scale": 2,
         "w": 640,
         "h": 640,
         "file": "png/facebook/facebook-profile-640x640@2x.png",
-        "bytes": 9714
+        "bytes": 12603
       },
       {
         "scale": 3,
         "w": 960,
         "h": 960,
         "file": "png/facebook/facebook-profile-960x960@3x.png",
-        "bytes": 15582
+        "bytes": 20106
       }
     ]
   },
@@ -644,14 +644,14 @@
         "w": 851,
         "h": 315,
         "file": "png/facebook/facebook-cover-851x315.png",
-        "bytes": 31769
+        "bytes": 28710
       },
       {
         "scale": 2,
         "w": 1702,
         "h": 630,
         "file": "png/facebook/facebook-cover-1702x630@2x.png",
-        "bytes": 70692
+        "bytes": 64354
       }
     ]
   },
@@ -684,14 +684,14 @@
         "w": 1200,
         "h": 630,
         "file": "png/facebook/facebook-link-1200x630.png",
-        "bytes": 68943
+        "bytes": 66699
       },
       {
         "scale": 2,
         "w": 2400,
         "h": 1260,
         "file": "png/facebook/facebook-link-2400x1260@2x.png",
-        "bytes": 147079
+        "bytes": 142301
       }
     ]
   },
@@ -724,14 +724,14 @@
         "w": 1080,
         "h": 1350,
         "file": "png/facebook/facebook-post-1080x1350.png",
-        "bytes": 97531
+        "bytes": 99787
       },
       {
         "scale": 2,
         "w": 2160,
         "h": 2700,
         "file": "png/facebook/facebook-post-2160x2700@2x.png",
-        "bytes": 208550
+        "bytes": 213495
       }
     ]
   },
@@ -779,14 +779,14 @@
         "w": 1080,
         "h": 1920,
         "file": "png/facebook/facebook-story-1080x1920.png",
-        "bytes": 106807
+        "bytes": 109960
       },
       {
         "scale": 2,
         "w": 2160,
         "h": 3840,
         "file": "png/facebook/facebook-story-2160x3840@2x.png",
-        "bytes": 229889
+        "bytes": 238346
       }
     ]
   },
@@ -816,21 +816,21 @@
         "w": 320,
         "h": 320,
         "file": "png/instagram/instagram-profile-320x320.png",
-        "bytes": 4542
+        "bytes": 5780
       },
       {
         "scale": 2,
         "w": 640,
         "h": 640,
         "file": "png/instagram/instagram-profile-640x640@2x.png",
-        "bytes": 9714
+        "bytes": 12603
       },
       {
         "scale": 3,
         "w": 960,
         "h": 960,
         "file": "png/instagram/instagram-profile-960x960@3x.png",
-        "bytes": 15582
+        "bytes": 20106
       }
     ]
   },
@@ -862,14 +862,14 @@
         "w": 1080,
         "h": 1350,
         "file": "png/instagram/instagram-post-1080x1350.png",
-        "bytes": 96241
+        "bytes": 98620
       },
       {
         "scale": 2,
         "w": 2160,
         "h": 2700,
         "file": "png/instagram/instagram-post-2160x2700@2x.png",
-        "bytes": 205595
+        "bytes": 211122
       }
     ]
   },
@@ -917,14 +917,14 @@
         "w": 1080,
         "h": 1920,
         "file": "png/instagram/instagram-story-1080x1920.png",
-        "bytes": 106807
+        "bytes": 109960
       },
       {
         "scale": 2,
         "w": 2160,
         "h": 3840,
         "file": "png/instagram/instagram-story-2160x3840@2x.png",
-        "bytes": 229889
+        "bytes": 238346
       }
     ]
   },
@@ -954,21 +954,21 @@
         "w": 400,
         "h": 400,
         "file": "png/x/x-profile-400x400.png",
-        "bytes": 5738
+        "bytes": 7353
       },
       {
         "scale": 2,
         "w": 800,
         "h": 800,
         "file": "png/x/x-profile-800x800@2x.png",
-        "bytes": 12432
+        "bytes": 16296
       },
       {
         "scale": 3,
         "w": 1200,
         "h": 1200,
         "file": "png/x/x-profile-1200x1200@3x.png",
-        "bytes": 21209
+        "bytes": 27081
       }
     ]
   },
@@ -1009,14 +1009,14 @@
         "w": 1500,
         "h": 500,
         "file": "png/x/x-header-1500x500.png",
-        "bytes": 60459
+        "bytes": 53690
       },
       {
         "scale": 2,
         "w": 3000,
         "h": 1000,
         "file": "png/x/x-header-3000x1000@2x.png",
-        "bytes": 127701
+        "bytes": 116510
       }
     ]
   },
@@ -1048,14 +1048,14 @@
         "w": 1600,
         "h": 900,
         "file": "png/x/x-post-1600x900.png",
-        "bytes": 97171
+        "bytes": 92905
       },
       {
         "scale": 2,
         "w": 3200,
         "h": 1800,
         "file": "png/x/x-post-3200x1800@2x.png",
-        "bytes": 209701
+        "bytes": 198493
       }
     ]
   },
@@ -1084,14 +1084,14 @@
         "w": 800,
         "h": 800,
         "file": "png/youtube/youtube-profile-800x800.png",
-        "bytes": 12468
+        "bytes": 16311
       },
       {
         "scale": 2,
         "w": 1600,
         "h": 1600,
         "file": "png/youtube/youtube-profile-1600x1600@2x.png",
-        "bytes": 30400
+        "bytes": 38028
       }
     ]
   },
@@ -1123,14 +1123,14 @@
         "w": 2048,
         "h": 1152,
         "file": "png/youtube/youtube-banner-2048x1152.png",
-        "bytes": 81521
+        "bytes": 73817
       },
       {
         "scale": 2,
         "w": 4096,
         "h": 2304,
         "file": "png/youtube/youtube-banner-4096x2304@2x.png",
-        "bytes": 182811
+        "bytes": 167000
       }
     ]
   },
@@ -1173,21 +1173,21 @@
         "w": 1280,
         "h": 720,
         "file": "png/youtube/youtube-thumbnail-1280x720.png",
-        "bytes": 78527
+        "bytes": 73770
       },
       {
         "scale": 2,
         "w": 2560,
         "h": 1440,
         "file": "png/youtube/youtube-thumbnail-2560x1440@2x.png",
-        "bytes": 166837
+        "bytes": 157647
       },
       {
         "scale": 3,
         "w": 3840,
         "h": 2160,
         "file": "png/youtube/youtube-thumbnail-3840x2160@3x.png",
-        "bytes": 261331
+        "bytes": 248441
       }
     ]
   },
@@ -1216,14 +1216,14 @@
         "w": 720,
         "h": 720,
         "file": "png/google/google-logo-720x720.png",
-        "bytes": 11080
+        "bytes": 14566
       },
       {
         "scale": 2,
         "w": 1440,
         "h": 1440,
         "file": "png/google/google-logo-1440x1440@2x.png",
-        "bytes": 26577
+        "bytes": 33548
       }
     ]
   },
@@ -1256,14 +1256,14 @@
         "w": 1080,
         "h": 608,
         "file": "png/google/google-cover-1080x608.png",
-        "bytes": 54343
+        "bytes": 48313
       },
       {
         "scale": 2,
         "w": 2160,
         "h": 1216,
         "file": "png/google/google-cover-2160x1216@2x.png",
-        "bytes": 114295
+        "bytes": 105375
       }
     ]
   },
@@ -1296,14 +1296,14 @@
         "w": 1200,
         "h": 900,
         "file": "png/google/google-post-1200x900.png",
-        "bytes": 78174
+        "bytes": 74287
       },
       {
         "scale": 2,
         "w": 2400,
         "h": 1800,
         "file": "png/google/google-post-2400x1800@2x.png",
-        "bytes": 167333
+        "bytes": 158396
       }
     ]
   },
@@ -1332,14 +1332,14 @@
         "w": 1000,
         "h": 1000,
         "file": "png/houzz/houzz-profile-1000x1000.png",
-        "bytes": 16388
+        "bytes": 21093
       },
       {
         "scale": 2,
         "w": 2000,
         "h": 2000,
         "file": "png/houzz/houzz-profile-2000x2000@2x.png",
-        "bytes": 41492
+        "bytes": 51418
       }
     ]
   },
@@ -1373,14 +1373,14 @@
         "w": 1200,
         "h": 400,
         "file": "png/houzz/houzz-cover-1200x400.png",
-        "bytes": 30755
+        "bytes": 24494
       },
       {
         "scale": 2,
         "w": 2400,
         "h": 800,
         "file": "png/houzz/houzz-cover-2400x800@2x.png",
-        "bytes": 68444
+        "bytes": 57318
       }
     ]
   },
@@ -1397,7 +1397,7 @@
       2
     ],
     "light": true,
-    "purpose": "Default Open Graph / Twitter card image (1.91:1) for braidandhall.uk. Not wired into the site yet, see README.",
+    "purpose": "Default Open Graph / Twitter card image (1.91:1) for braidandhall.uk. Used on the website: copied to public/ by publish-to-site.mjs.",
     "safe": {
       "x": 90,
       "y": 70,
@@ -1413,14 +1413,14 @@
         "w": 1200,
         "h": 630,
         "file": "png/og/og-default-1200x630.png",
-        "bytes": 65652
+        "bytes": 64024
       },
       {
         "scale": 2,
         "w": 2400,
         "h": 1260,
         "file": "png/og/og-default-2400x1260@2x.png",
-        "bytes": 140319
+        "bytes": 138411
       }
     ]
   }

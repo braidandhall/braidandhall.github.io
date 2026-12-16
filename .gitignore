@@ -18,3 +18,7 @@ dist/
 *.heic
 .claude/
 public/__axe*
+
+# Business cards: the repository is public, so personal phone numbers (and every card file that shows them) stay local.
+/brand/cards/contacts.local.json
+/brand/cards/out/

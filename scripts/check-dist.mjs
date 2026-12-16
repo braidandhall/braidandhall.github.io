@@ -78,8 +78,9 @@ const PRIVACY_PLACEHOLDERS_EXPECTED = 3;
 const AREAS = ['Edinburgh', 'East Lothian', 'West Lothian', 'Glasgow', 'Dundee'];
 const COVERAGE_LINE = 'We work across Edinburgh, East Lothian, West Lothian, Glasgow and Dundee.';
 const AREA_PAGES = ['/about/', '/contact/'];
-// The only PNGs the build may publish (Lex approved both from brand/social/ on 2026-12-13): WhatsApp, LinkedIn and Facebook
-// do not reliably read SVG or WebP share images. Any other PNG or JPEG still fails. Value is the exact pixel size.
+// The only PNGs the build may publish (both from brand/social/, made from the logo Lex chose on 2026-12-16 and published
+// on 2026-12-16): WhatsApp, LinkedIn and Facebook do not reliably read SVG or WebP share images. Any other PNG or JPEG
+// still fails. Value is the exact pixel size.
 const SHARE_PNGS = new Map([
   ['og-default-1200x630.png', [1200, 630]],
   ['apple-touch-icon.png', [180, 180]],
@@ -288,7 +289,7 @@ function checkJsonLd(where, route, raw, inHead) {
     if (b.url !== `${ORIGIN}/`) fail(where, `JSON-LD business url must be ${ORIGIN}/`);
     for (const k of ['logo', 'image']) if (typeof b[k] !== 'string' || !b[k]) fail(where, `JSON-LD business has no ${k}`);
     if (b.image !== `${ORIGIN}/${SHARE_IMAGE}`) fail(where, 'JSON-LD business image must be the share image');
-    if (b.logo !== `${ORIGIN}/${TOUCH_ICON}`) fail(where, 'JSON-LD business logo must be the touch icon (the approved logo mark)');
+    if (b.logo !== `${ORIGIN}/${TOUCH_ICON}`) fail(where, 'JSON-LD business logo must be the touch icon (the compact logo mark)');
     if (typeof b.description !== 'string' || b.description.length < 50 || b.description.length > 300) fail(where, 'JSON-LD business description is missing or not 50 to 300 characters');
     const served = Array.isArray(b.areaServed) ? b.areaServed.map((a) => a?.name) : [];
     if (JSON.stringify(served) !== JSON.stringify(AREAS)) fail(where, `JSON-LD areaServed must be exactly ${AREAS.join(', ')} in that order; found ${served.join(', ') || 'nothing'}`);
