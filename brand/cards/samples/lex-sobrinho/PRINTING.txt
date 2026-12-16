@@ -1,0 +1,28 @@
+Braid & Hall business card: Lex Sobrinho
+
+Card: 85 x 55 mm, the standard UK size. Print files include 3 mm bleed on every side (91 x 61 mm).
+Every PDF is vector with the text outlined, so no fonts are needed. Page 1 is the front, page 2 the back.
+
+WHICH FILE TO SEND
+- Most printers, online or local, unless they ask for something else:
+    lex-sobrinho-print-cmyk.pdf
+- The printer asks for crop marks:
+    lex-sobrinho-print-cmyk-crop-marks.pdf
+- The upload form wants the front and back as separate files:
+    lex-sobrinho-front-cmyk.pdf and lex-sobrinho-back-cmyk.pdf
+- Printing on cream or natural card (the cream is left unprinted):
+    lex-sobrinho-print-cmyk-natural-stock.pdf
+- The printer asks for RGB, or prefers to convert colour itself:
+    lex-sobrinho-print-rgb.pdf
+- The upload form only takes images:
+    lex-sobrinho-front-bleed.jpg and lex-sobrinho-back-bleed.jpg (600 dpi)
+
+MOO: its standard card is 84 x 55 mm, 1 mm narrower than these. Check the fit in MOO's upload preview.
+Nothing important sits within 5 mm of the edge.
+
+Not for the printer: the preview and proof PNGs (for looking at) and the SVGs (design masters).
+
+COLOURS (CMYK %, used in the CMYK files)
+- Navy 86/68/48/49   - Cream 4/4/6/0   - Bronze 31/44/72/11   - Bronze text 36/51/85/34
+
+Ask for a printed proof before the full run: the back is a solid navy flood with small light lettering.

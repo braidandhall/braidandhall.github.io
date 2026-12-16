@@ -1,0 +1,12 @@
+{
+  "name": "braidandhall-business-cards",
+  "private": true,
+  "type": "module",
+  "description": "Generator for the Braid & Hall business cards. Not part of the site build. Reuses the artwork code in ../social/lib, so run `npm ci` in ../social first.",
+  "scripts": {
+    "build": "node generate.mjs"
+  },
+  "dependencies": {
+    "sharp": "0.35.6"
+  }
+}
