@@ -8,7 +8,7 @@ export const site = {
   /** Existing clients' login. Lives on its own subdomain, outside this static site. */
   portalLink: { label: 'Client portal login', href: 'https://portal.braidandhall.uk/' },
   /** Privacy notice "Last updated" date. Set it to the day the notice goes live. */
-  lastUpdated: '15 December 2026',
+  lastUpdated: '16 December 2026',
 } as const;
 
 /**

@@ -15,7 +15,7 @@
  *  - brand spelling, the exact brand line, all six leadership names and titles
  *  - the six approved leadership portraits are the only portraits, and the published derivatives carry no metadata
  *  - no credentials, private source assets or confidential working material in the output
- *  - the enquiry form is either a valid Formspree endpoint or an honest unavailable state
+ *  - the contact page has a mailto: link and no form; no page mentions Formspree or the formspree.io host
  *  - the only video is the approved illustrative walkthrough, self-hosted, with controls, no autoplay and a text description
  *  - Home Detailing: the homepage section sits straight after the hero, is named consistently, and links to a worked
  *    example (scope, weekly update, change approval, stage payment) that is labelled fictional and reconciles
@@ -71,8 +71,8 @@ const LEADERS = [
   ['Marcin Weglicki', 'Director of Growth & Partnerships'],
 ];
 const REQUIRED_ROUTES = ['/', '/services/', '/projects/', '/how-we-work/', '/about/', '/contact/', '/privacy/'];
-// How many times the privacy page shows "[To be added]" while Lex still has six values to supply (see the privacy check).
-const PRIVACY_PLACEHOLDERS_EXPECTED = 6;
+// How many times the privacy page shows "[To be added]" while Lex still has three values to supply (see the privacy check).
+const PRIVACY_PLACEHOLDERS_EXPECTED = 3;
 // Coverage (Lex, 2026-12-13): running copy says just "Scotland"; these five areas are named in exactly two places, the
 // structured data and one visible line on About and Contact. Kept here separately from src/data/site.ts on purpose.
 const AREAS = ['Edinburgh', 'East Lothian', 'West Lothian', 'Glasgow', 'Dundee'];
@@ -100,7 +100,7 @@ const UNAPPROVED_CLAIMS = [
 ];
 // Design-stage wording: visualisations come with the agreed design service, not with every enquiry or before any commitment.
 const OVERCLAIMED_VISUALS = ['see it before you commit', 'before any commitment starts', 'every design in drawings', 'leading ai-assisted'];
-const ALLOWED_HOSTS = new Set(['braidandhall.uk', 'portal.braidandhall.uk', 'formspree.io', 'ico.org.uk', 'www.w3.org']);
+const ALLOWED_HOSTS = new Set(['braidandhall.uk', 'portal.braidandhall.uk', 'ico.org.uk', 'www.w3.org', 'improvmx.com', 'www.123-reg.co.uk']);
 const PORTAL_URL = 'https://portal.braidandhall.uk/';
 const SECRET_PATTERNS = [
   /gh[pousr]_[A-Za-z0-9]{20,}/, /github_pat_[A-Za-z0-9_]{20,}/, /AKIA[0-9A-Z]{16}/,
@@ -607,23 +607,21 @@ for (const file of htmlFiles) {
   }
   if (route === '/privacy/') {
     if (/To be confirmed|Draft pending/i.test(visible)) fail(where, 'privacy page still contains draft or "to be confirmed" markers');
-    if (!doc.querySelector('a[href="/contact/?subject=privacy"]')) fail(where, 'privacy page must direct privacy requests to the webform');
+    if (doc.querySelector('a[href^="/contact/?subject="]')) fail(where, 'privacy page must not point to a webform: there is no form on the site');
     if (!doc.querySelector('a[href="mailto:privacy@braidandhall.uk"]')) fail(where, 'privacy page must link to privacy@braidandhall.uk');
     if (/\b(Ltd|Limited)\b/.test(visible)) fail(where, 'the business is "Braid & Hall" only, never "Ltd" or "Limited" (the company is not registered yet)');
     if (html.includes('<!--')) fail(where, 'privacy page source must not contain HTML comments');
     for (const t of doc.querySelectorAll('table')) if (!t.querySelector('thead th')) fail(where, 'a table in the privacy notice has no header cells');
-    // Until Lex supplies the real values, the notice shows "[To be added]" (square brackets included) in six
-    // places: the company number, registered address and ICO registration number in "Who we are"; the provider that
-    // holds our quotes and contracts (table of who we share information with); ImprovMX's and 123-reg's safeguards
-    // ("Where it's processed"); and ImprovMX's retention period (retention table). The check expects exactly six, so
-    // a placeholder that is lost, or one that is added without being listed here, fails the build. When Lex supplies
-    // a value, or says a row goes, lower PRIVACY_PLACEHOLDERS_EXPECTED in the same change. It also still warns about
-    // the brief's three named placeholders and the old staging dummies XXXX and YYYY, in case either comes back. None
-    // is ever filled from the office address or the footer's company number. They only warn here, so they are hard
-    // to miss before go-live.
+    // Until Lex supplies the real values, the notice shows "[To be added]" (square brackets included) in three
+    // places, all in "Who we are": the company number, registered address and ICO registration number. The check
+    // expects exactly three, so a placeholder that is lost, or one that is added without being listed here, fails the
+    // build. When Lex supplies a value, lower PRIVACY_PLACEHOLDERS_EXPECTED in the same change. It also still warns
+    // about the brief's three named placeholders and the old staging dummies XXXX and YYYY, in case either comes
+    // back. None is ever filled from the office address or the footer's company number. They only warn here, so
+    // they are hard to miss before go-live.
     const placeholderCount = visible.split('[To be added]').length - 1;
-    if (placeholderCount !== PRIVACY_PLACEHOLDERS_EXPECTED) fail(where, `privacy notice shows "[To be added]" ${placeholderCount} time(s); expected ${PRIVACY_PLACEHOLDERS_EXPECTED} (company number, registered address and ICO registration number; the provider that holds our quotes and contracts; ImprovMX's and 123-reg's safeguards; ImprovMX's retention period)`);
-    if (placeholderCount > 0) warn(where, `privacy notice still shows "[To be added]" in ${placeholderCount} place(s): company number, registered address, ICO registration number, the provider that holds our quotes and contracts, ImprovMX's and 123-reg's safeguards, and ImprovMX's retention period (Lex to supply)`);
+    if (placeholderCount !== PRIVACY_PLACEHOLDERS_EXPECTED) fail(where, `privacy notice shows "[To be added]" ${placeholderCount} time(s); expected ${PRIVACY_PLACEHOLDERS_EXPECTED} (company number, registered address and ICO registration number, all in "Who we are")`);
+    if (placeholderCount > 0) warn(where, `privacy notice still shows "[To be added]" in ${placeholderCount} place(s): company number, registered address and ICO registration number (Lex to supply)`);
     for (const p of ['[Company number]', '[Registered address]', '[ICO registration number]']) {
       if (visible.includes(p)) warn(where, `privacy notice still shows the placeholder ${p} (Lex to supply)`);
     }
@@ -713,45 +711,14 @@ for (const file of htmlFiles) {
     if (!doc.querySelector('#examples a[href="/projects/#rear-kitchen-extension"]')) fail(where, 'the worked example must link back to the rear kitchen extension brief');
   }
 
-  // --- enquiry form
-  const form = doc.querySelector('form#enquiry-form');
+  // --- contact by email: no form, no Formspree
+  if (doc.querySelector('form')) fail(where, 'the site has no forms: contact is by email');
+  if (/formspree/i.test(html)) fail(where, 'Formspree must not appear anywhere on the site');
   if (route === '/contact/') {
-    if (form) {
-      const action = form.getAttribute('action') ?? '';
-      if (!/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]{6,}$/.test(action)) fail(where, `form action is not a valid Formspree endpoint: ${action}`);
-      if ((form.getAttribute('method') ?? '').toLowerCase() !== 'post') fail(where, 'form method must be POST');
-      for (const n of ['_subject', 'name', 'email', 'project_location', 'project_type', 'message']) {
-        const el = form.querySelector(`[name="${n}"]`);
-        if (!el) fail(where, `form field missing: ${n}`);
-        else if (!el.hasAttribute('required')) fail(where, `form field should be required: ${n}`);
-        else if (!doc.querySelector(`label[for="${el.getAttribute('id')}"]`)) fail(where, `form field "${n}" has no visible label`);
-      }
-      const em = form.querySelector('[name="email"]');
-      if (em && em.getAttribute('type') !== 'email') fail(where, 'email field must be type=email so Formspree sets the reply address');
-      for (const n of ['phone', 'budget_range', 'timing', 'design_stage']) {
-        const el = form.querySelector(`[name="${n}"]`);
-        if (!el) fail(where, `optional form field missing: ${n}`);
-        else if (el.hasAttribute('required')) fail(where, `optional field is marked required: ${n}`);
-      }
-      if (!form.querySelector('[name="_gotcha"]')) fail(where, 'spam honeypot missing');
-      const subj = form.querySelector('select[name="_subject"]');
-      if (!subj) fail(where, 'subject selector (name="_subject") missing');
-      else {
-        const keys = subj.querySelectorAll('option').map((o) => o.getAttribute('data-key'));
-        if (!keys.includes('privacy')) fail(where, 'subject selector has no "Privacy request" option');
-        if (!keys.includes('project')) fail(where, 'subject selector has no "Project enquiry" option');
-        if (form.querySelector('input[type="hidden"][name="_subject"]')) fail(where, 'duplicate hidden _subject field');
-      }
-      if (form.querySelectorAll('[data-project-only]').length < 3) fail(where, 'project-only fields are not marked data-project-only');
-      if (!doc.querySelector('#privacy-note a[href="/privacy/"]')) fail(where, 'privacy notice with policy link must sit by the submit button');
-      console.log(`  contact form: READY (${action})`);
-    } else if (doc.querySelector('[data-enquiry-state="unavailable"]')) {
-      console.log('  contact form: UNAVAILABLE state rendered (no FORMSPREE_ENDPOINT configured). Submissions are off.');
-    } else {
-      fail(where, 'contact page has neither a valid form nor the unavailable state');
-    }
-  } else if (form) {
-    fail(where, 'enquiry form found outside /contact/');
+    if (!doc.querySelector('a[href^="mailto:privacy@braidandhall.uk"]')) fail(where, 'the contact page must have a mailto: link to privacy@braidandhall.uk');
+    if (!doc.querySelector('a.btn[href^="mailto:"]')) fail(where, 'the contact page must have a "Send your enquiry" button that is a mailto: link');
+    if (/\bform\b/i.test(visible)) fail(where, 'the contact page must not mention a form');
+    console.log('  contact page: mailto link present, no form');
   }
 }
 
